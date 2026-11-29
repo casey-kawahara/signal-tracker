@@ -74,6 +74,10 @@ Tests: `pip install pytest && pytest`.
 
 To change the watchlist, edit `WATCHLIST` in [`tracker/config.py`](tracker/config.py).
 
+## Page design
+
+Design rules for the page live in [DESIGN.md](DESIGN.md). Read them before changing `tracker/template.html`.
+
 ## Honest caveats
 
 - Small samples swing a lot. Expect a few weeks before the hit rate means anything.
