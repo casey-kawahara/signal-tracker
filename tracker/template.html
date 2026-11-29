@@ -95,6 +95,56 @@ h2 .sub { font-weight: 400; }
 .hbar .fill { height: 100%; border-radius: 5px; }
 .hbar b { color: var(--ink); font-variant-numeric: tabular-nums; text-align: right; }
 
+/* hierarchy */
+.hero { margin-top: 20px; display: grid; grid-template-columns: minmax(280px, 0.9fr) 1.4fr; gap: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; }
+@media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+.hero > div { padding: 22px 24px; }
+.hero .hs { border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+@media (max-width: 820px) { .hero .hs { border-right: 0; border-bottom: 1px solid var(--line); } }
+.eyebrow { font-size: 12px; color: var(--muted); font-weight: 650; text-transform: uppercase; letter-spacing: .05em; }
+.hero .scoreRow { display: flex; align-items: center; gap: 18px; }
+.hero .headline { font-size: 20px; font-weight: 650; line-height: 1.3; letter-spacing: -0.01em; }
+.verdict { display: inline-flex; align-self: flex-start; gap: 6px; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 650; }
+.verdict.good { background: var(--up-bg); color: var(--up); } .verdict.bad { background: var(--down-bg); color: var(--down); } .verdict.neutral { background: var(--chip); color: var(--muted); }
+.hero .money { display: flex; gap: 28px; align-items: flex-end; flex-wrap: wrap; margin: 6px 0 4px; }
+.hero .money div { font-size: 13px; color: var(--muted); }
+.hero .money b { display: block; font-size: 36px; line-height: 1.1; font-weight: 750; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.hero .money .ours b { color: var(--accent); }
+.strip-sum { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
+.chipx { display: inline-flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 13px; color: var(--muted); }
+.chipx b { color: var(--ink); }
+.chipx .minisplit { display: inline-flex; width: 70px; height: 8px; border-radius: 4px; overflow: hidden; gap: 2px; }
+.chipx .minisplit span { display: block; height: 100%; }
+.featured { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+@media (max-width: 900px) { .featured { grid-template-columns: 1fr; } }
+.card.big { padding: 18px; gap: 10px; border-width: 1px; border-top: 4px solid var(--line); }
+.card.big.up { border-top-color: var(--up); } .card.big.down { border-top-color: var(--down); }
+.card.big .tk { font-size: 22px; }
+.card.big .pill { font-size: 15px; padding: 5px 12px; }
+.card.big .spark { height: 64px; }
+.card.big .why { font-size: 15px; }
+.rank { font-size: 11px; font-weight: 700; color: var(--faint); letter-spacing: .05em; text-transform: uppercase; }
+h2.lvl2 { margin-top: 30px; font-size: 15px; }
+h2.lvl3 { margin-top: 34px; font-size: 14px; color: var(--muted); }
+.rows { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+@media (max-width: 760px) { .rows { grid-template-columns: 1fr; } }
+.rowcard { display: grid; grid-template-columns: 72px 1fr 90px auto; gap: 12px; align-items: center; padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; cursor: pointer; font: inherit; color: inherit; text-align: left; }
+.rowcard:hover { border-color: var(--faint); }
+.rowcard .tk { font-size: 15px; }
+.rowcard .mid { min-width: 0; }
+.rowcard .mid .why { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rowcard .spark { height: 28px; }
+.rowcard .pill { font-size: 12px; padding: 2px 8px; }
+@media (max-width: 420px) { .rowcard { grid-template-columns: 60px 1fr auto; } .rowcard .spark { display: none; } }
+.morelist { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.morerow { display: grid; grid-template-columns: 180px 1fr auto; gap: 14px; align-items: center; width: 100%; padding: 12px 16px; border: 0; border-bottom: 1px solid var(--line); background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.morerow:last-child { border-bottom: 0; }
+.morerow:hover { background: var(--chip); }
+.morerow .t { font-weight: 600; font-size: 14px; }
+.morerow .s { color: var(--muted); font-size: 13px; min-width: 0; }
+.morerow .chev { color: var(--faint); font-size: 18px; }
+@media (max-width: 560px) { .morerow { grid-template-columns: 1fr auto; } .morerow .s { grid-column: 1; } .morerow .chev { grid-row: 1 / span 2; grid-column: 2; } }
+
 /* dialog */
 dialog { border: 0; padding: 0; border-radius: 18px; background: var(--panel); color: var(--ink); width: min(760px, calc(100vw - 24px)); max-height: calc(100vh - 40px); box-shadow: 0 20px 60px rgba(0,0,0,.25); }
 dialog::backdrop { background: rgba(10,10,12,.45); }
@@ -142,13 +192,17 @@ svg text { fill: var(--faint); font-size: 11px; }
     <div class="seg" id="htabs" role="tablist" aria-label="Time frame"></div>
   </div>
 
-  <div class="kpis" id="kpis"></div>
+  <section class="hero" id="hero"></section>
+  <div class="strip-sum" id="summary"></div>
 
-  <h2><span id="callsTitle">Today's picks</span><span class="sub" id="callsSub"></span></h2>
-  <div class="cards" id="cards"></div>
+  <h2><span id="callsTitle">Strongest calls today</span><span class="sub" id="callsSub"></span></h2>
+  <div class="featured" id="featured"></div>
 
-  <h2>Go deeper <span class="sub">Tap a tile for the full numbers</span></h2>
-  <div class="deeper" id="deeper"></div>
+  <h2 class="lvl2"><span>Other picks</span><span class="sub">Weaker signals. Tap any row for details.</span></h2>
+  <div class="rows" id="rows"></div>
+
+  <h2 class="lvl3">More details</h2>
+  <div class="morelist" id="deeper"></div>
 
   <div class="foot" id="foot"></div>
 </main>
@@ -206,10 +260,10 @@ function openDlg(title, sub, html) {
 }
 
 /* ---------- small charts ---------- */
-function ring(v, best) {
-  const r = 30, c = 2 * Math.PI * r, on = Math.max(0, Math.min(1, v));
-  const tick = best == null ? "" : (() => { const a = best * 2 * Math.PI - Math.PI / 2; return `<line x1="${38 + 25 * Math.cos(a)}" y1="${38 + 25 * Math.sin(a)}" x2="${38 + 37 * Math.cos(a)}" y2="${38 + 37 * Math.sin(a)}" stroke="var(--ink)" stroke-width="2"/>`; })();
-  return `<svg class="ring" width="76" height="76" viewBox="0 0 76 76" role="img" aria-label="${pct(v)} right">
+function ring(v, best, size = 76) {
+  const k = size / 76, r = 30, c = 2 * Math.PI * r, on = Math.max(0, Math.min(1, v));
+  const tick = best == null ? "" : (() => { const a = best * 2 * Math.PI - Math.PI / 2; return `<line x1="${38 + 24 * Math.cos(a)}" y1="${38 + 24 * Math.sin(a)}" x2="${38 + 37 * Math.cos(a)}" y2="${38 + 37 * Math.sin(a)}" stroke="var(--ink)" stroke-width="2.5"/>`; })();
+  return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 76 76" role="img" aria-label="${pct(v)} right">
     <circle cx="38" cy="38" r="${r}" fill="none" stroke="var(--chip)" stroke-width="8"/>
     <circle cx="38" cy="38" r="${r}" fill="none" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c * on} ${c}" transform="rotate(-90 38 38)"/>
     ${tick}<text x="38" y="43" text-anchor="middle" font-size="16">${pct(v)}</text></svg>`;
@@ -230,7 +284,7 @@ let chartId = 0; const CHARTS = {};
 function lineChart(points, lines, { height = 200, axis = true, fmt = v => v, dateKey = "date", base = null } = {}) {
   if (!points || points.length < 2) return "";
   const id = "c" + (++chartId);
-  const W = 900, Hh = height, P = { l: axis ? 52 : 4, r: 10, t: 10, b: axis ? 22 : 6 };
+  const W = Math.round(Math.min(900, Math.max(300, (window.innerWidth || 900) - 60))), Hh = height, P = { l: axis ? 52 : 4, r: 10, t: 10, b: axis ? 22 : 6 };
   const ys = points.flatMap(p => lines.map(l => p[l.key])).filter(v => v != null);
   if (base != null) ys.push(base);
   let lo = Math.min(...ys), hi = Math.max(...ys); const pad = (hi - lo || 1) * 0.06; lo -= pad; hi += pad;
@@ -273,27 +327,38 @@ function header() {
   document.getElementById("lede").textContent = "Each morning we find the small stocks getting the most unusual attention, call whether each will go up or down, and keep an honest count of how often we're right.";
   document.getElementById("foot").textContent = `Updated ${new Date(D.generated_at).toLocaleString()} · ${D.chain.count} calls locked${D.chain.ok ? " and verified unchanged" : " · WARNING: lock check failed"} · Not investment advice`;
 }
-function kpis() {
+function hero() {
   const s = D.live[hz] || { n: 0 }, p = D.portfolio;
-  const calls = D.today.filter(t => t.horizon === hz), ups = calls.filter(c => c.direction === "up").length, downs = calls.length - ups;
-  const hype = calls.filter(c => c.pump_flag).length;
-  const best = s.n ? Math.max(s.always_up, s.always_down ?? 0) : null, bestWord = s.n && s.always_down > s.always_up ? "down" : "up";
-  const t1 = s.n ? `<div class="label">Right so far</div><div class="row">${ring(s.hit_rate, best)}<div><div class="note"><b style="color:var(--ink)">${s.right} of ${s.n}</b> ${H[hz].tab.toLowerCase()} calls</div>
-      <div class="note">The black mark is guessing "${bestWord}" every time: ${pct(best)}</div></div></div>`
-    : `<div class="label">Right so far</div><div class="big" style="color:var(--faint)">–</div><div class="note">The first ${H[hz].tab.toLowerCase()} calls get checked after ${hz === "1d" ? "the next trading day" : "five trading days"}.</div>`;
-  const t2 = p && p.days ? `<div class="label">$1,000 following our picks</div><div class="pair"><div class="ours">Our picks<b>${money(p.up)}</b></div><div>S&amp;P 500<b>${money(p.market)}</b></div></div>
-      ${lineChart([{ date: p.start_date, up: p.start_value, market: p.start_value }, ...p.series], [{ key: "market", label: "S&P 500", color: "var(--faint)", dash: 1, w: 1.5 }, { key: "up", label: "Our picks", color: "var(--accent)" }], { height: 48, axis: false, base: p.start_value, fmt: money }).replace(/<div class="legend">.*?<\/div><\/div>$/s, "</div>")}
-      <div class="note">Since ${esc(shortDate(p.start_date))}, buying the "Likely up" picks each day</div>`
-    : `<div class="label">$1,000 following our picks</div><div class="big" style="color:var(--faint)">–</div><div class="note">Compared with the S&amp;P 500 once calls start getting checked.</div>`;
-  const t3 = calls.length ? `<div class="label">${D.simulation ? "Latest calls" : "Today's calls"}</div><div class="big">${calls.length} <span style="font-size:15px;font-weight:500;color:var(--muted)">stocks</span></div>
-      <div class="split" role="img" aria-label="${ups} up, ${downs} down"><span class="u" style="flex:${ups}"></span><span class="d" style="flex:${downs}"></span></div>
-      <div class="splitlabels"><span class="up">▲ ${ups} likely up</span><span class="down">▼ ${downs} likely down</span></div>`
-    : `<div class="label">Today's calls</div><div class="big" style="color:var(--faint)">–</div><div class="note">Calls appear after the morning run.</div>`;
-  const allP = D.pumps || [], done = allP.filter(x => x.actual_return != null), fell = done.filter(x => x.actual_return < 0).length;
-  const t4 = `<div class="label">Hype warnings</div><div class="big">${hype}<span style="font-size:15px;font-weight:500;color:var(--muted)"> today</span></div>
-      <div class="note">A jump on online buzz with no company news behind it.</div>
-      <div class="note">${done.length ? `<b style="color:var(--ink)">${fell} of ${done.length}</b> past warnings fell the week after` : `${allP.length} flagged so far`}</div>`;
-  document.getElementById("kpis").innerHTML = [t1, t2, t3, t4].map(t => `<div class="tile">${t}</div>`).join("");
+  let left;
+  if (s.n) {
+    const best = Math.max(s.always_up, s.always_down ?? 0), bestWord = s.always_down > s.always_up ? "down" : "up";
+    const diff = s.hit_rate - best;
+    const v = s.n < 50 ? ["neutral", `Too early to tell: only ${s.n} calls checked`] : diff > 0.02 ? ["good", "▲ Beating simple guessing"] : diff < -0.02 ? ["bad", "▼ Behind simple guessing"] : ["neutral", "About the same as simple guessing"];
+    left = `<div class="eyebrow">How our ${H[hz].tab.toLowerCase()} calls are doing</div>
+      <div class="scoreRow">${ring(s.hit_rate, best, 112)}<div><div class="headline">Right ${s.right} of ${s.n} times</div>
+        <div class="sub" style="margin-top:4px">Guessing "${bestWord}" every time would be right ${pct(best)} (the black mark).</div></div></div>
+      <span class="verdict ${v[0]}">${v[1]}</span>`;
+  } else {
+    left = `<div class="eyebrow">How our ${H[hz].tab.toLowerCase()} calls are doing</div><div class="headline">No results yet</div>
+      <div class="sub">The first ${H[hz].tab.toLowerCase()} calls get checked after ${hz === "1d" ? "the next trading day" : "five trading days"}. ${D.chain.pending} calls are waiting.</div>`;
+  }
+  let right;
+  if (p && p.days) {
+    const ahead = p.up >= p.market;
+    right = `<div class="eyebrow">$1,000 following our "Likely up" picks since ${esc(shortDate(p.start_date))}</div>
+      <div class="money"><div class="ours">Our picks<b>${money(p.up)}</b></div><div>S&amp;P 500<b>${money(p.market)}</b></div>
+        <div><span class="verdict ${ahead ? "good" : "bad"}">${ahead ? "▲ Ahead of" : "▼ Behind"} the S&amp;P 500 by ${money(Math.abs(p.up - p.market))}</span></div></div>
+      ${lineChart([{ date: p.start_date, up: p.start_value, market: p.start_value }, ...p.series], [{ key: "market", label: "S&P 500", color: "var(--faint)", dash: 1, w: 1.5 }, { key: "up", label: "Our picks", color: "var(--accent)", w: 2.5 }], { height: 120, base: p.start_value, fmt: money })}`;
+  } else {
+    right = `<div class="eyebrow">$1,000 following our picks vs the S&amp;P 500</div><div class="headline" style="color:var(--faint)">Starts once calls are checked</div>`;
+  }
+  document.getElementById("hero").innerHTML = `<div class="hs">${left}</div><div>${right}</div>`;
+  const calls = D.today.filter(t => t.horizon === hz), ups = calls.filter(c => c.direction === "up").length, downs = calls.length - ups, hype = calls.filter(c => c.pump_flag).length;
+  document.getElementById("summary").innerHTML = calls.length ? [
+    `<span class="chipx"><b>${calls.length}</b> picks ${D.scanned && !D.simulation ? `from ${D.scanned.toLocaleString()} stocks` : D.simulation ? "on the last day" : "today"}</span>`,
+    `<span class="chipx"><span class="up">▲ <b class="up">${ups}</b> up</span><span class="minisplit"><span style="flex:${ups};background:var(--up)"></span><span style="flex:${downs};background:var(--down)"></span></span><span class="down">▼ <b class="down">${downs}</b> down</span></span>`,
+    hype ? `<span class="chipx" style="color:var(--warn)">⚠ <b style="color:var(--warn)">${hype}</b> hype warning${hype === 1 ? "" : "s"}</span>` : "",
+    `<span class="chipx">Prices through <b>${esc(shortDate(D.latest_as_of))}</b></span>`].join("") : "";
 }
 
 /* ---------- stock cards ---------- */
@@ -358,15 +423,25 @@ function stockDetail(p) {
       <p class="sub" style="margin:6px 0 0">${rec ? `Right ${rec.right} of ${rec.n} times. ` : ""}Green = right, red = wrong, oldest first.</p>` : '<p class="sub" style="margin:0">None checked yet.</p>'}`;
 }
 let visible = [];
+function rowcard(p, i) {
+  const up = p.direction === "up", d = p.picked_detail || {};
+  return `<button class="rowcard" data-i="${i}" aria-label="${esc(p.ticker)}: likely ${p.direction}. Open details">
+    <div><div class="tk">${esc(p.ticker)}</div><div class="sub" style="font-size:12px">$${(+p.base_close).toFixed(2)}</div></div>
+    <div class="mid"><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="pill ${p.direction}">${up ? "▲ Up" : "▼ Down"}</span><span class="conf">${confWord(p.confidence)}</span>${p.pump_flag ? '<span class="badge warn">⚠ Hype</span>' : ""}</div>
+      <div class="why">${esc((p.picked_why || [headline(p)])[0])}</div></div>
+    ${spark(p.spark, "var(--muted)")}<span style="color:var(--faint);font-size:18px">›</span></button>`;
+}
 function cards() {
-  const el = document.getElementById("cards");
-  document.getElementById("callsTitle").textContent = D.simulation ? "Latest picks in this practice run" : "Today's picks";
-  visible = D.today.filter(p => p.horizon === hz).sort((a, b) => (a.direction === "up" ? 0 : 1) - (b.direction === "up" ? 0 : 1) || b.confidence - a.confidence || a.ticker.localeCompare(b.ticker));
-  if (!visible.length) { el.innerHTML = `<div class="tile empty" style="grid-column:1/-1">No calls yet. They appear after the first morning run.</div>`; document.getElementById("callsSub").textContent = ""; return; }
-  const scanned = D.scanned && !D.simulation ? `Picked from ${D.scanned.toLocaleString()} small stocks · ` : "";
-  document.getElementById("callsSub").textContent = `${scanned}Will each close higher or lower ${H[hz].by}? Based on prices through ${shortDate(D.latest_as_of)}. Tap a card for details.`;
-  el.innerHTML = visible.map(card).join("");
-  el.querySelectorAll(".card").forEach(b => b.onclick = () => {
+  const f = document.getElementById("featured"), r = document.getElementById("rows");
+  document.getElementById("callsTitle").textContent = D.simulation ? "Strongest calls on the last practice day" : "Strongest calls today";
+  visible = D.today.filter(p => p.horizon === hz).sort((a, b) => b.confidence - a.confidence || (a.direction === "up" ? -1 : 1) || a.ticker.localeCompare(b.ticker));
+  if (!visible.length) { f.innerHTML = `<div class="tile empty" style="grid-column:1/-1">No calls yet. They appear after the first morning run.</div>`; r.innerHTML = ""; document.getElementById("callsSub").textContent = ""; return; }
+  document.getElementById("callsSub").textContent = `Where the signals agree most on whether the stock closes higher or lower ${H[hz].by}.`;
+  const top = visible.slice(0, 3), rest = visible.slice(3);
+  f.innerHTML = top.map((p, i) => card(p, i).replace('class="card"', `class="card big ${p.direction}"`).replace('<div class="hd">', `<div class="rank">#${i + 1} strongest</div><div class="hd">`)).join("");
+  r.innerHTML = rest.map((p, i) => rowcard(p, i + 3)).join("");
+  r.previousElementSibling.style.display = rest.length ? "" : "none";
+  document.querySelectorAll(".card[data-i], .rowcard").forEach(b => b.onclick = () => {
     const p = visible[+b.dataset.i], d = p.picked_detail || {};
     openDlg(`${p.ticker}${d.name ? " · " + d.name : ""}`, `$${(+p.base_close).toFixed(2)} at the close of ${esc(shortDate(p.as_of))}`, stockDetail(p));
   });
@@ -457,12 +532,20 @@ function deeper() {
     { id: "bt", title: "Testing on past data", fn: backtestDetail, body: bs ? `${hbar("Our rules", bs.hit_rate, "")}${hbar("Guessing", Math.max(bs.always_up, bs.always_down ?? 0), "", "var(--faint)")}<div class="note">${bs.n.toLocaleString()} practice calls, ${new Date(b.start).getFullYear()}–${new Date(b.end).getFullYear()}</div>` : `<div class="note">Not run yet.</div>` },
     { id: "how", title: "How this works", fn: howDetail, body: `<div class="note">How stocks are picked, how calls are made, and how they're kept honest.</div>${allSources ? `<div class="note"><b style="color:var(--ink)">${okSources} of ${allSources}</b> data sources working</div>` : ""}` },
   ];
+  const sums = {
+    score: s.n ? `${pct(s.hit_rate)} right over ${s.n} calls, with a chart over time and by confidence` : "Once calls are checked",
+    vs: p && p.days ? `${money(p.up)} following the picks · ${money(p.market)} in the S&P 500 · ${money(p.both)} following every call` : "Once calls are checked",
+    calls: recent.length ? `${D.recent.filter(r => r.horizon === hz).length} checked calls, each with what actually happened` : "Nothing checked yet",
+    hype: `${D.pumps.length} flagged${done.length ? `, ${fell} of ${done.length} fell the week after` : ""}`,
+    bt: bs ? `Rules right ${pct(bs.hit_rate)} vs ${pct(Math.max(bs.always_up, bs.always_down ?? 0))} guessing, over ${bs.n.toLocaleString()} practice calls` : "Not run yet",
+    how: `How stocks are picked and calls are made${allSources ? ` · ${okSources} of ${allSources} data sources working` : ""}`,
+  };
   const el = document.getElementById("deeper");
-  el.innerHTML = tiles.map((t, i) => `<button class="tile dtile" data-i="${i}"><div class="label">${t.title}</div>${t.body}<span class="open">Open ›</span></button>`).join("");
-  el.querySelectorAll(".dtile").forEach(btn => btn.onclick = () => { const t = tiles[+btn.dataset.i]; openDlg(t.title.replace("&amp;", "&"), D.simulation ? "Practice run" : H[hz].tab + " calls", t.fn()); });
+  el.innerHTML = tiles.map((t, i) => `<button class="morerow" data-i="${i}"><span class="t">${t.title}</span><span class="s">${t.sum || sums[t.id]}</span><span class="chev">›</span></button>`).join("");
+  el.querySelectorAll(".morerow").forEach(btn => btn.onclick = () => { const t = tiles[+btn.dataset.i]; openDlg(t.title.replace("&amp;", "&"), D.simulation ? "Practice run" : H[hz].tab + " calls", t.fn()); });
 }
 
-function render() { tabs(); header(); kpis(); cards(); deeper(); wireCharts(document); }
+function render() { tabs(); header(); hero(); cards(); deeper(); wireCharts(document); }
 render();
 </script>
 </body>
