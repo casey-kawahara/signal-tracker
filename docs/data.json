@@ -10,83 +10,83 @@
    "step": "prices",
    "status": "ok",
    "detail": "31 ok",
-   "started_at": "2026-11-28T09:20:30+00:00"
+   "started_at": "2026-11-29T07:58:14+00:00"
   },
   {
    "step": "yahoo_screener",
    "status": "ok",
    "detail": "500 stocks",
-   "started_at": "2026-11-28T09:20:30+00:00"
+   "started_at": "2026-11-29T07:58:15+00:00"
   },
   {
    "step": "reddit_mentions",
    "status": "ok",
    "detail": "300 stocks",
-   "started_at": "2026-11-28T09:20:31+00:00"
+   "started_at": "2026-11-29T07:58:16+00:00"
   },
   {
    "step": "scan",
    "status": "ok",
-   "detail": "491 found",
-   "started_at": "2026-11-28T09:20:43+00:00"
+   "detail": "495 found",
+   "started_at": "2026-11-29T07:58:23+00:00"
   },
   {
    "step": "prices_shortlist",
    "status": "ok",
-   "detail": "7 ok",
-   "started_at": "2026-11-28T09:20:44+00:00"
+   "detail": "8 ok",
+   "started_at": "2026-11-29T07:58:25+00:00"
   },
   {
    "step": "pick",
    "status": "ok",
    "detail": "10 found",
-   "started_at": "2026-11-28T09:20:44+00:00"
+   "started_at": "2026-11-29T07:58:25+00:00"
   },
   {
    "step": "sec",
    "status": "ok",
    "detail": "10 ok",
-   "started_at": "2026-11-28T09:20:47+00:00"
+   "started_at": "2026-11-29T07:58:27+00:00"
   },
   {
    "step": "reddit_tone",
    "status": "skipped",
    "detail": "not set up",
-   "started_at": "2026-11-28T09:20:47+00:00"
+   "started_at": "2026-11-29T07:58:27+00:00"
   },
   {
    "step": "finra_short_volume",
    "status": "ok",
    "detail": "",
-   "started_at": "2026-11-28T09:20:48+00:00"
+   "started_at": "2026-11-29T07:58:28+00:00"
   },
   {
    "step": "short_interest",
    "status": "ok",
    "detail": "",
-   "started_at": "2026-11-28T09:20:50+00:00"
+   "started_at": "2026-11-29T07:58:30+00:00"
   },
   {
    "step": "google_trends",
    "status": "ok",
    "detail": "10 ok",
-   "started_at": "2026-11-28T09:21:14+00:00"
+   "started_at": "2026-11-29T07:58:54+00:00"
   },
   {
    "step": "resolve",
    "status": "ok",
    "detail": "0",
-   "started_at": "2026-11-28T09:21:14+00:00"
+   "started_at": "2026-11-29T07:58:54+00:00"
   },
   {
    "step": "predict",
    "status": "ok",
    "detail": "0",
-   "started_at": "2026-11-28T09:21:14+00:00"
+   "started_at": "2026-11-29T07:58:54+00:00"
   }
  ],
- "scanned": 491,
- "generated_at": "2026-11-28T09:21:18+00:00",
+ "scanned": 495,
+ "generated_at": "2026-11-29T07:58:56+00:00",
  "watchlist": [
   "SNDL",
   "BBAI",
@@ -2644,7 +2644,7 @@
   }
  ],
  "backtest": {
-  "created_at": "2026-11-28T09:21:17+00:00",
+  "created_at": "2026-11-29T07:58:56+00:00",
   "tickers": [
    "AACI",
    "AEHL",
@@ -2678,16 +2678,16 @@
     "follow_market": 0.4924119789558883,
     "strategy_avg_return": -0.0007370159654614693,
     "buy_hold_avg_return": 0.0014490734861616632,
-    "pump_flags": 90,
-    "pump_then_down": 0.6333333333333333,
+    "pump_flags": 91,
+    "pump_then_down": 0.6263736263736264,
     "rules": [
      {
       "rule": "pump_pattern",
       "why": "Buzz or volume spike plus a price jump with no news or filing behind it",
-      "fired": 90,
+      "fired": 91,
       "says": "down",
-      "hit_rate": 0.6333333333333333,
-      "avg_return": -0.012944200454452104
+      "hit_rate": 0.6263736263736264,
+      "avg_return": -0.008864344682763836
      },
      {
       "rule": "overextended",
@@ -2776,22 +2776,22 @@
      {
       "range": "0.00-0.10",
       "n": 7797,
-      "hit_rate": 0.5030139797357959
+      "hit_rate": 0.5028857252789535
      },
      {
       "range": "0.10-0.25",
-      "n": 1908,
-      "hit_rate": 0.5644654088050315
+      "n": 1909,
+      "hit_rate": 0.5646935568360398
      },
      {
       "range": "0.25-0.50",
-      "n": 175,
-      "hit_rate": 0.6114285714285714
+      "n": 172,
+      "hit_rate": 0.622093023255814
      },
      {
       "range": "0.50-1.00",
-      "n": 4,
-      "hit_rate": 0.75
+      "n": 6,
+      "hit_rate": 0.5
      }
     ]
    },
@@ -2804,15 +2804,15 @@
     "strategy_avg_return": -0.008993758315475237,
     "buy_hold_avg_return": 0.006300643973575857,
     "pump_flags": 86,
-    "pump_then_down": 0.6395348837209303,
+    "pump_then_down": 0.6511627906976745,
     "rules": [
      {
       "rule": "pump_pattern",
       "why": "Buzz or volume spike plus a price jump with no news or filing behind it",
       "fired": 86,
       "says": "down",
-      "hit_rate": 0.6395348837209303,
-      "avg_return": 0.014513197552373654
+      "hit_rate": 0.6511627906976745,
+      "avg_return": 0.0054201252015639995
      },
      {
       "rule": "overextended",
@@ -2900,8 +2900,8 @@
     "confidence": [
      {
       "range": "0.00-0.10",
-      "n": 3878,
-      "hit_rate": 0.4602888086642599
+      "n": 3877,
+      "hit_rate": 0.4601496002063451
      },
      {
       "range": "0.10-0.25",
@@ -2910,13 +2910,13 @@
      },
      {
       "range": "0.25-0.50",
-      "n": 1935,
-      "hit_rate": 0.6082687338501293
+      "n": 1937,
+      "hit_rate": 0.6081569437274136
      },
      {
       "range": "0.50-1.00",
-      "n": 146,
-      "hit_rate": 0.6232876712328768
+      "n": 145,
+      "hit_rate": 0.6275862068965518
      }
     ]
    }
@@ -2929,73 +2929,73 @@
  },
  "runs": [
   {
-   "started_at": "2026-11-28T09:21:14+00:00",
+   "started_at": "2026-11-29T07:58:54+00:00",
    "step": "predict",
    "status": "ok",
    "detail": "0"
   },
   {
-   "started_at": "2026-11-28T09:21:14+00:00",
+   "started_at": "2026-11-29T07:58:54+00:00",
    "step": "resolve",
    "status": "ok",
    "detail": "0"
   },
   {
-   "started_at": "2026-11-28T09:21:14+00:00",
+   "started_at": "2026-11-29T07:58:54+00:00",
    "step": "google_trends",
    "status": "ok",
    "detail": "10 ok"
   },
   {
-   "started_at": "2026-11-28T09:20:50+00:00",
+   "started_at": "2026-11-29T07:58:30+00:00",
    "step": "short_interest",
    "status": "ok",
    "detail": ""
   },
   {
-   "started_at": "2026-11-28T09:20:48+00:00",
+   "started_at": "2026-11-29T07:58:28+00:00",
    "step": "finra_short_volume",
    "status": "ok",
    "detail": ""
   },
   {
-   "started_at": "2026-11-28T09:20:47+00:00",
+   "started_at": "2026-11-29T07:58:27+00:00",
    "step": "reddit_tone",
    "status": "skipped",
    "detail": "not set up"
   },
   {
-   "started_at": "2026-11-28T09:20:47+00:00",
+   "started_at": "2026-11-29T07:58:27+00:00",
    "step": "sec",
    "status": "ok",
    "detail": "10 ok"
   },
   {
-   "started_at": "2026-11-28T09:20:44+00:00",
+   "started_at": "2026-11-29T07:58:25+00:00",
    "step": "pick",
    "status": "ok",
    "detail": "10 found"
   },
   {
-   "started_at": "2026-11-28T09:20:44+00:00",
+   "started_at": "2026-11-29T07:58:25+00:00",
    "step": "prices_shortlist",
    "status": "ok",
-   "detail": "7 ok"
+   "detail": "8 ok"
   },
   {
-   "started_at": "2026-11-28T09:20:43+00:00",
+   "started_at": "2026-11-29T07:58:23+00:00",
    "step": "scan",
    "status": "ok",
-   "detail": "491 found"
+   "detail": "495 found"
   },
   {
-   "started_at": "2026-11-28T09:20:31+00:00",
+   "started_at": "2026-11-29T07:58:16+00:00",
    "step": "reddit_mentions",
    "status": "ok",
    "detail": "300 stocks"
   },
   {
-   "started_at": "2026-11-28T09:20:30+00:00",
+   "started_at": "2026-11-29T07:58:15+00:00",
    "step": "yahoo_screener",
    "status": "ok",
    "detail": "500 stocks"
