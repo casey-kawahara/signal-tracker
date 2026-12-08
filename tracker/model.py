@@ -29,8 +29,15 @@ def is_pump(s):
         (_get(s, "volume_z") or 0) > 3 or \
         ((_get(s, "mention_jump") or 0) > 3 and (_get(s, "mentions") or 0) >= 10)
     jump = (_get(s, "ret_1d") or 0) > 0.10 or (_get(s, "ret_5d") or 0) > 0.30
-    no_news = (_get(s, "filings_3d") or 0) == 0
+    no_news = (_get(s, "filings_3d") or 0) == 0 and (_get(s, "news_count") or 0) == 0
     return buzz and jump and no_news
+
+
+def squeeze_setup(s):
+    """Heavily shorted, small float, and buyers showing up: shorts may be forced to buy back."""
+    fl = _get(s, "float_shares")
+    return ((_get(s, "short_pct_float") or 0) > 0.20 and fl is not None and fl < 30e6
+            and (_get(s, "volume_z") or 0) > 1 and (_get(s, "ret_1d") or 0) > 0)
 
 
 # (name, description, test(signals) -> bool, weight_1d, weight_1w)
@@ -61,12 +68,53 @@ RULES = [
      and (_get(s, "filings_3d") or 0) > 0, 0.2, 0.1),
     ("short_pressure", "Short-sale share of volume spiking while the price rises",
      lambda s: (_get(s, "short_ratio_z") or 0) > 2 and (_get(s, "ret_1d") or 0) > 0, 0.15, 0.1),
+    # Market mood: small stocks tend to move together
+    ("market_tailwind", "Small caps as a group (IWM) are above their 20-day average and up this week",
+     lambda s: (_get(s, "mkt_dist_ma20") or 0) > 0 and (_get(s, "mkt_ret_5d") or 0) > 0.01, 0.1, 0.15),
+    ("market_headwind", "Small caps as a group (IWM) are below their 20-day average and down this week",
+     lambda s: (_get(s, "mkt_dist_ma20") or 0) < 0 and (_get(s, "mkt_ret_5d") or 0) < -0.01, -0.1, -0.15),
+    ("fear_spike", "The VIX fear index is up more than 25% in a week",
+     lambda s: (_get(s, "vix_chg_5d") or 0) > 0.25, -0.1, -0.1),
+    # Catalysts: stocks often keep drifting the way they moved on earnings
+    ("earnings_pop", "Reported earnings in the last 3 sessions and jumped more than 5% on it",
+     lambda s: (_get(s, "earnings_move") or 0) > 0.05, 0.25, 0.3),
+    ("earnings_drop", "Reported earnings in the last 3 sessions and fell more than 5% on it",
+     lambda s: (_get(s, "earnings_move") or 0) < -0.05, -0.25, -0.3),
+    # News: a move with a real headline behind it is less likely to fade than pure hype
+    ("news_backed_move", "Jumped more than 10% with a fresh, not-negative news headline behind it",
+     lambda s: (_get(s, "ret_1d") or 0) > 0.10 and (_get(s, "news_count") or 0) > 0
+     and (_get(s, "news_tone") or 0) >= 0, 0.15, 0.1),
+    ("good_news", "Fresh headlines read clearly positive (approval, contract, beat, upgrade)",
+     lambda s: (_get(s, "news_count") or 0) > 0 and (_get(s, "news_tone") or 0) > 0.3, 0.15, 0.15),
+    ("bad_news", "Fresh headlines read clearly negative (offering, lawsuit, miss, downgrade)",
+     lambda s: (_get(s, "news_count") or 0) > 0 and (_get(s, "news_tone") or 0) < -0.3, -0.2, -0.3),
+    # Float and short interest
+    ("squeeze_setup", "Over 20% of the float sold short, under 30M shares float, rising on heavy volume",
+     squeeze_setup, 0.2, 0.2),
+    # StockTwits crowd
+    ("crowd_euphoric", "Over 90% of StockTwits posts bullish after a 20%+ week run-up",
+     lambda s: (_get(s, "st_tagged") or 0) >= 15 and (_get(s, "st_bull_ratio") or 0) > 0.9
+     and (_get(s, "ret_5d") or 0) > 0.2, -0.15, -0.2),
+    ("crowd_bearish", "Most StockTwits posts tagged bearish",
+     lambda s: (_get(s, "st_tagged") or 0) >= 10 and _ok(_get(s, "st_bull_ratio"))
+     and _get(s, "st_bull_ratio") < 0.4, -0.1, -0.1),
 ]
+
+# An earnings report before the call is checked can swing the price either way, so the call is
+# pulled halfway back toward a coin flip.
+EARNINGS_DAMPEN = 0.5
+
+
+def earnings_ahead(s, horizon):
+    n = _get(s, "earnings_next_days")
+    return n is not None and 0 < n <= (1 if horizon == "1d" else 5)
 
 SIGNAL_KEYS = ["close", "ret_1d", "ret_5d", "ret_20d", "dist_ma20", "rsi14", "volume_z",
                "filings_3d", "dilution_30d", "insider_net_30d", "reverse_split_60d",
                "mentions", "mentions_z", "mention_jump", "sentiment", "trends_z", "short_ratio",
-               "short_ratio_z", "short_pct_float"]
+               "short_ratio_z", "short_pct_float", "mkt_ret_5d", "mkt_dist_ma20", "vix",
+               "vix_chg_5d", "earnings_next_days", "earnings_move", "earnings_surprise",
+               "news_count", "news_tone", "float_shares", "st_tagged", "st_bull_ratio"]
 
 
 def predict(s, horizon, weights=None):
@@ -85,8 +133,12 @@ def predict(s, horizon, weights=None):
             w = weights.get(rule[0], rule[col])
             logit += w
             fired.append({"rule": rule[0], "why": rule[1], "weight": w, "start_weight": rule[col]})
+    ahead = earnings_ahead(s, horizon)
+    if ahead:
+        logit *= EARNINGS_DAMPEN
     p = 1 / (1 + math.exp(-logit))
     return {
+        "earnings_ahead": int(ahead),
         "direction": "up" if p >= 0.5 else "down",
         "prob_up": round(p, 4),
         "confidence": round(abs(p - 0.5) * 2, 4),

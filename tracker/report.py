@@ -163,6 +163,9 @@ def build(conn):
     for r in today:
         for k in ("picked_why", "picked_detail"):
             r[k] = json.loads(r[k]) if r.get(k) else None
+    for r in today:  # latest headlines for the stock's detail view
+        r["news"] = _rows(conn, "SELECT published, title, publisher, url, tone FROM news "
+                                "WHERE ticker=? ORDER BY published DESC LIMIT 4", (r["ticker"],))
     for r in today:  # last ~30 closes for the card sparkline
         r["spark"] = [round(x[0], 4) for x in conn.execute(
             "SELECT close FROM (SELECT date, close FROM prices WHERE ticker=? AND date<=? "

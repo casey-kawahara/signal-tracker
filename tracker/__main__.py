@@ -14,7 +14,7 @@ import sys
 from datetime import date
 
 from . import backtest, config, db, predict, report, scanner
-from .sources import finra, prices, reddit, sec, trends
+from .sources import earnings, finra, news, prices, reddit, sec, stocktwits, trends
 
 log = logging.getLogger("tracker")
 
@@ -55,8 +55,8 @@ def has_history(conn, as_of):
 
 def collect(conn):
     """Pull data, then pick and lock today's stocks. Returns today's picks."""
-    # 1. Market + stocks still waiting to be scored
-    _step(conn, "prices", prices.fetch, conn, [config.MARKET_TICKER] + pending_tickers(conn))
+    # 1. Market (S&P 500, small caps, VIX) + stocks still waiting to be scored
+    _step(conn, "prices", prices.fetch, conn, config.CONTEXT_TICKERS + pending_tickers(conn))
     as_of = conn.execute("SELECT MAX(date) FROM prices WHERE ticker=?",
                          (config.MARKET_TICKER,)).fetchone()[0]
     if not as_of:
@@ -74,8 +74,11 @@ def collect(conn):
     _step(conn, "sec", sec.fetch, conn, picks)
     _step(conn, "reddit_tone", reddit.fetch, conn, picks, as_of)
     _step(conn, "finra_short_volume", finra.fetch, conn, picks)
-    _step(conn, "short_interest", prices.short_interest, conn, picks, as_of)
+    _step(conn, "short_interest_float", prices.short_interest, conn, picks, as_of)
     _step(conn, "google_trends", trends.fetch, conn, picks)
+    _step(conn, "earnings_dates", earnings.fetch, conn, picks)
+    _step(conn, "news", news.fetch, conn, picks)
+    _step(conn, "stocktwits", stocktwits.fetch, conn, picks, as_of)
     return picks
 
 

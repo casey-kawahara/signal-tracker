@@ -28,6 +28,21 @@ CREATE TABLE IF NOT EXISTS trends_daily (
 CREATE TABLE IF NOT EXISTS short_volume (
     ticker TEXT, date TEXT, short_volume REAL, total_volume REAL, PRIMARY KEY (ticker, date)
 );
+CREATE TABLE IF NOT EXISTS earnings (   -- earnings reports, keyed by the first session to react
+    ticker TEXT, react_date TEXT, report_date TEXT, eps_estimate REAL, eps_actual REAL,
+    surprise_pct REAL, fetched_at TEXT, PRIMARY KEY (ticker, react_date)
+);
+CREATE TABLE IF NOT EXISTS news (   -- company headlines, collected daily from Yahoo
+    ticker TEXT, published TEXT, title TEXT, publisher TEXT, url TEXT, tone REAL,
+    PRIMARY KEY (ticker, url)
+);
+CREATE TABLE IF NOT EXISTS stocktwits_daily (
+    ticker TEXT, date TEXT, messages INTEGER, bullish INTEGER, bearish INTEGER, watchers INTEGER,
+    PRIMARY KEY (ticker, date)
+);
+CREATE TABLE IF NOT EXISTS float_shares (
+    ticker TEXT, date TEXT, float_shares REAL, PRIMARY KEY (ticker, date)
+);
 CREATE TABLE IF NOT EXISTS short_interest (
     ticker TEXT, date TEXT, short_pct_float REAL, days_to_cover REAL, PRIMARY KEY (ticker, date)
 );

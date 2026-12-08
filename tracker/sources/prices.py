@@ -41,9 +41,11 @@ def fetch(conn, tickers, period=None):
 
 
 def short_interest(conn, tickers, today):
-    """Snapshot of short % of float from Yahoo (which republishes FINRA's twice-monthly data)."""
+    """Snapshot of short % of float and float size from Yahoo (which republishes FINRA's
+    twice-monthly short interest)."""
     if config.OFFLINE:
-        return
+        from . import synthetic
+        return synthetic.float_short(conn, tickers, today)
     import yfinance as yf
     for t in tickers:
         try:
@@ -51,6 +53,9 @@ def short_interest(conn, tickers, today):
         except Exception as e:
             log.warning("short interest %s failed: %s", t, e)
             continue
+        fl = info.get("floatShares")
+        if fl:
+            conn.execute("INSERT OR REPLACE INTO float_shares VALUES (?,?,?)", (t, today, float(fl)))
         pct = info.get("shortPercentOfFloat")
         dtc = info.get("shortRatio")
         if pct is not None:

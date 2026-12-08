@@ -188,6 +188,7 @@ svg text { fill: var(--faint); font-size: 11px; }
 .chartwrap { position: relative; }
 .tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--panel); font-size: 12px; padding: 6px 8px; border-radius: 8px; white-space: nowrap; transform: translate(-50%, -110%); display: none; z-index: 2; }
 .empty { color: var(--muted); padding: 18px; text-align: center; }
+.featured .tile.empty { min-height: 0; }
 .sim { background: var(--warn-bg); color: var(--ink); border-radius: 12px; padding: 10px 14px; margin-bottom: 18px; font-size: 14px; }
 .sim b { color: var(--warn); }
 .note p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
@@ -256,6 +257,17 @@ const PLAIN = {
   overbought: "It has risen so fast that a pullback is common.",
   buzz_with_news: "Reddit chatter is rising and upbeat, and there's real company news behind it.",
   short_pressure: "More traders are betting against it while the price rises, which can force them to buy back.",
+  market_tailwind: "Small stocks as a group are rising this week, and most stocks move with the crowd.",
+  market_headwind: "Small stocks as a group are falling this week, and most stocks move with the crowd.",
+  fear_spike: "Investors got nervous this week (the VIX fear index jumped), and small stocks usually get sold first.",
+  earnings_pop: "It just jumped on its earnings report, and stocks often keep drifting the way they moved.",
+  earnings_drop: "It just fell on its earnings report, and stocks often keep drifting the way they moved.",
+  news_backed_move: "It jumped on real company news, and moves with news behind them fade less than pure hype.",
+  good_news: "The latest headlines are clearly good news (an approval, a contract, an upgrade).",
+  bad_news: "The latest headlines are clearly bad news (a share sale, a lawsuit, a downgrade).",
+  squeeze_setup: "Lots of traders are betting against it, few shares trade, and buyers are piling in. That can force a short squeeze.",
+  crowd_euphoric: "Almost everyone on StockTwits is cheering after a big run-up. When the crowd is all in, there are few buyers left.",
+  crowd_bearish: "Most traders posting on StockTwits expect it to fall.",
 };
 const NONE = "No strong signals right now, so this call is close to a coin flip.";
 const confWord = c => c >= 0.3 ? "High" : c >= 0.1 ? "Medium" : "Low";
@@ -375,6 +387,7 @@ function hero() {
     `<span class="chipx"><b>${calls.length}</b> picks ${D.scanned && !D.simulation ? `from ${D.scanned.toLocaleString()} stocks` : D.simulation ? "on the last day" : "today"}</span>`,
     `<span class="chipx"><span class="up">▲ <b class="up">${ups}</b> up</span><span class="minisplit"><span style="flex:${ups};background:var(--up)"></span><span style="flex:${downs};background:var(--down)"></span></span><span class="down">▼ <b class="down">${downs}</b> down</span></span>`,
     hype ? `<span class="chipx" style="color:var(--warn)">⚠ <b style="color:var(--warn)">${hype}</b> hype warning${hype === 1 ? "" : "s"}</span>` : "",
+    marketChip(),
     `<span class="chipx">Prices through <b>${esc(shortDate(D.latest_as_of))}</b></span>`].join("") : "";
 }
 
@@ -382,13 +395,34 @@ function hero() {
 function badges(p) {
   const out = [], d = p.picked_detail || {}, sg = p.signals || {};
   if (p.pump_flag) out.push(`<span class="badge warn">⚠ Hype</span>`);
+  if (earningsSoon(p)) out.push(`<span class="badge warn" title="An earnings report lands before this call is checked, so the price could swing either way. Confidence is lowered.">Earnings ${esc(earningsSoon(p))}</span>`);
   if (d.vol_ratio >= 1.8) out.push(`<span class="badge hot" title="Trading volume vs normal">Volume ${d.vol_ratio >= 2.5 ? Math.round(d.vol_ratio) + "×" : "↑"}</span>`);
   if (d.mentions >= 5 && (d.mentions + 3) / ((d.mentions_prev || 0) + 3) >= 1.8) out.push(`<span class="badge hot" title="Reddit mentions in a day">Reddit ${d.mentions_prev || 0}→${d.mentions}</span>`);
   else if (sg.mentions >= 10) out.push(`<span class="badge" title="Reddit mentions in a day">Reddit ${Math.round(sg.mentions)}</span>`);
   if (d.change != null && Math.abs(d.change) >= 0.08) out.push(`<span class="badge ${d.change > 0 ? "ok" : "bad"}" title="Price move on the day it was picked">${spct(d.change, 0)} day</span>`);
   if (sg.dilution_30d) out.push(`<span class="badge bad" title="Filed to sell new shares in the past 30 days">Selling shares</span>`);
   if (sg.insider_net_30d > 0) out.push(`<span class="badge ok">Insiders buying</span>`);
+  if (sg.news_count > 0) out.push(`<span class="badge${sg.news_tone > 0.3 ? " ok" : sg.news_tone < -0.3 ? " bad" : ""}" title="Company headlines since the last close">News${sg.news_tone > 0.3 ? " ▲" : sg.news_tone < -0.3 ? " ▼" : ""}</span>`);
+  if (sg.short_pct_float > 0.2) out.push(`<span class="badge hot" title="Share of tradable shares sold short">${pct(sg.short_pct_float)} short</span>`);
   return out.join("");
+}
+function addBdays(s, n) {
+  const d = new Date(s + "T12:00:00");
+  while (n > 0) { d.setDate(d.getDate() + 1); if (d.getDay() % 6) n--; }
+  return d.toISOString().slice(0, 10);
+}
+function earningsSoon(p) {
+  const n = (p.signals || {}).earnings_next_days;
+  if (n == null || n <= 0 || n > (p.horizon === "1d" ? 1 : 5)) return "";
+  return shortDate(addBdays(p.as_of, n));
+}
+function marketChip() {
+  const s = (D.today[0] || {}).signals || {};
+  if (s.mkt_ret_5d == null && s.vix == null) return "";
+  const parts = [];
+  if (s.mkt_ret_5d != null) parts.push(`Small caps <b class="${cls(s.mkt_ret_5d)}">${s.mkt_ret_5d > 0 ? "▲" : "▼"} ${spct(Math.abs(s.mkt_ret_5d)).replace("+", "")}</b> this week`);
+  if (s.vix != null) parts.push(`Fear index <b>${Math.round(s.vix)}</b> <span class="sub">${s.vix >= 25 ? "high" : s.vix >= 18 ? "normal" : "calm"}</span>`);
+  return `<span class="chipx" title="How small stocks as a group (IWM) did over 5 days, and the VIX, which measures how nervous investors are">${parts.join(" · ")}</span>`;
 }
 function card(p, i) {
   const up = p.direction === "up", col = up ? "var(--up)" : "var(--down)", sg = p.signals || {};
@@ -416,6 +450,14 @@ function facts(sg) {
   add("Plans to sell new shares", "SEC filings in the past 30 days", sg.dilution_30d ? '<span class="down">Yes</span>' : "None found");
   add("Insiders buying", "Company leaders, past 30 days", sg.insider_net_30d > 0 ? '<span class="up">Yes</span>' : "No");
   if (sg.reverse_split_60d) add("Reverse split", "In the past 60 days", '<span class="down">Yes</span>');
+  if (sg.earnings_move != null) add("Moved on its latest earnings", "Report in the past 3 trading days", `<span class="${cls(sg.earnings_move)}">${spct(sg.earnings_move)}</span>${sg.earnings_surprise != null ? ` <span class="sub">(${sg.earnings_surprise > 0 ? "beat" : "missed"} estimates)</span>` : ""}`);
+  if (sg.earnings_next_days != null) add("Next earnings report", "Results can swing the price either way", sg.earnings_next_days <= 10 ? `In ${sg.earnings_next_days} trading day${sg.earnings_next_days === 1 ? "" : "s"}` : "Not in the next 2 weeks");
+  if (sg.news_count != null) add("News headlines since the last close", "Yahoo Finance", sg.news_count ? `${sg.news_count} <span class="sub">${sg.news_tone > 0.3 ? "mostly good" : sg.news_tone < -0.3 ? "mostly bad" : "mixed or neutral"}</span>` : "None");
+  if (sg.float_shares != null) add("Shares available to trade (float)", "Under 30M is small, so it can move fast", sg.float_shares >= 1e9 ? (sg.float_shares / 1e9).toFixed(1) + "B" : (sg.float_shares / 1e6).toFixed(sg.float_shares < 1e7 ? 1 : 0) + "M");
+  if (sg.short_pct_float != null) add("Float sold short", "Over 20% is heavy; a rally can force a squeeze", pct(sg.short_pct_float));
+  if (sg.st_bull_ratio != null) add("StockTwits mood, past day", `${Math.round(sg.st_tagged)} posts tagged bullish or bearish`, `<span class="${sg.st_bull_ratio >= 0.5 ? "up" : "down"}">${pct(sg.st_bull_ratio)} bullish</span>`);
+  if (sg.mkt_ret_5d != null) add("Small stocks as a group, past week", "Russell 2000 fund (IWM)", `<span class="${cls(sg.mkt_ret_5d)}">${spct(sg.mkt_ret_5d)}</span>`);
+  if (sg.vix != null) add("Fear index (VIX)", "How nervous investors are; about 18 is normal", `${sg.vix.toFixed(0)}${sg.vix_chg_5d != null ? ` <span class="${cls(-sg.vix_chg_5d)}">${spct(sg.vix_chg_5d, 0)} this week</span>` : ""}`);
   return `<table class="facts">${rows.join("")}</table>`;
 }
 function stockDetail(p) {
@@ -434,6 +476,8 @@ function stockDetail(p) {
       <p class="sub" style="margin:4px 0 0">${p.picked_rank ? `Ranked #${p.picked_rank} for unusual attention. ` : ""}Getting attention doesn't mean the stock will go up; the call is separate.</p>` : ""}
     <h4>Everything that went into the call</h4>
     ${reasons ? `<ul class="reasons">${reasons}</ul>` : `<p style="margin:0">${NONE}</p>`}
+    ${earningsSoon(p) ? `<p class="sub" style="margin:6px 0 0">Earnings are due ${esc(earningsSoon(p))}, before this call is checked. Results can swing the price either way, so the call was pulled halfway back toward a coin flip.</p>` : ""}
+    ${(p.news || []).length ? `<h4>Latest headlines</h4><ul class="reasons">${p.news.map(n => `<li class="dot">${/^https?:\/\//.test(n.url) ? `<a href="${esc(n.url)}" target="_blank" rel="noopener" style="color:inherit">${esc(n.title)}</a>` : esc(n.title)} <span class="sub">${esc(n.publisher)} · ${esc(shortDate(n.published.slice(0, 10)))}</span></li>`).join("")}</ul>` : ""}
     <h4>What we looked at</h4>${facts(p.signals)}
     <h4>Past ${H[hz].tab.toLowerCase()} calls for ${esc(t)}</h4>
     ${past.length ? `<div class="strip">${past.map(r => `<span class="${r.correct ? "r" : "w"}" title="${esc(shortDate(r.as_of))}: called ${r.direction}, moved ${spct(r.actual_return)}"></span>`).join("")}</div>

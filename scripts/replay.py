@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from tracker import backtest, config, db, predict, report, scanner  # noqa: E402
 
-RAW = ("filings", "trends_daily", "short_volume", "splits", "reddit_daily", "short_interest")
+RAW = ("filings", "earnings", "news", "stocktwits_daily", "float_shares", "trends_daily", "short_volume", "splits", "reddit_daily", "short_interest")
 
 
 def _copy_all(src, dst, table):
@@ -57,20 +57,22 @@ def replay(days=30, source=None, out_dir=None, note=None, fetch=False):
     tmp = Path(tempfile.mkdtemp())
     pool = config.REPLAY_POOL
     if source is None:
-        from tracker.sources import finra, prices, sec, trends
+        from tracker.sources import earnings, finra, prices, sec, trends
         src = db.connect(tmp / "full.db")
         src.row_factory = sqlite3.Row
-        prices.fetch(src, [config.MARKET_TICKER] + pool, period="2y")
+        prices.fetch(src, config.CONTEXT_TICKERS + pool, period="2y")
         if config.OFFLINE or fetch:
             sec.fetch(src, pool)
+            earnings.fetch(src, pool)
         if config.OFFLINE:
             trends.fetch(src, pool)
             finra.fetch(src, pool)
     else:
         src = sqlite3.connect(source)
         src.row_factory = sqlite3.Row
-    pool = [r[0] for r in src.execute("SELECT DISTINCT ticker FROM prices WHERE ticker != ?",
-                                      (config.MARKET_TICKER,))]
+    ctx = config.CONTEXT_TICKERS
+    pool = [r[0] for r in src.execute(
+        f"SELECT DISTINCT ticker FROM prices WHERE ticker NOT IN ({','.join('?' * len(ctx))})", ctx)]
     sim = db.connect(tmp / "sim.db")
     for t in RAW:
         _copy_all(src, sim, t)
