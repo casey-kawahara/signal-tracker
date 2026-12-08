@@ -5,7 +5,7 @@ from datetime import date, datetime, timezone
 
 import pandas as pd
 
-from . import config, db, model, signals
+from . import config, db, learn, model, signals
 
 log = logging.getLogger(__name__)
 
@@ -31,7 +31,7 @@ def make_predictions(conn, tickers=None, today=None, max_stale_days=5):
             if conn.execute("SELECT 1 FROM predictions WHERE as_of=? AND ticker=? AND horizon=?",
                             (as_of, t, h)).fetchone():
                 continue  # already locked for this trading day
-            p = model.predict(s, h)
+            p = model.predict(s, h, learn.weights_for(conn, as_of, h))
             row = {
                 "created_at": now_utc(), "as_of": as_of, "ticker": t, "horizon": h,
                 "direction": p["direction"], "prob_up": p["prob_up"],

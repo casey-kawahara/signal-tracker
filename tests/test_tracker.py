@@ -1,3 +1,4 @@
+import json
 import os
 import sqlite3
 from datetime import date, timedelta
@@ -124,3 +125,74 @@ def test_spac_shells_are_skipped():
     base = {"price": 10.0, "market_cap": 3e8, "volume": 5e6, "avg_volume": 1e5}
     assert not scanner.eligible({**base, "name": "TRG Latin America Acquisitions"})
     assert scanner.eligible({**base, "name": "Brand Engagement Network Inc."})
+
+
+# ---------- learning from past calls ----------
+from tracker import learn  # noqa: E402
+
+
+def _fake_call(conn, as_of, target, ret, rules, horizon="1d"):
+    """Insert a checked call where the given rules fired (bypasses the hash chain on purpose)."""
+    reasons = json.dumps([{"rule": r, "weight": 0} for r in rules])
+    cur = conn.execute(
+        "INSERT INTO predictions (created_at, as_of, ticker, horizon, direction, prob_up, "
+        "confidence, base_close, signals, reasons, pump_flag, prev_hash, hash) "
+        "VALUES ('x',?,?,?,'down',0.4,0.2,1,'{}',?,0,'x','x')",
+        (as_of, f"T{conn.execute('SELECT COUNT(*) FROM predictions').fetchone()[0]}", horizon, reasons))
+    conn.execute("INSERT INTO outcomes VALUES (?,?,?,?,?,?,?)",
+                 (cur.lastrowid, "x", target, 1 + ret, ret, 0.0, int(ret < 0)))
+
+
+def test_no_history_keeps_starting_weights(tmp_path):
+    c = db.connect(tmp_path / "w.db")
+    w = learn.weights_for(c, "2026-12-01", "1d")
+    assert w == pytest.approx(learn.starting_weights("1d"))
+
+
+def test_rule_that_keeps_being_right_gains_weight_and_wrong_loses(tmp_path):
+    c = db.connect(tmp_path / "w.db")
+    for i in range(150):  # pump_pattern leans down and was right; uptrend leans up and was wrong
+        d = (date(2026, 6, 1) + timedelta(i)).isoformat()
+        _fake_call(c, d, d, -0.05, ["pump_pattern", "uptrend"])
+    w = learn.weights_for(c, "2026-11-03", "1d")
+    s = learn.starting_weights("1d")
+    assert w["pump_pattern"] < s["pump_pattern"] < 0       # stronger "down"
+    assert w["pump_pattern"] >= learn.MAX_MULT * s["pump_pattern"]  # but capped
+    assert 0 <= w["uptrend"] < s["uptrend"]                 # weaker, never flipped
+    assert w["dilution"] == s["dilution"]                   # never fired: unchanged
+
+
+def test_few_results_barely_move_weights(tmp_path):
+    c = db.connect(tmp_path / "w.db")
+    for i in range(4):  # 4 misses on different days
+        _fake_call(c, f"2026-11-0{i + 1}", f"2026-11-0{i + 2}", 0.05, ["pump_pattern"])
+    w = learn.weights_for(c, "2026-11-03", "1d")["pump_pattern"]
+    assert w < 0 and abs(w) > 0.75 * 0.5
+
+
+def test_no_look_ahead_and_weights_are_locked(tmp_path):
+    c = db.connect(tmp_path / "w.db")
+    for i in range(40):
+        _fake_call(c, "2026-11-01", "2026-11-10", -0.05, ["uptrend"])  # result known Nov 10
+    assert learn.weights_for(c, "2026-11-05", "1d")["uptrend"] == pytest.approx(0.15)
+    assert learn.weights_for(c, "2026-11-11", "1d")["uptrend"] < 0.15
+
+
+def test_one_market_day_counts_once(tmp_path):
+    c = db.connect(tmp_path / "w.db")
+    for i in range(30):  # 30 stocks, all called the same day, all wrong
+        _fake_call(c, "2026-11-01", "2026-11-02", 0.05, ["pump_pattern"])
+    w = learn.weights_for(c, "2026-11-03", "1d")["pump_pattern"]
+    assert -0.5 < w < -0.4
+    with pytest.raises(sqlite3.DatabaseError, match="locked"):
+        c.execute("UPDATE weights SET weight = 1")
+
+
+def test_predictions_use_and_record_learned_weights(conn):
+    _lock_one(conn)
+    as_of = conn.execute("SELECT as_of FROM predictions").fetchone()[0]
+    assert conn.execute("SELECT COUNT(*) FROM weights WHERE as_of=?", (as_of,)).fetchone()[0] \
+        == 2 * len(model.RULES)
+    from tracker import report
+    s = report.build(conn)["learning"]["horizons"]["1d"]
+    assert s["latest"] == as_of and len(s["rules"]) == len(model.RULES)

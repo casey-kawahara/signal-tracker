@@ -135,6 +135,16 @@ h2.lvl3 { margin-top: 34px; font-size: 14px; color: var(--muted); }
 .rowcard .spark { height: 28px; }
 .rowcard .pill { font-size: 12px; padding: 2px 8px; }
 @media (max-width: 420px) { .rowcard { grid-template-columns: 60px 1fr auto; } .rowcard .spark { display: none; } }
+.wrow { display: grid; grid-template-columns: minmax(150px, 1.3fr) 1.4fr 96px; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.wrow:last-child { border-bottom: 0; }
+.wrow .nm { font-weight: 600; font-size: 14px; }
+.wrow .nm .sub { display: block; font-weight: 400; font-size: 12px; }
+.wbar { position: relative; height: 10px; background: var(--chip); border-radius: 5px; }
+.wbar .fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 5px; background: var(--accent); }
+.wbar .start { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink); border-radius: 1px; }
+.wmeta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 4px; gap: 8px; }
+.whist { width: 96px; height: 30px; display: block; }
+@media (max-width: 560px) { .wrow { grid-template-columns: 1fr 72px; } .wrow .wcol { grid-column: 1 / -1; grid-row: 2; } .whist { width: 72px; } }
 .morelist { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
 .morerow { display: grid; grid-template-columns: 180px 1fr auto; gap: 14px; align-items: center; width: 100%; padding: 12px 16px; border: 0; border-bottom: 1px solid var(--line); background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; }
 .morerow:last-child { border-bottom: 0; }
@@ -243,7 +253,7 @@ const PLAIN = {
 const NONE = "No strong signals right now, so this call is close to a coin flip.";
 const confWord = c => c >= 0.3 ? "High" : c >= 0.1 ? "Medium" : "Low";
 function headline(p) {
-  const rs = p.reasons || [];
+  const rs = (p.reasons || []).filter(r => r.weight);
   if (!rs.length) return NONE;
   const agree = rs.filter(r => (r.weight > 0) === (p.direction === "up"));
   const pick = (agree.length ? agree : rs).slice().sort((a, b) => Math.abs(b.weight) - Math.abs(a.weight))[0];
@@ -404,7 +414,7 @@ function stockDetail(p) {
   const t = p.ticker, other = D.today.find(x => x.ticker === t && x.horizon !== hz);
   const rec = (D.live[hz] && D.live[hz].per_ticker || {})[t];
   const past = D.recent.filter(r => r.ticker === t && r.horizon === hz).slice(0, 20).reverse();
-  const reasons = (p.reasons || []).map(r => `<li class="${r.weight > 0 ? "pos" : "neg"}">${esc(PLAIN[r.rule] || r.why)}</li>`).join("");
+  const reasons = (p.reasons || []).map(r => `<li class="${(r.weight || r.start_weight) > 0 ? "pos" : "neg"}">${esc(PLAIN[r.rule] || r.why)}${learnNote(r)}</li>`).join("");
   const closes = (p.spark || []).map((c, i, a) => ({ i, date: "", close: c }));
   return `<div class="mini">
       <div class="k"><div class="l">The call (${H[hz].tab.toLowerCase()})</div><div class="v ${p.direction}">${p.direction === "up" ? "▲ Up" : "▼ Down"}</div><div class="c">${pct(p.prob_up)} chance of closing higher</div></div>
@@ -420,6 +430,14 @@ function stockDetail(p) {
     <h4>Past ${H[hz].tab.toLowerCase()} calls for ${esc(t)}</h4>
     ${past.length ? `<div class="strip">${past.map(r => `<span class="${r.correct ? "r" : "w"}" title="${esc(shortDate(r.as_of))}: called ${r.direction}, moved ${spct(r.actual_return)}"></span>`).join("")}</div>
       <p class="sub" style="margin:6px 0 0">${rec ? `Right ${rec.right} of ${rec.n} times. ` : ""}Green = right, red = wrong, oldest first.</p>` : '<p class="sub" style="margin:0">None checked yet.</p>'}`;
+}
+function learnNote(r) {
+  if (r.start_weight == null || !r.start_weight) return "";
+  const m = r.weight / r.start_weight;
+  if (m === 0) return ` <span class="sub">(switched off: this signal hasn't been right often enough lately)</span>`;
+  if (m >= 1.1) return ` <span class="sub">(counts more than it used to: it's been right more often than expected)</span>`;
+  if (m <= 0.9) return ` <span class="sub">(counts less than it used to: it's been wrong more often than expected)</span>`;
+  return "";
 }
 let visible = [];
 function rowcard(p, i) {
@@ -505,12 +523,59 @@ function backtestDetail() {
     ${s.rules.filter(r => r.fired).sort((a, b) => b.hit_rate - a.hit_rate).map(r => hbar(r.rule.replace(/_/g, " "), r.hit_rate, `${r.why} · fired ${r.fired} times · leans ${r.says}`, r.hit_rate >= 0.5 ? "var(--accent)" : "var(--faint)")).join("")}
     <p class="sub">Rules that never fired here: ${s.rules.filter(r => !r.fired).map(r => r.rule.replace(/_/g, " ")).join(", ") || "none"}.</p>`;
 }
+const RULE_NAME = { pump_pattern: "Hype spike, no news", overextended: "Big run-up", capitulation: "Sharp sell-off", dilution: "Selling new shares", reverse_split: "Reverse split", insider_buying: "Insiders buying", uptrend: "Climbing trend", downtrend: "Sliding trend", oversold: "Fell too fast", overbought: "Rose too fast", buzz_with_news: "Buzz with real news", short_pressure: "Short squeeze pressure" };
+const ruleName = r => RULE_NAME[r] || r.replace(/_/g, " ");
+function learnState() {
+  const L = D.learning && D.learning.horizons && D.learning.horizons[hz];
+  if (!L) return null;
+  const moved = L.rules.filter(r => r.start && Math.abs(r.weight / r.start - 1) >= 0.05);
+  return { L, up: moved.filter(r => r.weight / r.start > 1), down: moved.filter(r => r.weight / r.start < 1), off: L.rules.filter(r => r.start && r.weight === 0) };
+}
+function whist(vals, start) {
+  if (!vals || vals.length < 2) return `<span class="sub" style="font-size:12px">history starts tomorrow</span>`;
+  const W = 96, Hh = 30, hi = Math.abs(start) * D.learning.max_mult;
+  const x = i => 2 + i * (W - 4) / (vals.length - 1), y = v => 3 + (hi - Math.abs(v)) * (Hh - 6) / (hi || 1);
+  const d = vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1)).join("");
+  return `<svg class="whist" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none" role="img" aria-label="Weight over ${vals.length} days, from ${Math.abs(vals[0]).toFixed(2)} to ${Math.abs(vals[vals.length - 1]).toFixed(2)}"><title>Weight over the last ${vals.length} runs (dashed line = starting weight)</title>
+    <line x1="0" x2="${W}" y1="${y(start)}" y2="${y(start)}" stroke="var(--faint)" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>
+    <path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;
+}
+function learnDetail() {
+  const st = learnState(), cfg = D.learning || {};
+  const slow = `<h4>Why it learns slowly</h4><p class="sub" style="margin-top:0">A few weeks of small-stock moves are mostly luck, so it learns slowly on purpose. Each signal is treated as if it already had ${cfg.prior_calls || 60} days of results at its starting strength, so a short streak barely moves it. Even then, it takes doing about ${Math.round((cfg.scale || 0.15) * 100)} points better than expected to double a weight, and that much worse to switch it off. Stocks called on the same day tend to move together with the market, so a day counts once, not once per stock. Older results fade to half weight after ${cfg.half_life_days || 90} days. A weight can drop to zero but never flip direction or grow past ${cfg.max_mult || 2}× where it started.</p>`;
+  const intro = `<p class="sub" style="margin-top:0">Each signal starts with the weight we gave it by hand. Every morning, before making new calls, the picker looks back at every call that has been checked: when a signal fired, did the stock move the way that signal said it would? Signals that keep being right count for more; signals that keep being wrong count for less, and can be switched off.</p>`;
+
+  if (!st) return intro + `<div class="empty">The first weights are recorded on the next morning run.</div>` + slow;
+  const { L, up, down, off } = st, c = L.compare;
+  const rules = L.rules.filter(r => r.start).sort((a, b) => (b.n > 0) - (a.n > 0) || Math.abs(b.weight / b.start - 1) - Math.abs(a.weight / a.start - 1));
+  const scaleMax = Math.max(...rules.map(r => Math.max(Math.abs(r.weight), Math.abs(r.start)))) || 1;
+  const row = r => {
+    const m = r.weight / r.start, word = r.weight === 0 ? "Switched off" : m >= 1.05 ? `Counts ${Math.round((m - 1) * 100)}% more` : m <= 0.95 ? `Counts ${Math.round((1 - m) * 100)}% less` : "About the same";
+    return `<div class="wrow"><div class="nm">${esc(ruleName(r.rule))}<span class="sub">Points ${r.start > 0 ? "▲ up" : "▼ down"} · ${r.n ? `right ${r.right} of ${r.n} times` : "hasn't fired yet"}</span></div>
+      <div class="wcol"><div class="wbar" title="Weight now ${Math.abs(r.weight).toFixed(2)}, started at ${Math.abs(r.start).toFixed(2)}"><div class="fill" style="width:${(Math.abs(r.weight) / scaleMax * 100).toFixed(1)}%"></div><div class="start" style="left:calc(${(Math.abs(r.start) / scaleMax * 100).toFixed(1)}% - 1px)"></div></div>
+        <div class="wmeta"><span>${word}</span><span>${Math.abs(r.start).toFixed(2)} → <b style="color:var(--ink)">${Math.abs(r.weight).toFixed(2)}</b></span></div></div>
+      ${whist(r.history, r.start)}</div>`;
+  };
+  return intro + `<div class="mini">
+      ${mk("Counting more", up.length, up.length ? up.map(r => ruleName(r.rule)).join(", ") : "no signal has earned more weight yet")}
+      ${mk("Counting less", down.length, down.length ? down.map(r => ruleName(r.rule)).join(", ") : "no signal has lost weight yet")}
+      ${mk("Learned from", L.learned_from, `checked ${H[hz].tab.toLowerCase()} calls · tracking since ${esc(shortDate(L.since))}`)}
+      ${mk("Did learning help?", c.changed ? `${c.learned_right - c.start_right >= 0 ? "+" : ""}${c.learned_right - c.start_right}` : "Not yet", c.n ? (c.changed ? `calls right vs the starting weights, on ${c.changed} call${c.changed === 1 ? "" : "s"} where they disagreed` : `learning hasn't changed any call yet (${c.n} checked)`) : "shows once calls made with learned weights are checked", c.changed ? cls(c.learned_right - c.start_right) : "")}
+    </div>
+    <h4>Each signal's weight: starting point (black mark) vs now (bar)</h4>
+    <div>${rules.map(row).join("")}</div>
+    <p class="sub">Small lines on the right show each weight day by day; the dashed line is where it started. ${off.length ? `Switched off for now: ${off.map(r => ruleName(r.rule)).join(", ")}.` : ""}</p>
+    <h4>Weight changes, newest first</h4>
+    ${L.changes.length ? `<div class="tablewrap"><table class="data"><tr><th>Day</th><th>Signal</th><th>Before</th><th>After</th><th>Vs start</th></tr>${L.changes.map(x => `<tr><td>${esc(shortDate(x.date))}</td><td>${esc(ruleName(x.rule))}</td><td>${Math.abs(x.from).toFixed(3)}</td><td>${Math.abs(x.to).toFixed(3)}</td><td class="sub">${spct(x.to / x.start - 1, 0)}</td></tr>`).join("")}</table></div>`
+      : `<p class="sub" style="margin:0">No changes yet. Weights recorded on ${L.days} day${L.days === 1 ? "" : "s"} so far; each new checked call can nudge them.</p>`}` + slow;
+}
 function howDetail() {
   const names = { yahoo_screener: "Stock scan", reddit_mentions: "Reddit mentions", reddit_tone: "Reddit tone", prices: "Prices", sec: "SEC filings", finra_short_volume: "Short selling", short_interest: "Short interest", google_trends: "Google searches" };
   const list = (D.sources || []).filter(s => names[s.step]);
   return `<div class="note">
     <p><b>How stocks are picked.</b> Every weekday before the market opens, the tracker scans US stocks worth $20 million to $2 billion that trade at least 300,000 shares a day, skipping blank-check shells (SPACs). It ranks them by unusual attention: trading volume compared with normal, the jump in Reddit mentions, and the size of yesterday's price move. The top picks are locked in before any call is made, so every pick counts toward the score.</p>
     <p><b>How calls are made.</b> For each pick it gathers prices and trading activity, SEC filings (plans to sell new shares, insiders buying), Reddit chatter, Google searches and short selling. A short list of simple rules turns that into a call. Confidence shows how strongly the rules agree; "low" is common and honest.</p>
+    <p><b>How it learns.</b> Each morning the rules are reweighted by how often they've actually been right on past checked calls, slowly and with limits so a lucky or unlucky week can't swing them. See "How the picker is learning" for the details and the history.</p>
     <p><b>Kept honest.</b> Calls can never be changed after they're made. Each is locked with a timestamp, chained to the one before it, and saved publicly on GitHub every day.</p>
     <p>This is an experiment, not investment advice. Small stocks are risky and a few weeks of results can be luck.</p></div>
     ${list.length ? `<h4>Data sources on the last run</h4><div class="badges">${list.map(s => `<span class="badge ${s.status === "ok" ? "ok" : s.status === "partial" ? "warn" : s.status === "skipped" ? "" : "bad"}" title="${esc(s.detail)}">${names[s.step]} ${s.status === "ok" ? "✓" : s.status === "partial" ? "partly working" : s.status === "skipped" ? "not set up" : "not working"}</span>`).join("")}</div>` : ""}
@@ -525,6 +590,7 @@ function deeper() {
   const okSources = srcs.filter(x => x.status === "ok").length, allSources = srcs.length;
   const tiles = [
     { id: "score", title: "Track record", fn: scoreDetail, body: s.n ? `<div class="big">${pct(s.hit_rate)}</div><div class="note">right, vs ${pct(Math.max(s.always_up, s.always_down ?? 0))} for simple guessing</div>${lineChart(s.series, [{ key: "model", label: "Our calls", color: "var(--accent)" }], { height: 40, axis: false, base: 0.5, fmt: v => pct(v) })}` : `<div class="note">Results show up once the first calls are checked.</div>` },
+    { id: "learn", title: "How the picker is learning", fn: learnDetail },
     { id: "vs", title: "Vs. the S&P 500", fn: vsDetail, body: p && p.days ? `<div class="pair"><div class="ours">Our picks<b>${money(p.up)}</b></div><div>S&amp;P 500<b>${money(p.market)}</b></div><div>Every call<b style="color:var(--warn)">${money(p.both)}</b></div></div><div class="note">from $1,000 on ${esc(shortDate(p.start_date))}</div>` : `<div class="note">What $1,000 following the picks would be worth vs the index.</div>` },
     { id: "calls", title: "Every past call", fn: recentDetail, body: recent.length ? `<div class="strip">${recent.map(r => `<span class="${r.correct ? "r" : "w"}" title="${esc(r.ticker)} ${esc(shortDate(r.as_of))}"></span>`).join("")}</div><div class="note">Last ${recent.length} ${H[hz].tab.toLowerCase()} calls: green right, red wrong</div>` : `<div class="note">Each call, what happened, and whether it was right.</div>` },
     { id: "hype", title: "Hype warnings", fn: pumpsDetail, body: `<div class="big">${D.pumps.length}</div><div class="note">${done.length ? `${fell} of ${done.length} fell the week after` : "flagged so far"}</div>` },
@@ -533,6 +599,7 @@ function deeper() {
   ];
   const sums = {
     score: s.n ? `${pct(s.hit_rate)} right over ${s.n} calls, with a chart over time and by confidence` : "Once calls are checked",
+    learn: (() => { const st = learnState(); if (!st) return "Reweights each signal by its track record. Starts on the next run"; const n = st.up.length + st.down.length; return n ? `${st.up.length} signal${st.up.length === 1 ? "" : "s"} counting more, ${st.down.length} counting less, from ${st.L.learned_from} checked calls` : `Weights still at their starting points, ${st.L.learned_from} checked calls so far`; })(),
     vs: p && p.days ? `${money(p.up)} following the picks · ${money(p.market)} in the S&P 500 · ${money(p.both)} following every call` : "Once calls are checked",
     calls: recent.length ? `${D.recent.filter(r => r.horizon === hz).length} checked calls, each with what actually happened` : "Nothing checked yet",
     hype: `${D.pumps.length} flagged${done.length ? `, ${fell} of ${done.length} fell the week after` : ""}`,

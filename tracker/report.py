@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 import numpy as np
 import pandas as pd
 
-from . import config, db
+from . import config, db, learn
 
 TEMPLATE = (config.ROOT / "tracker" / "template.html")
 
@@ -168,6 +168,7 @@ def build(conn):
         "backtest": json.loads(bt["summary"]) if bt else None,
         "chain": {"ok": ok, "count": count, "pending": pending},
         "runs": runs,
+        "learning": learn.summary(conn),
     }
     return data
 

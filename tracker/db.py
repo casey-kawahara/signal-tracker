@@ -76,6 +76,22 @@ CREATE TRIGGER IF NOT EXISTS selections_no_update BEFORE UPDATE ON selections
 BEGIN SELECT RAISE(ABORT, 'picks are locked and cannot be edited'); END;
 CREATE TRIGGER IF NOT EXISTS selections_no_delete BEFORE DELETE ON selections
 BEGIN SELECT RAISE(ABORT, 'picks are locked and cannot be deleted'); END;
+CREATE TABLE IF NOT EXISTS weights (   -- rule weights used each day, learned from past calls
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    created_at TEXT NOT NULL,
+    as_of TEXT NOT NULL,
+    horizon TEXT NOT NULL,
+    rule TEXT NOT NULL,
+    start_weight REAL NOT NULL,
+    weight REAL NOT NULL,
+    n INTEGER NOT NULL,        -- checked calls where the rule fired
+    n_right INTEGER NOT NULL,  -- of those, how many moved the way the rule leans
+    UNIQUE (as_of, horizon, rule)
+);
+CREATE TRIGGER IF NOT EXISTS weights_no_update BEFORE UPDATE ON weights
+BEGIN SELECT RAISE(ABORT, 'weights are locked and cannot be edited'); END;
+CREATE TRIGGER IF NOT EXISTS weights_no_delete BEFORE DELETE ON weights
+BEGIN SELECT RAISE(ABORT, 'weights are locked and cannot be deleted'); END;
 CREATE TABLE IF NOT EXISTS runs (
     id INTEGER PRIMARY KEY AUTOINCREMENT, started_at TEXT, step TEXT, status TEXT, detail TEXT
 );

@@ -1,7 +1,8 @@
 """Rule-based predictor. Each rule nudges the odds of the stock closing higher.
 
 Kept deliberately simple and readable so it is clear why each call was made.
-The backtest reports how each rule did on past data, so weak rules can be dropped.
+The weights below are starting points: learn.py reweights them each day from how each rule's
+past calls turned out. The backtest reports how each rule did on past data.
 """
 import math
 
@@ -68,8 +69,11 @@ SIGNAL_KEYS = ["close", "ret_1d", "ret_5d", "ret_20d", "dist_ma20", "rsi14", "vo
                "short_ratio_z", "short_pct_float"]
 
 
-def predict(s, horizon):
+def predict(s, horizon, weights=None):
+    """weights: optional {rule: weight} learned from past calls (see learn.py); missing rules
+    keep their starting weight."""
     col = 3 if horizon == "1d" else 4
+    weights = weights or {}
     logit = BASE
     fired = []
     for rule in RULES:
@@ -78,8 +82,9 @@ def predict(s, horizon):
         except Exception:
             hit = False
         if hit:
-            logit += rule[col]
-            fired.append({"rule": rule[0], "why": rule[1], "weight": rule[col]})
+            w = weights.get(rule[0], rule[col])
+            logit += w
+            fired.append({"rule": rule[0], "why": rule[1], "weight": w, "start_weight": rule[col]})
     p = 1 / (1 + math.exp(-logit))
     return {
         "direction": "up" if p >= 0.5 else "down",
