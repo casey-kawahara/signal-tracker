@@ -14,7 +14,7 @@ import sys
 from datetime import date
 
 from . import backtest, config, db, predict, report, scanner
-from .sources import earnings, finra, prices, reddit, sec, trends
+from .sources import earnings, finra, news, prices, reddit, sec, stocktwits, trends
 
 log = logging.getLogger("tracker")
 
@@ -74,9 +74,11 @@ def collect(conn):
     _step(conn, "sec", sec.fetch, conn, picks)
     _step(conn, "reddit_tone", reddit.fetch, conn, picks, as_of)
     _step(conn, "finra_short_volume", finra.fetch, conn, picks)
-    _step(conn, "short_interest", prices.short_interest, conn, picks, as_of)
+    _step(conn, "short_interest_float", prices.short_interest, conn, picks, as_of)
     _step(conn, "google_trends", trends.fetch, conn, picks)
     _step(conn, "earnings_dates", earnings.fetch, conn, picks)
+    _step(conn, "news", news.fetch, conn, picks)
+    _step(conn, "stocktwits", stocktwits.fetch, conn, picks, as_of)
     return picks
 
 

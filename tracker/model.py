@@ -29,8 +29,15 @@ def is_pump(s):
         (_get(s, "volume_z") or 0) > 3 or \
         ((_get(s, "mention_jump") or 0) > 3 and (_get(s, "mentions") or 0) >= 10)
     jump = (_get(s, "ret_1d") or 0) > 0.10 or (_get(s, "ret_5d") or 0) > 0.30
-    no_news = (_get(s, "filings_3d") or 0) == 0
+    no_news = (_get(s, "filings_3d") or 0) == 0 and (_get(s, "news_count") or 0) == 0
     return buzz and jump and no_news
+
+
+def squeeze_setup(s):
+    """Heavily shorted, small float, and buyers showing up: shorts may be forced to buy back."""
+    fl = _get(s, "float_shares")
+    return ((_get(s, "short_pct_float") or 0) > 0.20 and fl is not None and fl < 30e6
+            and (_get(s, "volume_z") or 0) > 1 and (_get(s, "ret_1d") or 0) > 0)
 
 
 # (name, description, test(signals) -> bool, weight_1d, weight_1w)
@@ -73,6 +80,24 @@ RULES = [
      lambda s: (_get(s, "earnings_move") or 0) > 0.05, 0.25, 0.3),
     ("earnings_drop", "Reported earnings in the last 3 sessions and fell more than 5% on it",
      lambda s: (_get(s, "earnings_move") or 0) < -0.05, -0.25, -0.3),
+    # News: a move with a real headline behind it is less likely to fade than pure hype
+    ("news_backed_move", "Jumped more than 10% with a fresh, not-negative news headline behind it",
+     lambda s: (_get(s, "ret_1d") or 0) > 0.10 and (_get(s, "news_count") or 0) > 0
+     and (_get(s, "news_tone") or 0) >= 0, 0.15, 0.1),
+    ("good_news", "Fresh headlines read clearly positive (approval, contract, beat, upgrade)",
+     lambda s: (_get(s, "news_count") or 0) > 0 and (_get(s, "news_tone") or 0) > 0.3, 0.15, 0.15),
+    ("bad_news", "Fresh headlines read clearly negative (offering, lawsuit, miss, downgrade)",
+     lambda s: (_get(s, "news_count") or 0) > 0 and (_get(s, "news_tone") or 0) < -0.3, -0.2, -0.3),
+    # Float and short interest
+    ("squeeze_setup", "Over 20% of the float sold short, under 30M shares float, rising on heavy volume",
+     squeeze_setup, 0.2, 0.2),
+    # StockTwits crowd
+    ("crowd_euphoric", "Over 90% of StockTwits posts bullish after a 20%+ week run-up",
+     lambda s: (_get(s, "st_tagged") or 0) >= 15 and (_get(s, "st_bull_ratio") or 0) > 0.9
+     and (_get(s, "ret_5d") or 0) > 0.2, -0.15, -0.2),
+    ("crowd_bearish", "Most StockTwits posts tagged bearish",
+     lambda s: (_get(s, "st_tagged") or 0) >= 10 and _ok(_get(s, "st_bull_ratio"))
+     and _get(s, "st_bull_ratio") < 0.4, -0.1, -0.1),
 ]
 
 # An earnings report before the call is checked can swing the price either way, so the call is
@@ -88,7 +113,8 @@ SIGNAL_KEYS = ["close", "ret_1d", "ret_5d", "ret_20d", "dist_ma20", "rsi14", "vo
                "filings_3d", "dilution_30d", "insider_net_30d", "reverse_split_60d",
                "mentions", "mentions_z", "mention_jump", "sentiment", "trends_z", "short_ratio",
                "short_ratio_z", "short_pct_float", "mkt_ret_5d", "mkt_dist_ma20", "vix",
-               "vix_chg_5d", "earnings_next_days", "earnings_move", "earnings_surprise"]
+               "vix_chg_5d", "earnings_next_days", "earnings_move", "earnings_surprise",
+               "news_count", "news_tone", "float_shares", "st_tagged", "st_bull_ratio"]
 
 
 def predict(s, horizon, weights=None):

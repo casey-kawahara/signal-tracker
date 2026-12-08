@@ -110,6 +110,44 @@ def earnings(conn, tickers):
     return len(tickers), 0
 
 
+def news(conn, tickers):
+    from .news import tone
+    heads = ["{} wins new contract", "{} announces public offering", "{} to present at conference",
+             "{} receives FDA approval", "{} faces lawsuit over disclosures", "{} reports quarterly results"]
+    days = _bdays(_end(), 20)
+    for t in tickers:
+        rng = random.Random("n" + t)
+        for d in days:
+            if rng.random() < 0.15:
+                h = rng.choice(heads).format(t)
+                conn.execute("INSERT OR IGNORE INTO news VALUES (?,?,?,?,?,?)",
+                             (t, d.isoformat() + "T14:00:00+00:00", h, "Synthetic Wire",
+                              f"syn://{t}/{d}/{h}", tone(h)))
+    conn.commit()
+    return len(tickers), 0
+
+
+def stocktwits(conn, tickers, today):
+    for t in tickers:
+        rng = random.Random("st" + t + today)
+        n = rng.randint(0, 30)
+        bull = rng.randint(0, n)
+        bear = rng.randint(0, n - bull)
+        conn.execute("INSERT OR REPLACE INTO stocktwits_daily VALUES (?,?,?,?,?,?)",
+                     (t, today, n, bull, bear, rng.randint(500, 50000)))
+    conn.commit()
+    return len(tickers), 0
+
+
+def float_short(conn, tickers, today):
+    for t in tickers:
+        rng = random.Random("fl" + t)
+        conn.execute("INSERT OR REPLACE INTO float_shares VALUES (?,?,?)", (t, today, rng.uniform(5e6, 3e8)))
+        conn.execute("INSERT OR REPLACE INTO short_interest VALUES (?,?,?,?)",
+                     (t, today, rng.uniform(0.02, 0.35), rng.uniform(0.5, 6)))
+    conn.commit()
+
+
 def reddit(conn, tickers, today):
     for t in tickers:
         rng = random.Random(t + today)

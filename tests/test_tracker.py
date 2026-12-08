@@ -242,3 +242,53 @@ def test_earnings_react_date_handles_after_close_reports():
     mon_am = pd.Timestamp("2026-12-07 08:00", tz="America/New_York")
     assert earnings.react_date(fri_pm).isoformat() == "2026-12-07"
     assert earnings.react_date(mon_am).isoformat() == "2026-12-07"
+
+
+def test_news_counts_headlines_since_the_last_session(conn):
+    from tracker.sources import news
+    days = [r[0] for r in conn.execute("SELECT date FROM prices WHERE ticker='AAA' ORDER BY date")]
+    rows = [(days[-3] + "T15:00:00+00:00", "AAA receives FDA approval"),       # 2 sessions back
+            (days[-2] + "T23:30:00+00:00", "AAA announces public offering"),   # evening before last
+            (days[-1] + "T23:30:00+00:00", "AAA wins record contract")]        # after the last close
+    for when, title in rows:
+        conn.execute("INSERT INTO news VALUES ('AAA',?,?,'Wire',?,?)", (when, title, title, news.tone(title)))
+    f = signals.build(conn, "AAA")
+    assert f["news_count"].iloc[-1] == 1 and f["news_tone"].iloc[-1] > 0
+    assert f["news_count"].iloc[-2] == 1 and f["news_tone"].iloc[-2] < 0
+    assert pd.isna(f["news_count"].iloc[-10])  # before collection started: unknown, not zero
+
+
+def test_a_headline_stops_the_pump_rule():
+    s = {"volume_z": 4, "ret_1d": 0.2, "filings_3d": 0}
+    assert model.is_pump(s)
+    assert not model.is_pump({**s, "news_count": 2})
+    rules = [r["rule"] for r in model.predict({**s, "news_count": 1, "news_tone": 0.5}, "1d")["reasons"]]
+    assert "news_backed_move" in rules and "good_news" in rules and "pump_pattern" not in rules
+
+
+def test_squeeze_and_crowd_rules():
+    s = {"short_pct_float": 0.3, "float_shares": 10e6, "volume_z": 2, "ret_1d": 0.05}
+    assert "squeeze_setup" in [r["rule"] for r in model.predict(s, "1d")["reasons"]]
+    assert "squeeze_setup" not in [r["rule"] for r in model.predict({**s, "float_shares": 200e6}, "1d")["reasons"]]
+    hype = {"st_tagged": 20, "st_bull_ratio": 0.95, "ret_5d": 0.4}
+    assert "crowd_euphoric" in [r["rule"] for r in model.predict(hype, "1d")["reasons"]]
+
+
+def test_stocktwits_summary_counts_the_past_day_only():
+    from datetime import datetime, timezone
+    from tracker.sources import stocktwits
+    now = datetime(2026, 12, 8, 12, tzinfo=timezone.utc)
+    msgs = [{"created_at": "2026-12-08T10:00:00Z", "entities": {"sentiment": {"basic": "Bullish"}}},
+            {"created_at": "2026-12-08T09:00:00Z", "entities": {"sentiment": None}},
+            {"created_at": "2026-12-07T15:00:00Z", "entities": {"sentiment": {"basic": "Bearish"}}},
+            {"created_at": "2026-12-05T15:00:00Z", "entities": {"sentiment": {"basic": "Bearish"}}}]
+    assert stocktwits.summarize(msgs, now) == (3, 1, 1)
+
+
+def test_news_parses_both_yfinance_shapes():
+    from tracker.sources import news
+    new = {"content": {"title": "X beats", "pubDate": "2026-12-07T21:00:00Z",
+                       "provider": {"displayName": "Wire"}, "canonicalUrl": {"url": "u1"}}}
+    old = {"title": "X misses", "providerPublishTime": 1765141200, "publisher": "Wire", "link": "u2"}
+    assert news._parse(new)[1:] == ("X beats", "Wire", "u1")
+    assert news._parse(old)[1:] == ("X misses", "Wire", "u2")

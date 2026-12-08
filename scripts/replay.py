@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from tracker import backtest, config, db, predict, report, scanner  # noqa: E402
 
-RAW = ("filings", "earnings", "trends_daily", "short_volume", "splits", "reddit_daily", "short_interest")
+RAW = ("filings", "earnings", "news", "stocktwits_daily", "float_shares", "trends_daily", "short_volume", "splits", "reddit_daily", "short_interest")
 
 
 def _copy_all(src, dst, table):

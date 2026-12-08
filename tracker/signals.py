@@ -103,6 +103,35 @@ def _earnings(conn, ticker, f):
     f["earnings_surprise"] = surprise
 
 
+def _news(conn, ticker, f):
+    """Headlines since the previous session's date (the latest row also takes anything newer),
+    and their average tone."""
+    nw = pd.read_sql_query("SELECT published, tone FROM news WHERE ticker=?", conn, params=(ticker,))
+    n = len(f)
+    cnt = np.zeros(n)
+    tone = np.full(n, np.nan)
+    if len(nw):
+        ny = pd.to_datetime(nw["published"], utc=True).dt.tz_convert("America/New_York")
+        eff = ny.dt.tz_localize(None).values.astype("datetime64[D]")
+        order = np.argsort(eff)
+        eff, tones = eff[order], nw["tone"].values[order]
+        days = f.index.values.astype("datetime64[D]")
+        hi = np.searchsorted(eff, days, side="right")
+        hi[-1] = len(eff)
+        lo = np.concatenate([[0], np.searchsorted(eff, days[:-1], side="right")])
+        for i in range(n):
+            if hi[i] > lo[i]:
+                cnt[i] = hi[i] - lo[i]
+                tone[i] = float(np.mean(tones[lo[i]:hi[i]]))
+        # before collection started there's no way to know, so leave it unknown
+        first = eff[0]
+        cnt[days < first] = np.nan
+    else:
+        cnt[:] = np.nan
+    f["news_count"] = cnt
+    f["news_tone"] = tone
+
+
 def build(conn, ticker):
     px = _series(conn, "SELECT date, close, volume FROM prices WHERE ticker=? ORDER BY date",
                  ticker, ["close", "volume"])
@@ -189,6 +218,26 @@ def build(conn, ticker):
 
     # Earnings: next scheduled report, and the reaction to the latest one
     _earnings(conn, ticker, f)
+
+    # News headlines (collected daily from the day this started)
+    _news(conn, ticker, f)
+
+    # Float size (shares available to trade)
+    fs = _series(conn, "SELECT date, float_shares FROM float_shares WHERE ticker=?", ticker,
+                 ["float_shares"])
+    f["float_shares"] = (fs["float_shares"].reindex(idx, method="ffill") if not fs.empty
+                         else np.nan)
+
+    # StockTwits: share of tagged posts that were Bullish, past day
+    st = _series(conn, "SELECT date, messages, bullish, bearish FROM stocktwits_daily WHERE ticker=?",
+                 ticker, ["messages", "bullish", "bearish"])
+    if not st.empty:
+        st = st.reindex(idx)
+        tagged = st["bullish"] + st["bearish"]
+        f["st_tagged"] = tagged
+        f["st_bull_ratio"] = st["bullish"] / tagged.where(tagged > 0)
+    else:
+        f["st_tagged"] = f["st_bull_ratio"] = np.nan
     return f
 
 
