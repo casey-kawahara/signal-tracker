@@ -31,6 +31,7 @@ h2 .sub { font-weight: 400; }
 .seg { display: inline-flex; background: var(--chip); border-radius: 10px; padding: 3px; }
 .seg button { border: 0; background: transparent; color: var(--muted); padding: 7px 14px; border-radius: 8px; font: inherit; font-size: 14px; cursor: pointer; }
 .seg button.on { background: var(--panel); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.seg button .tabdate { color: var(--faint); font-weight: 500; }
 
 /* KPI tiles */
 .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 20px; }
@@ -110,6 +111,7 @@ h2 .sub { font-weight: 400; }
 .hero .money div { font-size: 13px; color: var(--muted); }
 .hero .money b { display: block; font-size: 36px; line-height: 1.1; font-weight: 750; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 .hero .money .ours b { color: var(--accent); }
+.hero .howto { font-size: 12px; color: var(--faint); margin-bottom: 4px; }
 .strip-sum { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
 .chipx { display: inline-flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 13px; color: var(--muted); }
 .chipx b { color: var(--ink); }
@@ -207,8 +209,11 @@ svg text { fill: var(--faint); font-size: 11px; }
   <h2><span id="callsTitle">Strongest calls today</span><span class="sub" id="callsSub"></span></h2>
   <div class="featured" id="featured"></div>
 
-  <h2 class="lvl2"><span>Other picks</span><span class="sub">Weaker signals. Tap any row for details.</span></h2>
+  <h2 class="lvl2"><span>More buy ideas</span><span class="sub">Weaker signals. Tap any row for details.</span></h2>
   <div class="rows" id="rows"></div>
+
+  <h2 class="lvl2"><span>Steer clear</span><span class="sub" id="avoidSub"></span></h2>
+  <div class="rows" id="avoid"></div>
 
   <h2 class="lvl3">More details</h2>
   <div class="morelist" id="deeper"></div>
@@ -223,7 +228,7 @@ svg text { fill: var(--faint); font-size: 11px; }
 
 <script>
 const D = /*__DATA__*/null;
-const H = { "1d": { tab: "Tomorrow", by: "by tomorrow's close", noun: "day" }, "1w": { tab: "This week", by: "within a week", noun: "week" } };
+const H = { "1d": { tab: "Next day", noun: "day" }, "1w": { tab: "Next week", noun: "week" } };
 let hz = "1d";
 try { hz = localStorage.getItem("hz") || "1d"; } catch (e) {}
 const dlg = document.getElementById("dlg");
@@ -234,6 +239,8 @@ const spct = (x, d = 1) => x == null ? "–" : (x > 0 ? "+" : "") + (x * 100).to
 const cls = x => x == null ? "" : x > 0 ? "up" : x < 0 ? "down" : "";
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const shortDate = s => s ? new Date(s + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric" }) : "–";
+const longDate = s => s ? new Date(s + "T12:00:00").toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" }) : "–";
+const targetOf = h => (D.target_dates || {})[h];
 const money = v => "$" + Math.round(v).toLocaleString();
 
 const PLAIN = {
@@ -328,7 +335,7 @@ function wireCharts(root) {
 /* ---------- header + KPI tiles ---------- */
 function tabs() {
   const t = document.getElementById("htabs");
-  t.innerHTML = Object.entries(H).map(([k, v]) => `<button role="tab" aria-selected="${k === hz}" data-h="${k}" class="${k === hz ? "on" : ""}">${v.tab}</button>`).join("");
+  t.innerHTML = Object.entries(H).map(([k, v]) => `<button role="tab" aria-selected="${k === hz}" data-h="${k}" class="${k === hz ? "on" : ""}">${v.tab}${targetOf(k) ? ` <span class="tabdate">· ${esc(shortDate(targetOf(k)))}</span>` : ""}</button>`).join("");
   t.querySelectorAll("button").forEach(b => b.onclick = () => { hz = b.dataset.h; try { localStorage.setItem("hz", hz); } catch (e) {} render(); });
 }
 function header() {
@@ -357,6 +364,7 @@ function hero() {
     right = `<div class="eyebrow">$1,000 following our "Likely up" picks since ${esc(shortDate(p.start_date))}</div>
       <div class="money"><div class="ours">Our picks<b>${money(p.up)}</b></div><div>S&amp;P 500<b>${money(p.market)}</b></div>
         <div><span class="verdict ${ahead ? "good" : "bad"}">${ahead ? "▲ Ahead of" : "▼ Behind"} the S&amp;P 500 by ${money(Math.abs(p.up - p.market))}</span></div></div>
+      <div class="howto">Buys only "Likely up" picks (${D.today.filter(t => t.horizon === "1d" && t.direction === "up").length} today). "Likely down" picks are skipped, no shorting.</div>
       ${lineChart([{ date: p.start_date, up: p.start_value, market: p.start_value }, ...p.series], [{ key: "market", label: "S&P 500", color: "var(--faint)", dash: 1, w: 1.5 }, { key: "up", label: "Our picks", color: "var(--accent)", w: 2.5 }], { height: 120, base: p.start_value, fmt: money })}`;
   } else {
     right = `<div class="eyebrow">$1,000 following our picks vs the S&amp;P 500</div><div class="headline" style="color:var(--faint)">Starts once calls are checked</div>`;
@@ -449,15 +457,26 @@ function rowcard(p, i) {
     ${spark(p.spark, "var(--muted)")}<span style="color:var(--faint);font-size:18px">›</span></button>`;
 }
 function cards() {
-  const f = document.getElementById("featured"), r = document.getElementById("rows");
-  document.getElementById("callsTitle").textContent = D.simulation ? "Strongest calls on the last practice day" : "Strongest calls today";
-  visible = D.today.filter(p => p.horizon === hz).sort((a, b) => b.confidence - a.confidence || (a.direction === "up" ? -1 : 1) || a.ticker.localeCompare(b.ticker));
-  if (!visible.length) { f.innerHTML = `<div class="tile empty" style="grid-column:1/-1">No calls yet. They appear after the first morning run.</div>`; r.innerHTML = ""; document.getElementById("callsSub").textContent = ""; return; }
-  document.getElementById("callsSub").textContent = `Where the signals agree most on whether the stock closes higher or lower ${H[hz].by}.`;
-  const top = visible.slice(0, 3), rest = visible.slice(3);
-  f.innerHTML = top.map((p, i) => card(p, i).replace('class="card"', `class="card big ${p.direction}"`).replace('<div class="hd">', `<div class="rank">#${i + 1} strongest</div><div class="hd">`)).join("");
+  const f = document.getElementById("featured"), r = document.getElementById("rows"), av = document.getElementById("avoid");
+  const tgt = targetOf(hz);
+  document.getElementById("callsTitle").textContent = D.simulation ? "Strongest calls on the last practice day"
+    : tgt ? (hz === "1d" ? `Buy ideas for ${longDate(tgt)}` : `Buy ideas for the week ending ${longDate(tgt)}`) : "Buy ideas";
+  const all = D.today.filter(p => p.horizon === hz).sort((a, b) => b.confidence - a.confidence || a.ticker.localeCompare(b.ticker));
+  const ups = all.filter(p => p.direction === "up"), downs = all.filter(p => p.direction !== "up");
+  visible = [...ups, ...downs];
+  const day = tgt ? longDate(tgt) : "the target day";
+  if (!all.length) { f.innerHTML = `<div class="tile empty" style="grid-column:1/-1">No calls yet. They appear after the first morning run.</div>`; r.innerHTML = av.innerHTML = ""; r.previousElementSibling.style.display = av.previousElementSibling.style.display = "none"; document.getElementById("callsSub").textContent = ""; return; }
+  document.getElementById("callsSub").textContent = tgt
+    ? `Made from prices at the ${longDate(D.latest_as_of)} close. The picks most likely to close higher on ${day}, strongest first.`
+    : "The picks most likely to close higher, strongest first.";
+  const top = ups.slice(0, 3), rest = ups.slice(3);
+  f.innerHTML = top.length ? top.map((p, i) => card(p, i).replace('class="card"', 'class="card big up"').replace('<div class="hd">', `<div class="rank">#${i + 1} buy idea</div><div class="hd">`)).join("")
+    : `<div class="tile empty" style="grid-column:1/-1">No stocks look likely to rise today. Sitting out is a fine call.</div>`;
   r.innerHTML = rest.map((p, i) => rowcard(p, i + 3)).join("");
   r.previousElementSibling.style.display = rest.length ? "" : "none";
+  av.innerHTML = downs.map((p, i) => rowcard(p, ups.length + i)).join("");
+  av.previousElementSibling.style.display = downs.length ? "" : "none";
+  document.getElementById("avoidSub").textContent = `Likely to close lower on ${day}. Often hype spikes that tend to fade.`;
   document.querySelectorAll(".card[data-i], .rowcard").forEach(b => b.onclick = () => {
     const p = visible[+b.dataset.i], d = p.picked_detail || {};
     openDlg(`${p.ticker}${d.name ? " · " + d.name : ""}`, `$${(+p.base_close).toFixed(2)} at the close of ${esc(shortDate(p.as_of))}`, stockDetail(p));
