@@ -196,3 +196,49 @@ def test_predictions_use_and_record_learned_weights(conn):
     from tracker import report
     s = report.build(conn)["learning"]["horizons"]["1d"]
     assert s["latest"] == as_of and len(s["rules"]) == len(model.RULES)
+
+
+def test_market_mood_signals_come_from_iwm_and_vix(conn):
+    synthetic.prices(conn, ["IWM", "^VIX"], n=200)
+    f = signals.build(conn, "AAA")
+    last = f.iloc[-1]
+    iwm = pd.read_sql_query("SELECT close FROM prices WHERE ticker='IWM' ORDER BY date", conn)["close"]
+    assert last["mkt_ret_5d"] == pytest.approx(iwm.iloc[-1] / iwm.iloc[-6] - 1)
+    assert last["vix"] > 0
+    s = dict(last)
+    s.update(mkt_dist_ma20=0.02, mkt_ret_5d=0.03)
+    assert "market_tailwind" in [r["rule"] for r in model.predict(s, "1d")["reasons"]]
+    s.update(mkt_dist_ma20=-0.02, mkt_ret_5d=-0.03, vix_chg_5d=0.4)
+    rules = [r["rule"] for r in model.predict(s, "1d")["reasons"]]
+    assert "market_headwind" in rules and "fear_spike" in rules
+
+
+def test_earnings_signals_use_the_reaction_day(conn):
+    days = [r[0] for r in conn.execute("SELECT date FROM prices WHERE ticker='AAA' ORDER BY date")]
+    reacted, upcoming = days[-2], (date.fromisoformat(days[-1]) + timedelta(days=1))
+    while upcoming.weekday() >= 5:
+        upcoming += timedelta(days=1)
+    for d in (reacted, upcoming.isoformat()):
+        conn.execute("INSERT INTO earnings VALUES ('AAA',?,?,0.1,NULL,NULL,'')", (d, d))
+    f = signals.build(conn, "AAA")
+    c = f["close"]
+    assert f["earnings_move"].iloc[-1] == pytest.approx(c.iloc[-2] / c.iloc[-3] - 1)
+    assert f["earnings_next_days"].iloc[-1] == 1
+    assert pd.isna(f["earnings_move"].iloc[-5])  # older than 3 sessions before the report
+
+
+def test_earnings_ahead_pulls_the_call_toward_a_coin_flip():
+    s = {"ret_5d": 0.5, "earnings_next_days": 1}
+    near, far = model.predict(s, "1d"), model.predict({"ret_5d": 0.5}, "1d")
+    assert near["earnings_ahead"] == 1 and far["earnings_ahead"] == 0
+    assert near["confidence"] < far["confidence"]
+    assert model.predict({"ret_5d": 0.5, "earnings_next_days": 4}, "1w")["earnings_ahead"] == 1
+    assert model.predict({"ret_5d": 0.5, "earnings_next_days": 4}, "1d")["earnings_ahead"] == 0
+
+
+def test_earnings_react_date_handles_after_close_reports():
+    from tracker.sources import earnings
+    fri_pm = pd.Timestamp("2026-12-04 16:00", tz="America/New_York")
+    mon_am = pd.Timestamp("2026-12-07 08:00", tz="America/New_York")
+    assert earnings.react_date(fri_pm).isoformat() == "2026-12-07"
+    assert earnings.react_date(mon_am).isoformat() == "2026-12-07"

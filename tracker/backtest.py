@@ -3,6 +3,8 @@
 Limits worth knowing:
 - Reddit and FINRA short-volume history are not available for free, so those rules
   never fire here; Google Trends only covers the last ~3 months.
+- Earnings dates are only collected for stocks that have been picked, and the next report's date
+  is taken as known in advance (companies announce it a few weeks ahead).
 - The watchlist was picked today, so stocks that collapsed and delisted are missing
   (survivorship bias). Treat results as a rough read, not proof.
 """

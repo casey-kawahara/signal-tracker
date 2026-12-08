@@ -52,6 +52,57 @@ def _window_sum(dates, events, values, days):
     return pd.Series(cs[hi] - cs[lo], index=dates)
 
 
+def _close(conn, ticker):
+    df = pd.read_sql_query("SELECT date, close FROM prices WHERE ticker=? ORDER BY date", conn,
+                           params=(ticker,))
+    return pd.Series(df["close"].values, index=pd.to_datetime(df["date"]), dtype=float)
+
+
+def market_context(conn):
+    """How small stocks as a group and the market's fear gauge stood at each close."""
+    out = pd.DataFrame()
+    iwm = _close(conn, config.SMALL_CAP_TICKER)
+    if len(iwm):
+        out["mkt_ret_5d"] = iwm.pct_change(5)
+        out["mkt_dist_ma20"] = iwm / iwm.rolling(20).mean() - 1
+    vix = _close(conn, config.FEAR_TICKER)
+    if len(vix):
+        out = out.join(pd.DataFrame({"vix": vix, "vix_chg_5d": vix.pct_change(5)}), how="outer")
+    return out
+
+
+def _earnings(conn, ticker, f):
+    """Days until the next earnings reaction, and how the stock moved on its latest one."""
+    ev = pd.read_sql_query("SELECT react_date, surprise_pct FROM earnings WHERE ticker=? "
+                           "ORDER BY react_date", conn, params=(ticker,))
+    n = len(f)
+    nxt = np.full(n, np.nan)
+    move = np.full(n, np.nan)
+    surprise = np.full(n, np.nan)
+    if len(ev):
+        days = f.index.values.astype("datetime64[D]")
+        er = pd.to_datetime(ev["react_date"]).values.astype("datetime64[D]")
+        close = f["close"].values
+        # next report strictly after each close, counted in weekdays
+        j = np.searchsorted(er, days, side="right")
+        has = j < len(er)
+        nxt[has] = np.busday_count(days[has], er[j[has]])
+        # latest report that has already traded, if within the last 3 sessions
+        k = np.searchsorted(er, days, side="right") - 1
+        pos = {d: i for i, d in enumerate(days)}
+        for i in range(n):
+            if k[i] < 0:
+                continue
+            r = pos.get(er[k[i]])
+            if r is None or r == 0 or i - r > 2:
+                continue
+            move[i] = close[r] / close[r - 1] - 1
+            surprise[i] = ev["surprise_pct"].iloc[k[i]]
+    f["earnings_next_days"] = nxt
+    f["earnings_move"] = move
+    f["earnings_surprise"] = surprise
+
+
 def build(conn, ticker):
     px = _series(conn, "SELECT date, close, volume FROM prices WHERE ticker=? ORDER BY date",
                  ticker, ["close", "volume"])
@@ -130,6 +181,14 @@ def build(conn, ticker):
                  ticker, ["short_pct_float"])
     f["short_pct_float"] = (si["short_pct_float"].reindex(idx, method="ffill")
                             if not si.empty else np.nan)
+
+    # Market mood: small caps as a group (IWM) and the VIX fear index, as of each close
+    mc = market_context(conn)
+    for k in ("mkt_ret_5d", "mkt_dist_ma20", "vix", "vix_chg_5d"):
+        f[k] = mc[k].reindex(idx, method="ffill") if k in mc else np.nan
+
+    # Earnings: next scheduled report, and the reaction to the latest one
+    _earnings(conn, ticker, f)
     return f
 
 

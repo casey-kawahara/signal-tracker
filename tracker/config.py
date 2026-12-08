@@ -27,6 +27,9 @@ REPLAY_POOL = WATCHLIST + [
     "FUBO", "NKTR", "AEHR", "SOUN", "QUBT", "RGTI", "LCID", "RUN", "SIRI", "NIO",
 ]
 MARKET_TICKER = "SPY"  # used for the "overall market" baseline
+SMALL_CAP_TICKER = "IWM"  # Russell 2000 fund: how small stocks as a group are doing
+FEAR_TICKER = "^VIX"  # the VIX "fear index": expected S&P 500 swings over the next month
+CONTEXT_TICKERS = [MARKET_TICKER, SMALL_CAP_TICKER, FEAR_TICKER]  # never picked as stocks
 
 HORIZONS = {"1d": 1, "1w": 5}  # label -> trading days ahead
 

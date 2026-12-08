@@ -61,12 +61,34 @@ RULES = [
      and (_get(s, "filings_3d") or 0) > 0, 0.2, 0.1),
     ("short_pressure", "Short-sale share of volume spiking while the price rises",
      lambda s: (_get(s, "short_ratio_z") or 0) > 2 and (_get(s, "ret_1d") or 0) > 0, 0.15, 0.1),
+    # Market mood: small stocks tend to move together
+    ("market_tailwind", "Small caps as a group (IWM) are above their 20-day average and up this week",
+     lambda s: (_get(s, "mkt_dist_ma20") or 0) > 0 and (_get(s, "mkt_ret_5d") or 0) > 0.01, 0.1, 0.15),
+    ("market_headwind", "Small caps as a group (IWM) are below their 20-day average and down this week",
+     lambda s: (_get(s, "mkt_dist_ma20") or 0) < 0 and (_get(s, "mkt_ret_5d") or 0) < -0.01, -0.1, -0.15),
+    ("fear_spike", "The VIX fear index is up more than 25% in a week",
+     lambda s: (_get(s, "vix_chg_5d") or 0) > 0.25, -0.1, -0.1),
+    # Catalysts: stocks often keep drifting the way they moved on earnings
+    ("earnings_pop", "Reported earnings in the last 3 sessions and jumped more than 5% on it",
+     lambda s: (_get(s, "earnings_move") or 0) > 0.05, 0.25, 0.3),
+    ("earnings_drop", "Reported earnings in the last 3 sessions and fell more than 5% on it",
+     lambda s: (_get(s, "earnings_move") or 0) < -0.05, -0.25, -0.3),
 ]
+
+# An earnings report before the call is checked can swing the price either way, so the call is
+# pulled halfway back toward a coin flip.
+EARNINGS_DAMPEN = 0.5
+
+
+def earnings_ahead(s, horizon):
+    n = _get(s, "earnings_next_days")
+    return n is not None and 0 < n <= (1 if horizon == "1d" else 5)
 
 SIGNAL_KEYS = ["close", "ret_1d", "ret_5d", "ret_20d", "dist_ma20", "rsi14", "volume_z",
                "filings_3d", "dilution_30d", "insider_net_30d", "reverse_split_60d",
                "mentions", "mentions_z", "mention_jump", "sentiment", "trends_z", "short_ratio",
-               "short_ratio_z", "short_pct_float"]
+               "short_ratio_z", "short_pct_float", "mkt_ret_5d", "mkt_dist_ma20", "vix",
+               "vix_chg_5d", "earnings_next_days", "earnings_move", "earnings_surprise"]
 
 
 def predict(s, horizon, weights=None):
@@ -85,8 +107,12 @@ def predict(s, horizon, weights=None):
             w = weights.get(rule[0], rule[col])
             logit += w
             fired.append({"rule": rule[0], "why": rule[1], "weight": w, "start_weight": rule[col]})
+    ahead = earnings_ahead(s, horizon)
+    if ahead:
+        logit *= EARNINGS_DAMPEN
     p = 1 / (1 + math.exp(-logit))
     return {
+        "earnings_ahead": int(ahead),
         "direction": "up" if p >= 0.5 else "down",
         "prob_up": round(p, 4),
         "confidence": round(abs(p - 0.5) * 2, 4),

@@ -20,9 +20,29 @@ def _end():
     return d
 
 
+def _vix(conn, days):
+    rng, v, rows = random.Random("vix"), 18.0, []
+    for d in days:
+        v = max(9.0, v + 0.08 * (18 - v) + rng.gauss(0, 1.2) + (8 if rng.random() < 0.01 else 0))
+        rows.append(("^VIX", d.isoformat(), v, v * 1.03, v * 0.97, v, 0.0))
+    conn.executemany("INSERT OR REPLACE INTO prices VALUES (?,?,?,?,?,?,?)", rows)
+
+
 def prices(conn, tickers, n=750):
     days = _bdays(_end(), n)
     for t in tickers:
+        if t == "^VIX":
+            _vix(conn, days)
+            continue
+        if t == "IWM":
+            t_rng = random.Random("IWM")
+            px, rows = 200.0, []
+            for d in days:
+                o = px
+                px *= math.exp(t_rng.gauss(0.0003, 0.014))
+                rows.append((t, d.isoformat(), o, max(o, px), min(o, px), px, 3e7))
+            conn.executemany("INSERT OR REPLACE INTO prices VALUES (?,?,?,?,?,?,?)", rows)
+            continue
         rng = random.Random(t)
         px = rng.uniform(0.5, 8.0) if t != "SPY" else 450.0
         vol_base = rng.uniform(2e6, 2e7) if t != "SPY" else 7e7
@@ -70,6 +90,26 @@ def filings(conn, tickers):
     conn.commit()
 
 
+def earnings(conn, tickers):
+    """Quarterly reports roughly every 63 trading days, plus the next one ahead."""
+    days = _bdays(_end(), 750)
+    for t in tickers:
+        rng = random.Random("e" + t)
+        i = rng.randint(0, 62)
+        while i < len(days) + 63:
+            d = days[i] if i < len(days) else days[-1] + timedelta(days=int((i - len(days) + 1) * 1.4))
+            while d.weekday() >= 5:
+                d += timedelta(days=1)
+            est = round(rng.uniform(-0.5, 0.2), 2)
+            act = round(est + rng.gauss(0, 0.1), 2) if d <= days[-1] else None
+            sur = round((act - est) / abs(est) * 100, 1) if act is not None and est else None
+            conn.execute("INSERT OR REPLACE INTO earnings VALUES (?,?,?,?,?,?,?)",
+                         (t, d.isoformat(), d.isoformat(), est, act, sur, ""))
+            i += 63
+    conn.commit()
+    return len(tickers), 0
+
+
 def reddit(conn, tickers, today):
     for t in tickers:
         rng = random.Random(t + today)
@@ -103,7 +143,8 @@ def scan(conn, as_of):
     if not conn.execute("SELECT 1 FROM prices WHERE ticker=? LIMIT 1", (config.REPLAY_POOL[-1],)).fetchone():
         prices(conn, config.REPLAY_POOL)
     out = []
-    pool = [r[0] for r in conn.execute("SELECT DISTINCT ticker FROM prices WHERE ticker != 'SPY'")]
+    pool = [r[0] for r in conn.execute("SELECT DISTINCT ticker FROM prices WHERE ticker NOT IN "
+                                       "('SPY', 'IWM', '^VIX')")]
     for t in pool:
         rows = conn.execute("SELECT close, volume FROM prices WHERE ticker=? AND date<=? "
                             "ORDER BY date DESC LIMIT 21", (t, as_of)).fetchall()

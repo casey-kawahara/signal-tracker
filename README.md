@@ -20,6 +20,8 @@ commit on GitHub timestamps everything publicly.
 | Source | What it gives | Notes |
 | --- | --- | --- |
 | Yahoo Finance (`yfinance`) | Daily prices, volume, splits, short % of float | Unofficial but free |
+| Yahoo Finance: market mood | Small caps as a group (IWM) and the VIX fear index | Same feed; 3 years of history, so the backtest covers it |
+| Yahoo Finance: earnings dates | Past and upcoming earnings reports, with EPS surprise | Scraped by `yfinance`, can break if Yahoo changes the page |
 | SEC EDGAR | 8-K events, offering filings (S-1, S-3, 424B), Form 4 insider buys and sells | Needs a contact email in `SEC_USER_AGENT` |
 | Reddit | Daily mention counts and a simple bullish/bearish word score | Best with a free Reddit app (see below). No history, so it builds up from day one |
 | FINRA | Daily short-sale volume | Free daily files |
@@ -32,8 +34,11 @@ If a source fails on a given day, the others still run and its rules simply don'
 The predictor is a small set of readable rules in [`tracker/model.py`](tracker/model.py). Each one
 nudges the odds of the stock closing higher. Examples: a **pump pattern** (buzz or volume spike
 plus a big price jump with no filing behind it) leans down; a recent **offering filing** or
-**reverse split** leans down; **insider buying** leans up. The backtest shows how each rule did
-on its own, so weak ones can be dropped or reweighted.
+**reverse split** leans down; **insider buying** leans up. **Market mood** rules lean with small
+caps as a group (IWM) and lean down when the VIX fear index jumps; **earnings** rules lean the way a
+stock just moved on its report (post-earnings drift). When an earnings report lands before a call
+is checked, the call is pulled halfway back toward a coin flip. The backtest shows how each rule
+did on its own, so weak ones can be dropped or reweighted.
 
 ### Learning from its own calls
 
