@@ -35,6 +35,20 @@ plus a big price jump with no filing behind it) leans down; a recent **offering 
 **reverse split** leans down; **insider buying** leans up. The backtest shows how each rule did
 on its own, so weak ones can be dropped or reweighted.
 
+### Learning from its own calls
+
+The weights in `model.py` are only starting points. Each morning, before locking new calls,
+[`tracker/learn.py`](tracker/learn.py) checks every call whose result is known: when a rule fired,
+did the stock move the way the rule leans? Rules that keep being right gain weight, rules that
+keep being wrong lose it (down to 0, switched off). It learns slowly on purpose: each rule starts
+as if it had 60 days of results at its starting strength, a whole day of calls counts as one
+result (they move together with the market), results fade to half weight after 90 days, and a
+weight never flips direction or grows past 2× its start. The base "small caps drift down" rate is
+not learned. The weights used each day are saved in the append-only `weights` table, every call
+records the weight each rule had, and the page's "How the picker is learning" panel shows the
+current weights, their day-by-day history, and whether the learned weights beat the starting ones.
+The backtest still tests the starting weights.
+
 ## Scorecard
 
 The page in `docs/index.html` shows:
