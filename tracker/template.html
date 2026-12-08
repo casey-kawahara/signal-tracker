@@ -209,8 +209,11 @@ svg text { fill: var(--faint); font-size: 11px; }
   <h2><span id="callsTitle">Strongest calls today</span><span class="sub" id="callsSub"></span></h2>
   <div class="featured" id="featured"></div>
 
-  <h2 class="lvl2"><span>Other picks</span><span class="sub">Weaker signals. Tap any row for details.</span></h2>
+  <h2 class="lvl2"><span>More buy ideas</span><span class="sub">Weaker signals. Tap any row for details.</span></h2>
   <div class="rows" id="rows"></div>
+
+  <h2 class="lvl2"><span>Steer clear</span><span class="sub" id="avoidSub"></span></h2>
+  <div class="rows" id="avoid"></div>
 
   <h2 class="lvl3">More details</h2>
   <div class="morelist" id="deeper"></div>
@@ -454,19 +457,26 @@ function rowcard(p, i) {
     ${spark(p.spark, "var(--muted)")}<span style="color:var(--faint);font-size:18px">›</span></button>`;
 }
 function cards() {
-  const f = document.getElementById("featured"), r = document.getElementById("rows");
+  const f = document.getElementById("featured"), r = document.getElementById("rows"), av = document.getElementById("avoid");
   const tgt = targetOf(hz);
   document.getElementById("callsTitle").textContent = D.simulation ? "Strongest calls on the last practice day"
-    : tgt ? (hz === "1d" ? `Strongest calls for ${longDate(tgt)}` : `Strongest calls for the week ending ${longDate(tgt)}`) : "Strongest calls";
-  visible = D.today.filter(p => p.horizon === hz).sort((a, b) => b.confidence - a.confidence || (a.direction === "up" ? -1 : 1) || a.ticker.localeCompare(b.ticker));
-  if (!visible.length) { f.innerHTML = `<div class="tile empty" style="grid-column:1/-1">No calls yet. They appear after the first morning run.</div>`; r.innerHTML = ""; document.getElementById("callsSub").textContent = ""; return; }
+    : tgt ? (hz === "1d" ? `Buy ideas for ${longDate(tgt)}` : `Buy ideas for the week ending ${longDate(tgt)}`) : "Buy ideas";
+  const all = D.today.filter(p => p.horizon === hz).sort((a, b) => b.confidence - a.confidence || a.ticker.localeCompare(b.ticker));
+  const ups = all.filter(p => p.direction === "up"), downs = all.filter(p => p.direction !== "up");
+  visible = [...ups, ...downs];
+  const day = tgt ? longDate(tgt) : "the target day";
+  if (!all.length) { f.innerHTML = `<div class="tile empty" style="grid-column:1/-1">No calls yet. They appear after the first morning run.</div>`; r.innerHTML = av.innerHTML = ""; r.previousElementSibling.style.display = av.previousElementSibling.style.display = "none"; document.getElementById("callsSub").textContent = ""; return; }
   document.getElementById("callsSub").textContent = tgt
-    ? `Made from prices at the ${longDate(D.latest_as_of)} close. Where the signals agree most on whether each stock closes higher or lower on ${longDate(tgt)}.`
-    : "Where the signals agree most on whether each stock closes higher or lower.";
-  const top = visible.slice(0, 3), rest = visible.slice(3);
-  f.innerHTML = top.map((p, i) => card(p, i).replace('class="card"', `class="card big ${p.direction}"`).replace('<div class="hd">', `<div class="rank">#${i + 1} strongest</div><div class="hd">`)).join("");
+    ? `Made from prices at the ${longDate(D.latest_as_of)} close. The picks most likely to close higher on ${day}, strongest first.`
+    : "The picks most likely to close higher, strongest first.";
+  const top = ups.slice(0, 3), rest = ups.slice(3);
+  f.innerHTML = top.length ? top.map((p, i) => card(p, i).replace('class="card"', 'class="card big up"').replace('<div class="hd">', `<div class="rank">#${i + 1} buy idea</div><div class="hd">`)).join("")
+    : `<div class="tile empty" style="grid-column:1/-1">No stocks look likely to rise today. Sitting out is a fine call.</div>`;
   r.innerHTML = rest.map((p, i) => rowcard(p, i + 3)).join("");
   r.previousElementSibling.style.display = rest.length ? "" : "none";
+  av.innerHTML = downs.map((p, i) => rowcard(p, ups.length + i)).join("");
+  av.previousElementSibling.style.display = downs.length ? "" : "none";
+  document.getElementById("avoidSub").textContent = `Likely to close lower on ${day}. Often hype spikes that tend to fade.`;
   document.querySelectorAll(".card[data-i], .rowcard").forEach(b => b.onclick = () => {
     const p = visible[+b.dataset.i], d = p.picked_detail || {};
     openDlg(`${p.ticker}${d.name ? " · " + d.name : ""}`, `$${(+p.base_close).toFixed(2)} at the close of ${esc(shortDate(p.as_of))}`, stockDetail(p));
