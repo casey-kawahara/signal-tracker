@@ -16,6 +16,35 @@ def _f(x):
     return float(x)
 
 
+# NYSE full-day closures, used to name the trading day a call is about.
+NYSE_HOLIDAYS = {
+    "2025-01-01", "2025-01-09", "2025-01-20", "2025-02-17", "2025-04-18", "2025-05-26",
+    "2025-06-19", "2025-07-04", "2025-09-01", "2025-11-27", "2025-12-25",
+    "2026-01-01", "2026-01-19", "2026-02-16", "2026-04-03", "2026-05-25", "2026-06-19",
+    "2026-07-03", "2026-09-07", "2026-11-26", "2026-12-25",
+    "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18",
+    "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24",
+}
+
+
+def target_dates(as_of):
+    """The trading day each horizon's call is checked against, counted from the as_of close."""
+    if not as_of:
+        return {}
+    out, d, n = {}, pd.Timestamp(as_of), 0
+    need = dict(config.HORIZONS)
+    while need:
+        d += pd.Timedelta(days=1)
+        if d.weekday() >= 5 or d.strftime("%Y-%m-%d") in NYSE_HOLIDAYS:
+            continue
+        n += 1
+        for label, k in list(need.items()):
+            if k == n:
+                out[label] = d.strftime("%Y-%m-%d")
+                del need[label]
+    return out
+
+
 def _market_prev(conn):
     m = pd.read_sql_query("SELECT date, close FROM prices WHERE ticker=? ORDER BY date", conn,
                           params=(config.MARKET_TICKER,)).set_index("date")["close"]
@@ -160,6 +189,7 @@ def build(conn):
         "generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "watchlist": config.WATCHLIST,
         "latest_as_of": latest,
+        "target_dates": target_dates(latest),
         "today": today,
         "live": live_stats(conn),
         "portfolio": portfolio(conn),
