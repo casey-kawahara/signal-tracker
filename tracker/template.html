@@ -377,10 +377,8 @@ function hero() {
   }
   let right;
   if (p && p.days) {
-    const ahead = p.up >= p.market;
     right = `<div class="eyebrow">$1,000 following our "Likely up" picks since ${esc(shortDate(p.start_date))}</div>
-      <div class="money"><div class="ours">Our picks<b>${money(p.up)}</b></div><div>S&amp;P 500<b>${money(p.market)}</b></div>
-        <div><span class="verdict ${ahead ? "good" : "bad"}">${ahead ? "▲ Ahead of" : "▼ Behind"} the S&amp;P 500 by ${money(Math.abs(p.up - p.market))}</span></div></div>
+      <div class="money"><div class="ours">Our picks<b>${money(p.up)}</b></div><div>S&amp;P 500<b>${money(p.market)}</b></div></div>
       ${lineChart([{ date: p.start_date, up: p.start_value, market: p.start_value }, ...p.series], [{ key: "market", label: "S&P 500", color: "var(--faint)", dash: 1, w: 1.5 }, { key: "up", label: "Our picks", color: "var(--accent)", w: 2.5 }], { height: 120, base: p.start_value, fmt: money })}`;
   } else {
     right = `<div class="eyebrow">$1,000 following our picks vs the S&amp;P 500</div><div class="headline" style="color:var(--faint)">Starts once calls are checked</div>`;
