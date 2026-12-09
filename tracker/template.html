@@ -185,6 +185,11 @@ dialog::backdrop { background: rgba(10,10,12,.45); }
 .facts tr:last-child td { border-bottom: 0; }
 .facts td:last-child { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 10px; }
 .facts .hint { display: block; color: var(--faint); font-size: 12px; }
+.facts td .info { margin-left: 6px; width: 16px; height: 16px; vertical-align: -2px; display: inline-flex; }
+.facts td .infotip { left: 0; transform: none; text-align: left; white-space: normal; }
+.factgroups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.factgroup { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px 4px; }
+.factgroup h5 { margin: 0 0 4px; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
 .mini { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
 .mini .k { border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
 .mini .k .l { color: var(--muted); font-size: 12px; } .mini .k .v { font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; } .mini .k .c { font-size: 12px; color: var(--muted); }
@@ -456,30 +461,31 @@ function card(p, i) {
 }
 function facts(sg) {
   if (!sg) return "";
-  const rows = [], add = (label, hint, val) => rows.push(`<tr><td>${label}<span class="hint">${hint}</span></td><td>${val}</td></tr>`);
-  if (sg.ret_5d != null) add("Price change, past week", "", `<span class="${cls(sg.ret_5d)}">${spct(sg.ret_5d)}</span>`);
-  if (sg.ret_20d != null) add("Price change, past month", "", `<span class="${cls(sg.ret_20d)}">${spct(sg.ret_20d)}</span>`);
-  if (sg.volume_z != null) add("Trading activity", "Compared with a normal day", sg.volume_z > 2 ? "Much higher" : sg.volume_z > 0.75 ? "Higher" : sg.volume_z < -0.75 ? "Lower" : "Normal");
-  if (sg.trends_z != null) add("Google searches", "Compared with recent weeks", sg.trends_z > 2 ? "Spiking" : sg.trends_z > 0.75 ? "Rising" : sg.trends_z < -0.75 ? "Falling" : "Normal");
-  if (sg.mentions != null) add("Reddit mentions, past day", "Across stock-picking subreddits", Math.round(sg.mentions) + (sg.mention_jump > 1.8 ? ' <span class="up">rising</span>' : ""));
-  if (sg.short_ratio != null) add("Short selling", "Share of trades betting it will fall", pct(sg.short_ratio));
-  add("Plans to sell new shares", "SEC filings in the past 30 days", sg.dilution_30d ? '<span class="down">Yes</span>' : "None found");
-  add("Insiders buying", "Company leaders, past 30 days", sg.insider_net_30d > 0 ? '<span class="up">Yes</span>' : "No");
-  if (sg.reverse_split_60d) add("Reverse split", "In the past 60 days", '<span class="down">Yes</span>');
-  if (sg.earnings_move != null) add("Moved on its latest earnings", "Report in the past 3 trading days", `<span class="${cls(sg.earnings_move)}">${spct(sg.earnings_move)}</span>${sg.earnings_surprise != null ? ` <span class="sub">(${sg.earnings_surprise > 0 ? "beat" : "missed"} estimates)</span>` : ""}`);
-  if (sg.earnings_next_days != null) add("Next earnings report", "Results can swing the price either way", sg.earnings_next_days <= 10 ? `In ${sg.earnings_next_days} trading day${sg.earnings_next_days === 1 ? "" : "s"}` : "Not in the next 2 weeks");
-  if (sg.news_count != null) add("News headlines since the last close", "Yahoo Finance", sg.news_count ? `${sg.news_count} <span class="sub">${sg.news_tone > 0.3 ? "mostly good" : sg.news_tone < -0.3 ? "mostly bad" : "mixed or neutral"}</span>` : "None");
-  if (sg.float_shares != null) add("Shares available to trade (float)", "Under 30M is small, so it can move fast", sg.float_shares >= 1e9 ? (sg.float_shares / 1e9).toFixed(1) + "B" : (sg.float_shares / 1e6).toFixed(sg.float_shares < 1e7 ? 1 : 0) + "M");
-  if (sg.short_pct_float != null) add("Float sold short", "Over 20% is heavy; a rally can force a squeeze", pct(sg.short_pct_float));
-  if (sg.st_bull_ratio != null) add("StockTwits mood, past day", `${Math.round(sg.st_tagged)} posts tagged bullish or bearish`, `<span class="${sg.st_bull_ratio >= 0.5 ? "up" : "down"}">${pct(sg.st_bull_ratio)} bullish</span>`);
-  if (sg.gap != null && Math.abs(sg.gap) >= 0.03) add("Opening gap, last session", "Open vs the prior close, then the rest of the day", `<span class="${cls(sg.gap)}">${spct(sg.gap)}</span> <span class="sub">then ${spct(sg.after_open)}</span>`);
-  if (sg.borrow_fee != null) add("Cost to borrow for shorting", "Yearly fee, Interactive Brokers; over 20% is steep", `${sg.borrow_fee >= 10 ? sg.borrow_fee.toFixed(0) : sg.borrow_fee.toFixed(1)}%${sg.borrow_avail != null && sg.borrow_avail < 10000 ? ' <span class="sub">almost none left</span>' : ""}`);
-  if (sg.opt_call_volume != null) add("Options traded, last session", "Calls bet on a rise, puts on a fall", `${Math.round(sg.opt_call_volume).toLocaleString()} calls · ${Math.round(sg.opt_put_volume).toLocaleString()} puts`);
-  if (sg.shelf_365d) add("Shelf registration", "Can sell new shares at will", '<span class="down">Yes</span>');
-  if (sg.sector_ret_5d != null) add("Its industry, past week", "Sector fund", `<span class="${cls(sg.sector_ret_5d)}">${spct(sg.sector_ret_5d)}</span>`);
-  if (sg.mkt_ret_5d != null) add("Small stocks as a group, past week", "Russell 2000 fund (IWM)", `<span class="${cls(sg.mkt_ret_5d)}">${spct(sg.mkt_ret_5d)}</span>`);
-  if (sg.vix != null) add("Fear index (VIX)", "How nervous investors are; about 18 is normal", `${sg.vix.toFixed(0)}${sg.vix_chg_5d != null ? ` <span class="${cls(-sg.vix_chg_5d)}">${spct(sg.vix_chg_5d, 0)} this week</span>` : ""}`);
-  return `<table class="facts">${rows.join("")}</table>`;
+  const G = {}, add = (g, label, hint, val) => (G[g] = G[g] || []).push(`<tr><td>${label}${hint ? `<span class="info" tabindex="0" role="button" aria-label="What this means"><span class="i">i</span><span class="infotip" role="tooltip">${hint}</span></span>` : ""}</td><td>${val}</td></tr>`);
+  if (sg.ret_5d != null) add("price", "Past week", "Price change over 5 trading days", `<span class="${cls(sg.ret_5d)}">${spct(sg.ret_5d)}</span>`);
+  if (sg.ret_20d != null) add("price", "Past month", "Price change over 20 trading days", `<span class="${cls(sg.ret_20d)}">${spct(sg.ret_20d)}</span>`);
+  if (sg.volume_z != null) add("price", "Trading activity", "Compared with a normal day", sg.volume_z > 2 ? "Much higher" : sg.volume_z > 0.75 ? "Higher" : sg.volume_z < -0.75 ? "Lower" : "Normal");
+  if (sg.gap != null && Math.abs(sg.gap) >= 0.03) add("price", "Opening gap", "Open vs the prior close, then the rest of the day", `<span class="${cls(sg.gap)}">${spct(sg.gap)}</span> <span class="sub">then ${spct(sg.after_open)}</span>`);
+  add("company", "Share sale filed", "SEC filings to sell new shares, past 30 days", sg.dilution_30d ? '<span class="down">Yes</span>' : "None found");
+  add("company", "Insiders buying", "Company leaders, past 30 days", sg.insider_net_30d > 0 ? '<span class="up">Yes</span>' : "No");
+  if (sg.reverse_split_60d) add("company", "Reverse split", "In the past 60 days", '<span class="down">Yes</span>');
+  if (sg.earnings_move != null) add("company", "Move on earnings", "Report in the past 3 trading days", `<span class="${cls(sg.earnings_move)}">${spct(sg.earnings_move)}</span>${sg.earnings_surprise != null ? ` <span class="sub">(${sg.earnings_surprise > 0 ? "beat" : "missed"} estimates)</span>` : ""}`);
+  if (sg.earnings_next_days != null) add("company", "Next earnings", "Results can swing the price either way", sg.earnings_next_days <= 10 ? `In ${sg.earnings_next_days} trading day${sg.earnings_next_days === 1 ? "" : "s"}` : "2+ weeks away");
+  if (sg.news_count != null) add("company", "Fresh headlines", "Company headlines since the last close (Yahoo Finance)", sg.news_count ? `${sg.news_count} <span class="sub">${sg.news_tone > 0.3 ? "mostly good" : sg.news_tone < -0.3 ? "mostly bad" : "mixed or neutral"}</span>` : "None");
+  if (sg.shelf_365d) add("company", "Shelf registration", "Can sell new shares at will", '<span class="down">Yes</span>');
+  if (sg.short_ratio != null) add("shorts", "Short trades", "Share of the day's trades that were short sales", pct(sg.short_ratio));
+  if (sg.float_shares != null) add("shorts", "Float", "Shares available to trade. Under 30M is small, so it can move fast", sg.float_shares >= 1e9 ? (sg.float_shares / 1e9).toFixed(1) + "B" : (sg.float_shares / 1e6).toFixed(sg.float_shares < 1e7 ? 1 : 0) + "M");
+  if (sg.short_pct_float != null) add("shorts", "Float sold short", "Over 20% is heavy; a rally can force a squeeze", pct(sg.short_pct_float));
+  if (sg.borrow_fee != null) add("shorts", "Borrow cost", "Yearly fee, Interactive Brokers; over 20% is steep", `${sg.borrow_fee >= 10 ? sg.borrow_fee.toFixed(0) : sg.borrow_fee.toFixed(1)}%${sg.borrow_avail != null && sg.borrow_avail < 10000 ? ' <span class="sub">almost none left</span>' : ""}`);
+  if (sg.opt_call_volume != null) add("shorts", "Options traded", "Last session. Calls bet on a rise, puts on a fall", `${Math.round(sg.opt_call_volume).toLocaleString()} calls · ${Math.round(sg.opt_put_volume).toLocaleString()} puts`);
+  if (sg.trends_z != null) add("buzz", "Google searches", "Compared with recent weeks", sg.trends_z > 2 ? "Spiking" : sg.trends_z > 0.75 ? "Rising" : sg.trends_z < -0.75 ? "Falling" : "Normal");
+  if (sg.mentions != null) add("buzz", "Reddit mentions", "Past day, across stock-picking subreddits", Math.round(sg.mentions) + (sg.mention_jump > 1.8 ? ' <span class="up">rising</span>' : ""));
+  if (sg.st_bull_ratio != null) add("buzz", "StockTwits mood", `Past day: ${Math.round(sg.st_tagged)} posts tagged bullish or bearish`, `<span class="${sg.st_bull_ratio >= 0.5 ? "up" : "down"}">${pct(sg.st_bull_ratio)} bullish</span>`);
+  if (sg.sector_ret_5d != null) add("market", "Its industry", "Its sector fund, past week", `<span class="${cls(sg.sector_ret_5d)}">${spct(sg.sector_ret_5d)}</span>`);
+  if (sg.mkt_ret_5d != null) add("market", "Small caps", "Small stocks as a group (Russell 2000 fund, IWM), past week", `<span class="${cls(sg.mkt_ret_5d)}">${spct(sg.mkt_ret_5d)}</span>`);
+  if (sg.vix != null) add("market", "Fear index (VIX)", "How nervous investors are; about 18 is normal", `${sg.vix.toFixed(0)}${sg.vix_chg_5d != null ? ` <span class="${cls(-sg.vix_chg_5d)}">${spct(sg.vix_chg_5d, 0)} this week</span>` : ""}`);
+  const titles = [["price", "Price and trading"], ["company", "Company news and filings"], ["shorts", "Short sellers and options"], ["buzz", "Online buzz"], ["market", "Market and industry"]];
+  return `<div class="factgroups">${titles.filter(([g]) => G[g]).map(([g, t]) => `<section class="factgroup"><h5>${t}</h5><table class="facts">${G[g].join("")}</table></section>`).join("")}</div>`;
 }
 function stockDetail(p) {
   const t = p.ticker, other = D.today.find(x => x.ticker === t && x.horizon !== hz);
