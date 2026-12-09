@@ -63,6 +63,19 @@ records the weight each rule had, and the page's "How the picker is learning" pa
 current weights, their day-by-day history, and whether the learned weights beat the starting ones.
 The backtest still tests the starting weights.
 
+## Fitted weights (`python -m tracker fit`)
+
+Fits the rule weights to about two years of history, pulled toward the hand-set weights and never
+flipping a rule's direction, then tests them on the most recent year, which the fit never sees.
+The fitted weights are worth switching to only if they beat both the hand-set weights and the
+best simple guess (always up or always down) on that year. Results go to
+`data/fitted_weights.json`; live calls are not changed by this command.
+
+First run (Dec 2026, 125 stocks, test year Dec 2025 to Dec 2026): fitted 54.1% (next day) and
+56.1% (next week) vs hand-set 51.9% / 53.3%, but "always down" was right 54.7% / 57.2%, so the
+hand-set weights stay. Rules with real signal: dilution, pump pattern, earnings drift, oversold
+bounces. Trend and market-mood rules fitted to about zero.
+
 ## Scorecard
 
 The page in `docs/index.html` shows:

@@ -331,3 +331,35 @@ def test_options_rules():
     puts = {"opt_call_volume": 500, "opt_call_oi": 3000, "opt_put_volume": 4000, "opt_put_oi": 2000}
     assert "put_buying" in [r["rule"] for r in model.predict(puts, "1d")["reasons"]]
     assert not model.predict({"opt_call_volume": 900, "opt_call_oi": 10}, "1d")["reasons"]
+
+
+def test_fit_keeps_rule_direction_and_never_fires_stay_put():
+    import numpy as np
+    from tracker import fit
+    rng = np.random.default_rng(0)
+    X = (rng.random((4000, 3)) < 0.3).astype(float)
+    X[:, 2] = 0  # never fires
+    # rule 0 really pushes up, rule 1 (hand-set as a down rule) really pushes up too
+    z = -0.1 + 0.8 * X[:, 0] + 0.8 * X[:, 1]
+    y = (rng.random(4000) < 1 / (1 + np.exp(-z))).astype(float)
+    w0 = np.array([0.2, -0.3, 0.15])
+    w, b = fit.fit_weights(X, y, np.ones(4000), w0, -0.05, 0.0003)
+    assert w[0] > 0.5          # learned it is stronger than guessed
+    assert w[1] == 0.0         # a down rule may switch off but never flip to up
+    assert w[2] == 0.15        # no evidence, keeps its guess
+
+
+def test_fit_run_on_synthetic_history(tmp_path):
+    from tracker import fit
+    c = db.connect(tmp_path / "f.db")
+    synthetic.prices(c, ["AAA", "BBB", "CCC", config.MARKET_TICKER], n=700)
+    old = fit.PATH
+    fit.PATH = tmp_path / "fit.json"
+    try:
+        r = fit.run(c, ["AAA", "BBB", "CCC"])
+    finally:
+        fit.PATH = old
+    assert r and set(r["horizons"]) == {"1d", "1w"}
+    assert r["train"][1] < r["test"][0]
+    for v in r["horizons"].values():
+        assert 0 <= v["fitted"]["hit_rate"] <= 1 and isinstance(v["adopt"], bool)
