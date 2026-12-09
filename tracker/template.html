@@ -110,7 +110,12 @@ h2 { align-items: center; }
 .hero .hs { border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
 @media (max-width: 820px) { .hero .hs { border-right: 0; border-bottom: 1px solid var(--line); } }
 .eyebrow { font-size: 12px; color: var(--muted); font-weight: 650; text-transform: uppercase; letter-spacing: .05em; }
-.hero .scoreRow { display: flex; align-items: center; gap: 18px; }
+.hero .scoreRow { display: flex; align-items: center; gap: 28px; flex: 1; padding: 6px 0; }
+.hero .scoreText { display: flex; flex-direction: column; gap: 6px; }
+.hero .bignum { font-size: 44px; font-weight: 750; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.hero .bignum span { font-size: 22px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.hero .scoreText .verdict { margin-top: 8px; white-space: nowrap; }
+@media (max-width: 420px) { .hero .scoreRow { gap: 18px; } .hero .scoreRow .ring { width: 120px; height: 120px; } }
 .hero .headline { font-size: 20px; font-weight: 650; line-height: 1.3; letter-spacing: -0.01em; }
 .verdict { display: inline-flex; align-self: flex-start; gap: 6px; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 650; }
 .verdict.good { background: var(--up-bg); color: var(--up); } .verdict.bad { background: var(--down-bg); color: var(--down); } .verdict.neutral { background: var(--chip); color: var(--muted); }
@@ -367,10 +372,11 @@ function hero() {
   if (s.n) {
     const best = Math.max(s.always_up, s.always_down ?? 0);
     const diff = s.hit_rate - best;
-    const v = s.n < 50 ? ["neutral", `Too early to tell: only ${s.n} calls checked`] : diff > 0.02 ? ["good", "▲ Beating simple guessing"] : diff < -0.02 ? ["bad", "▼ Behind simple guessing"] : ["neutral", "About the same as simple guessing"];
+    const v = s.n < 50 ? ["neutral", `Too early to tell (${s.n} calls)`] : diff > 0.02 ? ["good", "▲ Beating guessing"] : diff < -0.02 ? ["bad", "▼ Behind guessing"] : ["neutral", "Same as guessing"];
     left = `<div class="eyebrow">How our ${H[hz].tab.toLowerCase()} calls are doing</div>
-      <div class="scoreRow">${ring(s.hit_rate, best, 112)}<div><div class="headline">Right ${s.right} of ${s.n} times</div></div></div>
-      <span class="verdict ${v[0]}">${v[1]}</span>`;
+      <div class="scoreRow">${ring(s.hit_rate, best, 168)}<div class="scoreText">
+        <div class="bignum">${s.right}<span> of ${s.n}</span></div><div class="sub">calls were right</div>
+        <span class="verdict ${v[0]}">${v[1]}</span></div></div>`;
   } else {
     left = `<div class="eyebrow">How our ${H[hz].tab.toLowerCase()} calls are doing</div><div class="headline">No results yet</div>
       <div class="sub">The first ${H[hz].tab.toLowerCase()} calls get checked after ${hz === "1d" ? "the next trading day" : "five trading days"}. ${D.chain.pending} calls are waiting.</div>`;
