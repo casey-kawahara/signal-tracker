@@ -151,14 +151,14 @@ def test_no_history_keeps_starting_weights(tmp_path):
 
 def test_rule_that_keeps_being_right_gains_weight_and_wrong_loses(tmp_path):
     c = db.connect(tmp_path / "w.db")
-    for i in range(150):  # pump_pattern leans down and was right; uptrend leans up and was wrong
+    for i in range(150):  # pump_pattern leans down and was right; oversold leans up and was wrong
         d = (date(2026, 6, 1) + timedelta(i)).isoformat()
-        _fake_call(c, d, d, -0.05, ["pump_pattern", "uptrend"])
+        _fake_call(c, d, d, -0.05, ["pump_pattern", "oversold"])
     w = learn.weights_for(c, "2026-11-03", "1d")
     s = learn.starting_weights("1d")
     assert w["pump_pattern"] < s["pump_pattern"] < 0       # stronger "down"
     assert w["pump_pattern"] >= learn.MAX_MULT * s["pump_pattern"]  # but capped
-    assert 0 <= w["uptrend"] < s["uptrend"]                 # weaker, never flipped
+    assert 0 <= w["oversold"] < s["oversold"]                # weaker, never flipped
     assert w["dilution"] == s["dilution"]                   # never fired: unchanged
 
 
@@ -173,9 +173,9 @@ def test_few_results_barely_move_weights(tmp_path):
 def test_no_look_ahead_and_weights_are_locked(tmp_path):
     c = db.connect(tmp_path / "w.db")
     for i in range(40):
-        _fake_call(c, "2026-11-01", "2026-11-10", -0.05, ["uptrend"])  # result known Nov 10
-    assert learn.weights_for(c, "2026-11-05", "1d")["uptrend"] == pytest.approx(0.15)
-    assert learn.weights_for(c, "2026-11-11", "1d")["uptrend"] < 0.15
+        _fake_call(c, "2026-11-01", "2026-11-10", -0.05, ["oversold"])  # result known Nov 10
+    assert learn.weights_for(c, "2026-11-05", "1d")["oversold"] == pytest.approx(0.2)
+    assert learn.weights_for(c, "2026-11-11", "1d")["oversold"] < 0.2
 
 
 def test_one_market_day_counts_once(tmp_path):
@@ -205,12 +205,11 @@ def test_market_mood_signals_come_from_iwm_and_vix(conn):
     iwm = pd.read_sql_query("SELECT close FROM prices WHERE ticker='IWM' ORDER BY date", conn)["close"]
     assert last["mkt_ret_5d"] == pytest.approx(iwm.iloc[-1] / iwm.iloc[-6] - 1)
     assert last["vix"] > 0
+    # The market-mood rules were dropped (they fitted to ~0); the facts still feed the details.
     s = dict(last)
-    s.update(mkt_dist_ma20=0.02, mkt_ret_5d=0.03)
-    assert "market_tailwind" in [r["rule"] for r in model.predict(s, "1d")["reasons"]]
-    s.update(mkt_dist_ma20=-0.02, mkt_ret_5d=-0.03, vix_chg_5d=0.4)
-    rules = [r["rule"] for r in model.predict(s, "1d")["reasons"]]
-    assert "market_headwind" in rules and "fear_spike" in rules
+    s.update(mkt_dist_ma20=0.02, mkt_ret_5d=0.03, vix_chg_5d=0.4)
+    rules = {r["rule"] for r in model.predict(s, "1d")["reasons"]}
+    assert not rules & {"market_tailwind", "market_headwind", "fear_spike"}
 
 
 def test_earnings_signals_use_the_reaction_day(conn):

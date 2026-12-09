@@ -1,6 +1,9 @@
 """Rule-based predictor. Each rule nudges the odds of the stock closing higher.
 
 Kept deliberately simple and readable so it is clear why each call was made.
+Rules that fitted to about zero on three years of history (python -m tracker fit, Dec 2026) were
+removed: uptrend, downtrend, overbought, reverse_split, market_tailwind, market_headwind,
+fear_spike and shelf_ready. Their facts still show in a stock's details.
 The weights below are starting points: learn.py reweights them each day from how each rule's
 past calls turned out. The backtest reports how each rule did on past data.
 """
@@ -50,31 +53,16 @@ RULES = [
      lambda s: (_get(s, "ret_5d") or 0) < -0.25 and (_get(s, "volume_z") or 0) > 1, 0.3, 0.3),
     ("dilution", "Offering or share-sale filing in the last 30 days",
      lambda s: (_get(s, "dilution_30d") or 0) > 0, -0.3, -0.5),
-    ("reverse_split", "Reverse split in the last 60 days",
-     lambda s: (_get(s, "reverse_split_60d") or 0) > 0, -0.3, -0.5),
     ("insider_buying", "Insiders bought more shares than they sold in the last 30 days",
      lambda s: (_get(s, "insider_net_30d") or 0) > 0 and (_get(s, "insider_buys_30d") or 0) > 0,
      0.2, 0.4),
-    ("uptrend", "Above its 20-day average and up over 20 days",
-     lambda s: (_get(s, "dist_ma20") or 0) > 0 and (_get(s, "ret_20d") or 0) > 0, 0.15, 0.2),
-    ("downtrend", "Below its 20-day average and down over 20 days",
-     lambda s: (_get(s, "dist_ma20") or 0) < 0 and (_get(s, "ret_20d") or 0) < 0, -0.15, -0.2),
     ("oversold", "RSI below 25",
      lambda s: _ok(_get(s, "rsi14")) and _get(s, "rsi14") < 25, 0.2, 0.15),
-    ("overbought", "RSI above 80",
-     lambda s: _ok(_get(s, "rsi14")) and _get(s, "rsi14") > 80, -0.2, -0.25),
     ("buzz_with_news", "Reddit buzz rising with positive tone and a fresh filing behind it",
      lambda s: max(_get(s, "mentions_z") or 0, (_get(s, "mention_jump") or 0) - 0.5) > 1.5 and (_get(s, "sentiment") or 0) > 0.2
      and (_get(s, "filings_3d") or 0) > 0, 0.2, 0.1),
     ("short_pressure", "Short-sale share of volume spiking while the price rises",
      lambda s: (_get(s, "short_ratio_z") or 0) > 2 and (_get(s, "ret_1d") or 0) > 0, 0.15, 0.1),
-    # Market mood: small stocks tend to move together
-    ("market_tailwind", "Small caps as a group (IWM) are above their 20-day average and up this week",
-     lambda s: (_get(s, "mkt_dist_ma20") or 0) > 0 and (_get(s, "mkt_ret_5d") or 0) > 0.01, 0.1, 0.15),
-    ("market_headwind", "Small caps as a group (IWM) are below their 20-day average and down this week",
-     lambda s: (_get(s, "mkt_dist_ma20") or 0) < 0 and (_get(s, "mkt_ret_5d") or 0) < -0.01, -0.1, -0.15),
-    ("fear_spike", "The VIX fear index is up more than 25% in a week",
-     lambda s: (_get(s, "vix_chg_5d") or 0) > 0.25, -0.1, -0.1),
     # Catalysts: stocks often keep drifting the way they moved on earnings
     ("earnings_pop", "Reported earnings in the last 3 sessions and jumped more than 5% on it",
      lambda s: (_get(s, "earnings_move") or 0) > 0.05, 0.25, 0.3),
@@ -95,9 +83,6 @@ RULES = [
     ("crowd_euphoric", "Over 90% of StockTwits posts bullish after a 20%+ week run-up",
      lambda s: (_get(s, "st_tagged") or 0) >= 15 and (_get(s, "st_bull_ratio") or 0) > 0.9
      and (_get(s, "ret_5d") or 0) > 0.2, -0.15, -0.2),
-    # Dilution: a shelf registration lets the company sell new shares at any time
-    ("shelf_ready", "Has a shelf registration (S-3) from the past year, so it can sell new shares at will",
-     lambda s: (_get(s, "shelf_365d") or 0) > 0 and (_get(s, "dilution_30d") or 0) == 0, -0.1, -0.15),
     # Borrow cost: short sellers paying a lot to bet against it
     ("expensive_to_short", "Costs over 20% a year to borrow for shorting (Interactive Brokers)",
      lambda s: (_get(s, "borrow_fee") or 0) > 20, -0.15, -0.25),

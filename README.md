@@ -39,9 +39,8 @@ If a source fails on a given day, the others still run and its rules simply don'
 
 The predictor is a small set of readable rules in [`tracker/model.py`](tracker/model.py). Each one
 nudges the odds of the stock closing higher. Examples: a **pump pattern** (buzz or volume spike
-plus a big price jump with no filing behind it) leans down; a recent **offering filing** or
-**reverse split** leans down; **insider buying** leans up. **Market mood** rules lean with small
-caps as a group (IWM) and lean down when the VIX fear index jumps; **earnings** rules lean the way a
+plus a big price jump with no filing behind it) leans down; a recent **offering filing**
+leans down; **insider buying** leans up; **earnings** rules lean the way a
 stock just moved on its report (post-earnings drift). **News** rules lean with clearly good or bad
 headlines, and a jump with a real headline behind it isn't treated as a pump. A **squeeze setup**
 (heavily shorted, small float, rising on volume) leans up, and an all-bullish StockTwits crowd after
@@ -74,7 +73,10 @@ best simple guess (always up or always down) on that year. Results go to
 First run (Dec 2026, 125 stocks, test year Dec 2025 to Dec 2026): fitted 54.1% (next day) and
 56.1% (next week) vs hand-set 51.9% / 53.3%, but "always down" was right 54.7% / 57.2%, so the
 hand-set weights stay. Rules with real signal: dilution, pump pattern, earnings drift, oversold
-bounces. Trend and market-mood rules fitted to about zero.
+bounces. Eight rules fitted to about zero and were removed (uptrend, downtrend, overbought,
+reverse split, market tailwind/headwind, fear spike, shelf registration). Without them the
+hand-set weights score 54.1% / 56.3% on the test year (up from 51.9% / 53.3%), and the picker
+makes far fewer "likely up" calls.
 
 ## Scorecard
 
