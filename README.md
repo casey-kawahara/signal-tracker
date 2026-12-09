@@ -24,6 +24,9 @@ commit on GitHub timestamps everything publicly.
 | Yahoo Finance: news | Latest company headlines, scored good or bad by a word list | No history, so it builds up from day one |
 | Yahoo Finance: float | Shares available to trade, alongside short % of float | Snapshot each day |
 | StockTwits | Share of the past day's posts tagged Bullish vs Bearish | Free public API, no key; may block cloud servers |
+| Yahoo Finance: options | Call/put volume and open interest, nearest two expiries | Snapshot; many small stocks have no options |
+| Yahoo Finance: sector | Each pick's sector, compared with its sector fund (XBI, XLK, ...) | Sector fund prices have history, so the backtest covers it |
+| Interactive Brokers | Cost to borrow shares for shorting, and shares left to borrow | Free public FTP file (user `shortstock`); snapshot |
 | Yahoo Finance: earnings dates | Past and upcoming earnings reports, with EPS surprise | Scraped by `yfinance`, can break if Yahoo changes the page |
 | SEC EDGAR | 8-K events, offering filings (S-1, S-3, 424B), Form 4 insider buys and sells | Needs a contact email in `SEC_USER_AGENT` |
 | Reddit | Daily mention counts and a simple bullish/bearish word score | Best with a free Reddit app (see below). No history, so it builds up from day one |

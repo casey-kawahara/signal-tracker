@@ -43,6 +43,16 @@ CREATE TABLE IF NOT EXISTS stocktwits_daily (
 CREATE TABLE IF NOT EXISTS float_shares (
     ticker TEXT, date TEXT, float_shares REAL, PRIMARY KEY (ticker, date)
 );
+CREATE TABLE IF NOT EXISTS ticker_info (
+    ticker TEXT PRIMARY KEY, sector TEXT, industry TEXT, updated TEXT
+);
+CREATE TABLE IF NOT EXISTS borrow (   -- Interactive Brokers stock-loan snapshot
+    ticker TEXT, date TEXT, fee_rate REAL, available REAL, PRIMARY KEY (ticker, date)
+);
+CREATE TABLE IF NOT EXISTS options_daily (   -- nearest two expiries, summed
+    ticker TEXT, date TEXT, call_volume REAL, put_volume REAL, call_oi REAL, put_oi REAL,
+    PRIMARY KEY (ticker, date)
+);
 CREATE TABLE IF NOT EXISTS short_interest (
     ticker TEXT, date TEXT, short_pct_float REAL, days_to_cover REAL, PRIMARY KEY (ticker, date)
 );

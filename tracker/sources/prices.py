@@ -41,7 +41,7 @@ def fetch(conn, tickers, period=None):
 
 
 def short_interest(conn, tickers, today):
-    """Snapshot of short % of float and float size from Yahoo (which republishes FINRA's
+    """Snapshot of short % of float, float size and sector from Yahoo (which republishes FINRA's
     twice-monthly short interest)."""
     if config.OFFLINE:
         from . import synthetic
@@ -53,6 +53,9 @@ def short_interest(conn, tickers, today):
         except Exception as e:
             log.warning("short interest %s failed: %s", t, e)
             continue
+        if info.get("sector") or info.get("industry"):
+            conn.execute("INSERT OR REPLACE INTO ticker_info VALUES (?,?,?,?)",
+                         (t, info.get("sector"), info.get("industry"), today))
         fl = info.get("floatShares")
         if fl:
             conn.execute("INSERT OR REPLACE INTO float_shares VALUES (?,?,?)", (t, today, float(fl)))

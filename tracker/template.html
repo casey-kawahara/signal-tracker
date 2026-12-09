@@ -279,6 +279,14 @@ const PLAIN = {
   squeeze_setup: "Lots of traders are betting against it, few shares trade, and buyers are piling in. That can force a short squeeze.",
   crowd_euphoric: "Almost everyone on StockTwits is cheering after a big run-up. When the crowd is all in, there are few buyers left.",
   crowd_bearish: "Most traders posting on StockTwits expect it to fall.",
+  shelf_ready: "The company has paperwork filed that lets it sell new shares whenever it wants, which tends to cap rallies.",
+  expensive_to_short: "Short sellers are paying a steep fee to bet against it, so they're confident it will fall.",
+  gap_faded: "It opened sharply higher but sold off during the day. Faded gaps often keep slipping.",
+  gap_and_go: "It opened sharply higher and kept climbing all day, a sign of real buying.",
+  call_buying: "Traders are piling into fresh bets that it will rise (call options).",
+  put_buying: "Traders are piling into fresh bets that it will fall (put options).",
+  sector_tailwind: "Its whole industry is rising this week, and stocks tend to move with their group.",
+  sector_headwind: "Its whole industry is falling this week, and stocks tend to move with their group.",
 };
 const NONE = "No strong signals right now, so this call is close to a coin flip.";
 const confWord = c => c >= 0.3 ? "High" : c >= 0.1 ? "Medium" : "Low";
@@ -464,6 +472,11 @@ function facts(sg) {
   if (sg.float_shares != null) add("Shares available to trade (float)", "Under 30M is small, so it can move fast", sg.float_shares >= 1e9 ? (sg.float_shares / 1e9).toFixed(1) + "B" : (sg.float_shares / 1e6).toFixed(sg.float_shares < 1e7 ? 1 : 0) + "M");
   if (sg.short_pct_float != null) add("Float sold short", "Over 20% is heavy; a rally can force a squeeze", pct(sg.short_pct_float));
   if (sg.st_bull_ratio != null) add("StockTwits mood, past day", `${Math.round(sg.st_tagged)} posts tagged bullish or bearish`, `<span class="${sg.st_bull_ratio >= 0.5 ? "up" : "down"}">${pct(sg.st_bull_ratio)} bullish</span>`);
+  if (sg.gap != null && Math.abs(sg.gap) >= 0.03) add("Opening gap, last session", "Open vs the prior close, then the rest of the day", `<span class="${cls(sg.gap)}">${spct(sg.gap)}</span> <span class="sub">then ${spct(sg.after_open)}</span>`);
+  if (sg.borrow_fee != null) add("Cost to borrow for shorting", "Yearly fee, Interactive Brokers; over 20% is steep", `${sg.borrow_fee >= 10 ? sg.borrow_fee.toFixed(0) : sg.borrow_fee.toFixed(1)}%${sg.borrow_avail != null && sg.borrow_avail < 10000 ? ' <span class="sub">almost none left</span>' : ""}`);
+  if (sg.opt_call_volume != null) add("Options traded, last session", "Calls bet on a rise, puts on a fall", `${Math.round(sg.opt_call_volume).toLocaleString()} calls · ${Math.round(sg.opt_put_volume).toLocaleString()} puts`);
+  if (sg.shelf_365d) add("Shelf registration", "Can sell new shares at will", '<span class="down">Yes</span>');
+  if (sg.sector_ret_5d != null) add("Its industry, past week", "Sector fund", `<span class="${cls(sg.sector_ret_5d)}">${spct(sg.sector_ret_5d)}</span>`);
   if (sg.mkt_ret_5d != null) add("Small stocks as a group, past week", "Russell 2000 fund (IWM)", `<span class="${cls(sg.mkt_ret_5d)}">${spct(sg.mkt_ret_5d)}</span>`);
   if (sg.vix != null) add("Fear index (VIX)", "How nervous investors are; about 18 is normal", `${sg.vix.toFixed(0)}${sg.vix_chg_5d != null ? ` <span class="${cls(-sg.vix_chg_5d)}">${spct(sg.vix_chg_5d, 0)} this week</span>` : ""}`);
   return `<table class="facts">${rows.join("")}</table>`;

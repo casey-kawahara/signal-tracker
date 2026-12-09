@@ -58,6 +58,13 @@ def _close(conn, ticker):
     return pd.Series(df["close"].values, index=pd.to_datetime(df["date"]), dtype=float)
 
 
+def sector_fund(conn, ticker):
+    r = conn.execute("SELECT sector, industry FROM ticker_info WHERE ticker=?", (ticker,)).fetchone()
+    if not r:
+        return None
+    return config.SECTOR_FUNDS.get(r[1]) or config.SECTOR_FUNDS.get(r[0])
+
+
 def market_context(conn):
     """How small stocks as a group and the market's fear gauge stood at each close."""
     out = pd.DataFrame()
@@ -133,8 +140,8 @@ def _news(conn, ticker, f):
 
 
 def build(conn, ticker):
-    px = _series(conn, "SELECT date, close, volume FROM prices WHERE ticker=? ORDER BY date",
-                 ticker, ["close", "volume"])
+    px = _series(conn, "SELECT date, open, close, volume FROM prices WHERE ticker=? ORDER BY date",
+                 ticker, ["open", "close", "volume"])
     if len(px) < 30:
         return pd.DataFrame()
     f = pd.DataFrame(index=px.index)
@@ -147,6 +154,10 @@ def build(conn, ticker):
     f["rsi14"] = _rsi(c)
     f["volume_z"] = _zscore(np.log1p(v))
     f["dollar_volume"] = (c * v).rolling(20).mean()
+    # Opening gap vs the prior close, and what the stock did after the open
+    o = px["open"].where(px["open"] > 0)
+    f["gap"] = o / c.shift(1) - 1
+    f["after_open"] = c / o - 1
 
     # SEC filings (by filing date)
     fl = pd.read_sql_query("SELECT form, filed, items, insider_buy_shares b, insider_sell_shares s "
@@ -159,6 +170,7 @@ def build(conn, ticker):
                                                 "filed"], 3)
     dil = fl["form"].isin(config.DILUTION_FORMS) | (is8k & items.str.contains("3.02"))
     f["dilution_30d"] = _window_count(idx, fl.loc[dil, "filed"], 30)
+    f["shelf_365d"] = _window_count(idx, fl.loc[fl["form"].isin(config.SHELF_FORMS), "filed"], 365)
     f4 = fl[fl["form"] == "4"]
     f["insider_net_30d"] = (_window_sum(idx, f4["filed"], f4["b"], 30)
                             - _window_sum(idx, f4["filed"], f4["s"], 30))
@@ -227,6 +239,27 @@ def build(conn, ticker):
                  ["float_shares"])
     f["float_shares"] = (fs["float_shares"].reindex(idx, method="ffill") if not fs.empty
                          else np.nan)
+
+    # Cost to borrow shares for shorting (Interactive Brokers), latest snapshot carried forward
+    bw = _series(conn, "SELECT date, fee_rate, available FROM borrow WHERE ticker=?", ticker,
+                 ["fee_rate", "available"])
+    for k, col in (("borrow_fee", "fee_rate"), ("borrow_avail", "available")):
+        f[k] = bw[col].reindex(idx, method="ffill", limit=3) if not bw.empty else np.nan
+
+    # Options: volume vs open interest, nearest two expiries (that day's snapshot only)
+    op = _series(conn, "SELECT date, call_volume, put_volume, call_oi, put_oi FROM options_daily "
+                       "WHERE ticker=?", ticker, ["call_volume", "put_volume", "call_oi", "put_oi"])
+    for k in ("call_volume", "put_volume", "call_oi", "put_oi"):
+        f["opt_" + k] = op[k].reindex(idx) if not op.empty else np.nan
+
+    # Sector: how the stock's sector fund is doing
+    fund = sector_fund(conn, ticker)
+    sc = _close(conn, fund) if fund else pd.Series(dtype=float)
+    if len(sc):
+        f["sector_ret_5d"] = sc.pct_change(5).reindex(idx, method="ffill")
+        f["sector_dist_ma20"] = (sc / sc.rolling(20).mean() - 1).reindex(idx, method="ffill")
+    else:
+        f["sector_ret_5d"] = f["sector_dist_ma20"] = np.nan
 
     # StockTwits: share of tagged posts that were Bullish, past day
     st = _series(conn, "SELECT date, messages, bullish, bearish FROM stocktwits_daily WHERE ticker=?",

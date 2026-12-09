@@ -292,3 +292,42 @@ def test_news_parses_both_yfinance_shapes():
     old = {"title": "X misses", "providerPublishTime": 1765141200, "publisher": "Wire", "link": "u2"}
     assert news._parse(new)[1:] == ("X beats", "Wire", "u1")
     assert news._parse(old)[1:] == ("X misses", "Wire", "u2")
+
+
+def test_borrow_file_parsing():
+    from tracker.sources import borrow
+    text = ("#BOF|2026.12.08|20:45:02\n"
+            "#SYM|CUR|NAME|CON|ISIN|REBATERATE|FEERATE|AVAILABLE|\n"
+            "AAA|USD|AAA CORP|123|US0000000001|-24.1|28.4512|15000|\n"
+            "BBB|USD|BBB INC|456|US0000000002|3.9|0.25|>10000000|\n"
+            "#EOF|2\n")
+    t = borrow.parse(text)
+    assert t["AAA"] == (28.4512, 15000.0) and t["BBB"] == (0.25, 10000000.0)
+    assert "expensive_to_short" in [r["rule"] for r in model.predict({"borrow_fee": 28.4}, "1d")["reasons"]]
+
+
+def test_gap_signals_and_rules(conn):
+    days = [r[0] for r in conn.execute("SELECT date FROM prices WHERE ticker='AAA' ORDER BY date")]
+    prev = conn.execute("SELECT close FROM prices WHERE ticker='AAA' AND date=?", (days[-2],)).fetchone()[0]
+    conn.execute("UPDATE prices SET open=?, close=? WHERE ticker='AAA' AND date=?", (prev * 1.2, prev * 1.1, days[-1]))
+    f = signals.build(conn, "AAA")
+    assert f["gap"].iloc[-1] == pytest.approx(0.2)
+    assert f["after_open"].iloc[-1] == pytest.approx(1.1 / 1.2 - 1)
+    assert "gap_faded" in [r["rule"] for r in model.predict(f.iloc[-1], "1d")["reasons"]]
+
+
+def test_sector_fund_signals(conn):
+    synthetic.prices(conn, ["XBI"], n=200)
+    conn.execute("INSERT INTO ticker_info VALUES ('AAA','Healthcare','Biotechnology','')")
+    assert signals.sector_fund(conn, "AAA") == "XBI"
+    f = signals.build(conn, "AAA")
+    xbi = pd.read_sql_query("SELECT close FROM prices WHERE ticker='XBI' ORDER BY date", conn)["close"]
+    assert f["sector_ret_5d"].iloc[-1] == pytest.approx(xbi.iloc[-1] / xbi.iloc[-6] - 1)
+
+
+def test_options_rules():
+    calls = {"opt_call_volume": 5000, "opt_call_oi": 3000, "opt_put_volume": 800, "opt_put_oi": 4000}
+    assert "call_buying" in [r["rule"] for r in model.predict(calls, "1d")["reasons"]]
+    puts = {"opt_call_volume": 500, "opt_call_oi": 3000, "opt_put_volume": 4000, "opt_put_oi": 2000}
+    assert "put_buying" in [r["rule"] for r in model.predict(puts, "1d")["reasons"]]
+    assert not model.predict({"opt_call_volume": 900, "opt_call_oi": 10}, "1d")["reasons"]
