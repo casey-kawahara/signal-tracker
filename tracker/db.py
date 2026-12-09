@@ -117,12 +117,6 @@ CREATE TRIGGER IF NOT EXISTS weights_no_update BEFORE UPDATE ON weights
 BEGIN SELECT RAISE(ABORT, 'weights are locked and cannot be edited'); END;
 CREATE TRIGGER IF NOT EXISTS weights_no_delete BEFORE DELETE ON weights
 BEGIN SELECT RAISE(ABORT, 'weights are locked and cannot be deleted'); END;
-CREATE TABLE IF NOT EXISTS wiki_articles (   -- English Wikipedia article for a ticker ('' = none)
-    ticker TEXT PRIMARY KEY, article TEXT, checked TEXT
-);
-CREATE TABLE IF NOT EXISTS wiki_views (   -- daily Wikipedia page views
-    ticker TEXT, date TEXT, views INTEGER, PRIMARY KEY (ticker, date)
-);
 CREATE TABLE IF NOT EXISTS trends_weekly (   -- Google Trends weekly search interest (5-year pulls)
     ticker TEXT, date TEXT, interest REAL, PRIMARY KEY (ticker, date)
 );

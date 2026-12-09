@@ -64,13 +64,13 @@ th { color: var(--muted); font-weight: 600; }
 <main>
   <a class="back" href="../">← Main picker</a>
   <div class="top">
-    <h1>Chatter-only picker <span class="info" tabindex="0" role="button" aria-label="More info"><span class="i">i</span><span class="infotip" role="tooltip">Calls on the same stocks as the main picker, made only from Reddit mentions, StockTwits posts, Google searches and Wikipedia views. Prices are used only to check the calls afterwards. Every call is locked before the market opens.</span></span></h1>
+    <h1>Chatter-only picker <span class="info" tabindex="0" role="button" aria-label="More info"><span class="i">i</span><span class="infotip" role="tooltip">Calls on the same stocks as the main picker, made only from Reddit mentions, StockTwits posts and Google searches. Prices are used only to check the calls afterwards. Every call is locked before the market opens.</span></span></h1>
     <div class="seg" id="tabs"></div>
   </div>
   <div class="kpis" id="kpis"></div>
   <h2 id="latestTitle">Latest calls</h2>
   <div class="cards" id="latest"></div>
-  <h2>Testing on past data <span class="info" tabindex="0" role="button" aria-label="More info"><span class="i">i</span><span class="infotip" role="tooltip">Only Wikipedia views and Google searches have years of history, so only those rules are tested. Weights are fitted on the older years and judged on the latest year, which the fit never saw. Reddit and StockTwits rules are judged on live calls only.</span></span></h2>
+  <h2>Testing on past data <span class="info" tabindex="0" role="button" aria-label="More info"><span class="i">i</span><span class="infotip" role="tooltip">Only Google searches have years of history, so only the search rules are tested. Weights are fitted on the older years and judged on the latest year, which the fit never saw. Reddit and StockTwits rules are judged on live calls only.</span></span></h2>
   <div class="grid2" id="bt"></div>
 </main>
 <script>
@@ -81,7 +81,7 @@ const pct = v => v == null ? "–" : Math.round(v * 100) + "%";
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const day = s => s ? new Date(s + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : "";
 const bar = (label, v, grey) => `<div class="bar"><span>${label}</span><span class="track"><span class="fill${grey ? " g" : ""}" style="width:${Math.round((v || 0) * 100)}%"></span></span><b>${pct(v)}</b></div>`;
-const NAMES = { wiki_spike: "Wikipedia spike", wiki_fading: "Wikipedia fading", search_spike: "Search spike", search_fading: "Search fading", reddit_spike: "Reddit spike", reddit_crowded: "Reddit top 20", crowd_euphoric: "StockTwits euphoric", crowd_fearful: "StockTwits fearful" };
+const NAMES = { search_spike: "Search spike", search_fading: "Search fading", reddit_spike: "Reddit spike", reddit_crowded: "Reddit top 20", crowd_euphoric: "StockTwits euphoric", crowd_fearful: "StockTwits fearful" };
 
 function tabs() {
   const el = document.getElementById("tabs");
@@ -105,7 +105,6 @@ function latest() {
     const s = r.signals, chips = [];
     if (s.buzz_mentions != null) chips.push(`Reddit ${s.buzz_mentions} mentions`);
     if (s.st_tagged) chips.push(`StockTwits ${pct(s.st_bull_ratio)} bullish`);
-    if (s.wiki_views != null) chips.push(`Wikipedia ${Math.round(s.wiki_views)} views`);
     if (s.trends_z != null) chips.push(`Searches ${s.trends_z > 0 ? "▲" : "▼"} ${Math.abs(s.trends_z).toFixed(1)}σ`);
     return `<div class="card"><div class="hd"><span class="tk">${esc(r.ticker)}</span><span class="pill ${r.direction}">${r.direction === "up" ? "▲ Likely up" : "▼ Likely down"}</span></div>
       ${r.reasons.length ? `<ul class="reasons">${r.reasons.map(x => `<li>${esc(x.why)}</li>`).join("")}</ul>` : `<div class="note">No unusual chatter, so it leans on the usual small-cap drift.</div>`}
@@ -119,7 +118,7 @@ function backtest() {
   const rules = h.rules.map(r => `<tr><td>${NAMES[r.rule] || esc(r.rule)}</td><td>${r.fired_test.toLocaleString()}</td><td>${pct(r.up_rate_test)}</td><td>${r.fitted === 0 ? "off" : (r.fitted > 0 ? "▲ " : "▼ ") + Math.abs(r.fitted).toFixed(2)}</td></tr>`).join("");
   el.innerHTML = `<div class="tile"><div class="label">Latest year (${esc(day(b.test[0]))} – ${esc(day(b.test[1]))})</div>
       ${bar("Chatter", h.fitted.hit_rate)}${bar("Guessing", guess, true)}
-      <div class="note">${h.n_test.toLocaleString()} practice calls on ${b.stocks} stocks (${b.stocks_wiki} with Wikipedia data, ${b.stocks_trends} with search data)</div></div>
+      <div class="note">${h.n_test.toLocaleString()} practice calls on ${b.stocks} stocks</div></div>
     <div class="tile"><div class="label">Each signal in the latest year</div>
       <table><tr><th>Signal</th><th>Times seen</th><th>Rose after</th><th>Weight</th></tr>${rules}</table>
       <div class="note">Stocks rose ${pct(h.always_up)} of the time overall.</div></div>`;

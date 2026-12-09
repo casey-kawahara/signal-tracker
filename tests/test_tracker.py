@@ -366,9 +366,7 @@ def test_fit_run_on_synthetic_history(tmp_path):
 
 def test_chatter_picker_uses_no_prices_and_keeps_its_own_locked_log(conn):
     from tracker import chatter
-    from tracker.sources import wiki
     synthetic.trends(conn, ["AAA"])
-    wiki.fetch(conn, ["AAA"])
     f = chatter.features(conn, "AAA")
     assert not {"close", "ret_1d", "volume_z"} & set(f.columns)
     last = conn.execute("SELECT MAX(date) FROM prices").fetchone()[0]
@@ -382,19 +380,23 @@ def test_chatter_picker_uses_no_prices_and_keeps_its_own_locked_log(conn):
 
 def test_chatter_spike_rules():
     from tracker import chatter
-    up = chatter.predict_one({"wiki_z": -2.0, "trends_z": -1.5}, "1d", chatter.start_weights("1d"))
-    down = chatter.predict_one({"wiki_z": 3.0, "buzz_jump": 5, "buzz_mentions": 40}, "1d",
+    up = chatter.predict_one({"trends_z": -1.5, "st_tagged": 20, "st_bull_ratio": 0.3}, "1d",
+                             chatter.start_weights("1d"))
+    down = chatter.predict_one({"trends_z": 3.0, "buzz_jump": 5, "buzz_mentions": 40}, "1d",
                                chatter.start_weights("1d"))
     assert up["direction"] == "up" and down["direction"] == "down"
-    assert {r["rule"] for r in down["reasons"]} == {"wiki_spike", "reddit_spike"}
+    assert {r["rule"] for r in down["reasons"]} == {"search_spike", "reddit_spike"}
 
 
-def test_wiki_views_are_lagged_a_day(tmp_path):
+def test_search_week_is_only_used_after_it_ends(tmp_path):
     from tracker import chatter
-    c = db.connect(tmp_path / "w.db")
-    synthetic.prices(c, [config.MARKET_TICKER], n=60)
-    days = [r[0] for r in c.execute("SELECT date FROM prices ORDER BY date")]
-    c.executemany("INSERT INTO wiki_views VALUES (?,?,?)", [("AAA", d, 100) for d in days])
-    c.execute("UPDATE wiki_views SET views=5000 WHERE date=?", (days[-1],))
-    f = chatter.features(c, "AAA")
-    assert f["wiki_views"].iloc[-1] != 5000  # the last day's spike isn't known until the next day
+    c = db.connect(tmp_path / "s.db")
+    synthetic.prices(c, [config.MARKET_TICKER], n=200)
+    weeks = pd.date_range(end=pd.Timestamp(date.today()), periods=30, freq="W-SUN")
+    c.executemany("INSERT INTO trends_weekly VALUES (?,?,?)",
+                  [("AAA", w.strftime("%Y-%m-%d"), 50 + (i % 3)) for i, w in enumerate(weeks)])
+    spike = weeks[-3]
+    c.execute("UPDATE trends_weekly SET interest=100 WHERE date=?", (spike.strftime("%Y-%m-%d"),))
+    f = chatter.features(c, "AAA")["trends_z"].dropna()
+    assert (f[f.index <= spike + pd.Timedelta(days=6)] < 2).all()  # not known during its own week
+    assert (f[f.index >= spike + pd.Timedelta(days=7)].iloc[:3] > 2).all()

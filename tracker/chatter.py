@@ -5,12 +5,11 @@ It calls the same stocks the main picker locks each day, so the two can be compa
 and it keeps its own locked, hash-chained log (chatter_predictions / chatter_outcomes).
 
 Sources and how far back they go:
-- Wikipedia page views (daily, years of history; only companies with an English article)
 - Google Trends search interest (weekly pulls go back 5 years; daily for the last 90 days)
 - Reddit mentions from ApeWisdom (collected daily since Nov 2026; no history)
 - StockTwits bullish/bearish tags (collected daily since Dec 2026; no history)
 
-Only the Wikipedia and search rules can be backtested. Their weights come from fitting on two
+Only the search rules can be backtested. Their weights come from fitting on two
 years and testing on the latest year (`python -m tracker chatter-backtest`), saved in
 data/chatter/weights.json. The Reddit and StockTwits rules keep hand-set weights until enough
 live calls are checked to judge them.
@@ -29,7 +28,6 @@ from . import config, db, fit, predict
 log = logging.getLogger(__name__)
 
 BASE = -0.05
-WIKI_WINDOW = 28      # days of prior page views a spike is measured against
 TREND_WEEKS = 8       # weeks of prior search interest a spike is measured against
 WARMUP = 60
 TEST_DAYS = 250
@@ -51,10 +49,6 @@ def _g(s, k):
 
 # (name, plain English, test, weight_1d, weight_1w, backtestable)
 RULES = [
-    ("wiki_spike", "Far more people than usual looked up the company on Wikipedia",
-     lambda s: (_g(s, "wiki_z") or 0) > 2, -0.2, -0.2, True),
-    ("wiki_fading", "Fewer people than usual are looking up the company on Wikipedia",
-     lambda s: _g(s, "wiki_z") is not None and _g(s, "wiki_z") < -1, 0.1, 0.1, True),
     ("search_spike", "Google searches for the stock jumped well above their recent level",
      lambda s: (_g(s, "trends_z") or 0) > 2, -0.2, -0.2, True),
     ("search_fading", "Google searches for the stock are below their recent level",
@@ -69,7 +63,7 @@ RULES = [
      lambda s: (_g(s, "st_tagged") or 0) >= 10 and _g(s, "st_bull_ratio") is not None
      and _g(s, "st_bull_ratio") < 0.4, 0.1, 0.1, False),
 ]
-SIGNAL_KEYS = ["wiki_views", "wiki_z", "trends_z", "buzz_mentions", "buzz_jump", "buzz_rank",
+SIGNAL_KEYS = ["trends_z", "buzz_mentions", "buzz_jump", "buzz_rank",
                "st_messages", "st_tagged", "st_bull_ratio"]
 
 
@@ -108,20 +102,6 @@ def predict_one(s, horizon, w=None):
 
 # ---------- features (no prices) ----------
 
-def _wiki(conn, ticker, idx):
-    df = pd.read_sql_query("SELECT date, views FROM wiki_views WHERE ticker=? ORDER BY date", conn,
-                           params=(ticker,))
-    if df.empty:
-        return pd.DataFrame(index=idx, columns=["wiki_views", "wiki_z"], dtype=float)
-    v = pd.Series(df["views"].values, index=pd.to_datetime(df["date"]), dtype=float)
-    v = v.asfreq("D")
-    prior = v.shift(1).rolling(WIKI_WINDOW, min_periods=20)
-    z = (v - prior.mean()) / prior.std().replace(0, np.nan)
-    # A day's views are published the next day, so a call on day D uses views through D-1.
-    out = pd.DataFrame({"wiki_views": v.shift(1), "wiki_z": z.shift(1)})
-    return out.reindex(idx)
-
-
 def _weekly_trends(conn, ticker):
     """Weekly search interest: the 5-year weekly pull, extended with weeks summed from the
     daily table for the most recent months."""
@@ -155,7 +135,7 @@ def features(conn, ticker):
                              params=(config.MARKET_TICKER,))["date"]
     idx = pd.to_datetime(days)
     f = pd.DataFrame(index=idx)
-    f = f.join(_wiki(conn, ticker, idx)).join(_trends(conn, ticker, idx))
+    f = f.join(_trends(conn, ticker, idx))
     bz = pd.read_sql_query("SELECT date, mentions, mentions_prev, rank FROM buzz WHERE ticker=?",
                            conn, params=(ticker,))
     if not bz.empty:
@@ -182,17 +162,6 @@ def features(conn, ticker):
 def import_history(conn):
     """Load the CSVs written by scripts/fetch_chatter_history.py into the database."""
     n = 0
-    p = DIR / "wiki_views.csv"
-    if p.exists():
-        with p.open() as fh:
-            rows = [(t, d, int(v)) for t, d, v in csv.reader(fh) if d]
-        conn.executemany("INSERT OR IGNORE INTO wiki_views VALUES (?,?,?)", rows)
-        n += len(rows)
-    p = DIR / "wiki_articles.csv"
-    if p.exists():
-        with p.open() as fh:
-            conn.executemany("INSERT OR IGNORE INTO wiki_articles VALUES (?,?,?)",
-                             [(t, a, date.today().isoformat()) for t, a, _ in csv.reader(fh)])
     p = DIR / "trends_weekly.csv"
     if p.exists():
         with p.open() as fh:
@@ -213,15 +182,15 @@ def _dataset(conn, tickers):
             continue
         c = pd.Series(close["close"].values, index=pd.to_datetime(close["date"]), dtype=float)
         f = features(conn, t).reindex(c.index)
-        if f[["wiki_z", "trends_z"]].notna().sum().sum() == 0:
+        if f["trends_z"].notna().sum() == 0:
             continue
         fwd = {h: (c.shift(-n) / c - 1).values for h, n in config.HORIZONS.items()}
         recs = f.to_dict("records")
         for i in range(WARMUP, len(f)):
             s = recs[i]
-            row = {"ticker": t, "date": f.index[i],
-                   "has_wiki": _g(s, "wiki_z") is not None, "has_trends": _g(s, "trends_z") is not None,
-                   "wiki_z": _g(s, "wiki_z"), "trends_z": _g(s, "trends_z")}
+            if _g(s, "trends_z") is None:
+                continue
+            row = {"ticker": t, "date": f.index[i], "trends_z": _g(s, "trends_z")}
             for r in bt:
                 row[f"r:{r[0]}"] = bool(r[2](s))
             for h in config.HORIZONS:
@@ -231,13 +200,12 @@ def _dataset(conn, tickers):
 
 
 def backtest(conn, tickers=None, save=True):
-    """Fit the Wikipedia and search rules on older data and judge them on the latest year."""
+    """Fit the search rules on older data and judge them on the latest year."""
     tickers = tickers or [t for t, in conn.execute(
         "SELECT DISTINCT ticker FROM prices") if t not in config.CONTEXT_TICKERS]
     df = _dataset(conn, tickers)
     if df.empty:
         return None
-    df = df[df["has_wiki"] | df["has_trends"]]
     days = np.sort(df["date"].unique())
     if len(days) < TEST_DAYS + GAP_DAYS + 120:
         return None
@@ -246,8 +214,6 @@ def backtest(conn, tickers=None, save=True):
     names = [r[0] for r in bt]
     out = {"created_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "stocks": int(df["ticker"].nunique()),
-           "stocks_wiki": int(df.loc[df["has_wiki"], "ticker"].nunique()),
-           "stocks_trends": int(df.loc[df["has_trends"], "ticker"].nunique()),
            "train": [str(pd.Timestamp(days[0]).date()), str(pd.Timestamp(train_end).date())],
            "test": [str(pd.Timestamp(test_start).date()), str(pd.Timestamp(days[-1]).date())],
            "horizons": {}}
@@ -274,7 +240,7 @@ def backtest(conn, tickers=None, save=True):
                           "avg_return_test": float(ret[te][on_te].mean()) if on_te.any() else None})
         # Plain attention buckets: how did stocks do after high vs low attention?
         buckets = []
-        for key in ("wiki_z", "trends_z"):
+        for key in ("trends_z",):
             sub = g[te & g[key].notna().to_numpy()]
             if len(sub) < 200:
                 continue

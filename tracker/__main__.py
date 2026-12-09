@@ -16,7 +16,7 @@ import sys
 from datetime import date
 
 from . import backtest, chatter, config, db, fit, predict, report, scanner
-from .sources import borrow, earnings, finra, news, options, prices, reddit, sec, stocktwits, trends, wiki
+from .sources import borrow, earnings, finra, news, options, prices, reddit, sec, stocktwits, trends
 
 log = logging.getLogger("tracker")
 
@@ -83,7 +83,6 @@ def collect(conn):
     _step(conn, "stocktwits", stocktwits.fetch, conn, picks, as_of)
     _step(conn, "borrow_cost", borrow.fetch, conn, picks, as_of)
     _step(conn, "options", options.fetch, conn, picks, as_of)
-    _step(conn, "wikipedia_views", wiki.fetch, conn, picks)
     return picks
 
 
@@ -141,7 +140,7 @@ def main(argv=None):
             print("Not enough history")
             return 1
         print(f"Trained {r['train'][0]}..{r['train'][1]}, tested {r['test'][0]}..{r['test'][1]}, "
-              f"{r['stocks']} stocks ({r['stocks_wiki']} wiki, {r['stocks_trends']} trends)")
+              f"{r['stocks']} stocks")
         for h, v in r["horizons"].items():
             print(f"{h}: chatter {v['fitted']['hit_rate']:.1%} (hand-set {v['start']['hit_rate']:.1%})  "
                   f"always-down {v['always_down']:.1%}  buy calls {v['fitted']['buy_calls']} "

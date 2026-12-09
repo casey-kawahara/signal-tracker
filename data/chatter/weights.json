@@ -1,8 +1,6 @@
 {
- "created_at": "2026-12-09T07:19:50+00:00",
- "stocks": 118,
- "stocks_wiki": 27,
- "stocks_trends": 117,
+ "created_at": "2026-12-09T07:28:59+00:00",
+ "stocks": 117,
  "train": [
   "2024-02-23",
   "2025-12-03"
@@ -13,54 +11,34 @@
  ],
  "horizons": {
   "1d": {
-   "n_train": 25084,
-   "n_test": 18462,
-   "always_up": 0.44816379590510236,
-   "always_down": 0.5518362040948976,
+   "n_train": 23162,
+   "n_test": 17491,
+   "always_up": 0.44531473329140703,
+   "always_down": 0.554685266708593,
    "start": {
-    "hit_rate": 0.5291951034557469,
-    "log_loss": 0.6916804172259893,
-    "buy_calls": 3768,
-    "buy_hit_rate": 0.4445329087048832,
-    "buy_avg_return": -0.0015460938606721732
+    "hit_rate": 0.5381624835629752,
+    "log_loss": 0.691152809974334,
+    "buy_calls": 3133,
+    "buy_hit_rate": 0.45387807213533354,
+    "buy_avg_return": -0.0006106820246980794
    },
    "fitted": {
-    "hit_rate": 0.5518362040948976,
-    "log_loss": 0.6881638203094577,
+    "hit_rate": 0.554685266708593,
+    "log_loss": 0.6876605855302004,
     "buy_calls": 0,
     "buy_hit_rate": null,
     "buy_avg_return": null
    },
-   "base": -0.1533,
+   "base": -0.1586,
    "weights": {
-    "wiki_spike": 0.0,
-    "wiki_fading": 0.0,
-    "search_spike": -0.0758,
-    "search_fading": 0.0506
+    "search_spike": -0.0701,
+    "search_fading": 0.0553
    },
    "rules": [
     {
-     "rule": "wiki_spike",
-     "start": -0.2,
-     "fitted": 0.0,
-     "fired_train": 579,
-     "fired_test": 356,
-     "up_rate_test": 0.4606741573033708,
-     "avg_return_test": -0.004990376753628223
-    },
-    {
-     "rule": "wiki_fading",
-     "start": 0.1,
-     "fitted": 0.0,
-     "fired_train": 1444,
-     "fired_test": 923,
-     "up_rate_test": 0.419284940411701,
-     "avg_return_test": -0.0043363861769626574
-    },
-    {
      "rule": "search_spike",
      "start": -0.2,
-     "fitted": -0.0758,
+     "fitted": -0.0701,
      "fired_train": 2126,
      "fired_test": 1180,
      "up_rate_test": 0.4330508474576271,
@@ -69,7 +47,7 @@
     {
      "rule": "search_fading",
      "start": 0.1,
-     "fitted": 0.0506,
+     "fitted": 0.0553,
      "fired_train": 3275,
      "fired_test": 3133,
      "up_rate_test": 0.45387807213533354,
@@ -77,41 +55,6 @@
     }
    ],
    "buckets": [
-    {
-     "signal": "wiki_z",
-     "fifth": 1,
-     "n": 1293,
-     "up_rate": 0.4385150812064965,
-     "median_return": -0.005859322976901948
-    },
-    {
-     "signal": "wiki_z",
-     "fifth": 2,
-     "n": 1293,
-     "up_rate": 0.45166279969064194,
-     "median_return": -0.005384268659246905
-    },
-    {
-     "signal": "wiki_z",
-     "fifth": 3,
-     "n": 1292,
-     "up_rate": 0.4535603715170279,
-     "median_return": -0.005532508933329794
-    },
-    {
-     "signal": "wiki_z",
-     "fifth": 4,
-     "n": 1293,
-     "up_rate": 0.4756380510440835,
-     "median_return": -0.003194961187284906
-    },
-    {
-     "signal": "wiki_z",
-     "fifth": 5,
-     "n": 1293,
-     "up_rate": 0.45707656612529,
-     "median_return": -0.004166662527455345
-    },
     {
      "signal": "trends_z",
      "fifth": 1,
@@ -151,50 +94,30 @@
    "beats_guessing": false
   },
   "1w": {
-   "n_train": 25633,
-   "n_test": 18541,
-   "always_up": 0.41642845585459254,
-   "always_down": 0.5835715441454075,
+   "n_train": 23650,
+   "n_test": 17586,
+   "always_up": 0.4123734789036734,
+   "always_down": 0.5876265210963266,
    "start": {
-    "hit_rate": 0.5519119788576667,
-    "log_loss": 0.6900274071241208,
-    "buy_calls": 3789,
-    "buy_hit_rate": 0.4225389284771708,
-    "buy_avg_return": -0.007425408114646338
+    "hit_rate": 0.5635164335266689,
+    "log_loss": 0.689443195273581,
+    "buy_calls": 3150,
+    "buy_hit_rate": 0.4326984126984127,
+    "buy_avg_return": -0.004428296888506235
    },
    "fitted": {
-    "hit_rate": 0.5831400679574996,
-    "log_loss": 0.6823802797361045,
-    "buy_calls": 176,
-    "buy_hit_rate": 0.4772727272727273,
-    "buy_avg_return": 0.0046778573070472285
+    "hit_rate": 0.5876265210963266,
+    "log_loss": 0.681227466309409,
+    "buy_calls": 0,
+    "buy_hit_rate": null,
+    "buy_avg_return": null
    },
-   "base": -0.2118,
+   "base": -0.2139,
    "weights": {
-    "wiki_spike": -0.0517,
-    "wiki_fading": 0.1088,
     "search_spike": 0.0,
-    "search_fading": 0.1654
+    "search_fading": 0.1743
    },
    "rules": [
-    {
-     "rule": "wiki_spike",
-     "start": -0.2,
-     "fitted": -0.0517,
-     "fired_train": 589,
-     "fired_test": 345,
-     "up_rate_test": 0.43478260869565216,
-     "avg_return_test": -0.01647723748960699
-    },
-    {
-     "rule": "wiki_fading",
-     "start": 0.1,
-     "fitted": 0.1088,
-     "fired_train": 1478,
-     "fired_test": 922,
-     "up_rate_test": 0.40130151843817785,
-     "avg_return_test": -0.015616246079368607
-    },
     {
      "rule": "search_spike",
      "start": -0.2,
@@ -207,7 +130,7 @@
     {
      "rule": "search_fading",
      "start": 0.1,
-     "fitted": 0.1654,
+     "fitted": 0.1743,
      "fired_train": 3335,
      "fired_test": 3150,
      "up_rate_test": 0.4326984126984127,
@@ -215,41 +138,6 @@
     }
    ],
    "buckets": [
-    {
-     "signal": "wiki_z",
-     "fifth": 1,
-     "n": 1292,
-     "up_rate": 0.4001547987616099,
-     "median_return": -0.01792916628937763
-    },
-    {
-     "signal": "wiki_z",
-     "fifth": 2,
-     "n": 1291,
-     "up_rate": 0.4345468628969791,
-     "median_return": -0.011583000920443065
-    },
-    {
-     "signal": "wiki_z",
-     "fifth": 3,
-     "n": 1291,
-     "up_rate": 0.4337722695584818,
-     "median_return": -0.012213801253987078
-    },
-    {
-     "signal": "wiki_z",
-     "fifth": 4,
-     "n": 1291,
-     "up_rate": 0.4399690162664601,
-     "median_return": -0.012793164615673813
-    },
-    {
-     "signal": "wiki_z",
-     "fifth": 5,
-     "n": 1292,
-     "up_rate": 0.43343653250773995,
-     "median_return": -0.014057642393280612
-    },
     {
      "signal": "trends_z",
      "fifth": 1,

@@ -700,7 +700,7 @@ function deeper() {
   };
   const el = document.getElementById("deeper");
   el.innerHTML = tiles.map((t, i) => `<button class="morerow" data-i="${i}"><span class="t">${t.title}</span><span class="s">${t.sum || sums[t.id]}</span><span class="chev">›</span></button>`).join("")
-    + (D.simulation ? "" : `<a class="morerow" href="chatter/"><span class="t">Chatter-only picker</span><span class="s">The same stocks, called only from Reddit, StockTwits, searches and Wikipedia</span><span class="chev">›</span></a>`);
+    + (D.simulation ? "" : `<a class="morerow" href="chatter/"><span class="t">Chatter-only picker</span><span class="s">The same stocks, called only from Reddit, StockTwits and Google searches</span><span class="chev">›</span></a>`);
   el.querySelectorAll(".morerow").forEach(btn => btn.onclick = () => { const t = tiles[+btn.dataset.i]; openDlg(t.title.replace("&amp;", "&"), D.simulation ? "Practice run" : H[hz].tab + " calls", t.fn()); });
 }
 

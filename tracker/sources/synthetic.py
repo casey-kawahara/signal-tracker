@@ -192,17 +192,6 @@ def trends(conn, tickers):
     conn.commit()
 
 
-def wiki(conn, tickers):
-    days = [_end() - timedelta(days=i) for i in range(90)]
-    for t in tickers:
-        rng = random.Random("w" + t)
-        conn.execute("INSERT OR REPLACE INTO wiki_articles VALUES (?,?,?)", (t, f"{t}_Inc", _end().isoformat()))
-        conn.executemany("INSERT OR REPLACE INTO wiki_views VALUES (?,?,?)",
-                         [(t, d.isoformat(), int(max(0, rng.gauss(80, 25)))) for d in days])
-    conn.commit()
-    return len(tickers), 0
-
-
 def short_volume(conn, tickers):
     days = _bdays(_end(), 30)
     for t in tickers:
