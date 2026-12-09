@@ -297,7 +297,7 @@ function openDlg(title, sub, html) {
 /* ---------- small charts ---------- */
 function ring(v, best, size = 76) {
   const k = size / 76, r = 30, c = 2 * Math.PI * r, on = Math.max(0, Math.min(1, v));
-  const tick = best == null ? "" : (() => { const a = best * 2 * Math.PI - Math.PI / 2; return `<line x1="${38 + 24 * Math.cos(a)}" y1="${38 + 24 * Math.sin(a)}" x2="${38 + 37 * Math.cos(a)}" y2="${38 + 37 * Math.sin(a)}" stroke="var(--ink)" stroke-width="2.5"/>`; })();
+  const tick = best == null ? "" : (() => { const a = best * 2 * Math.PI - Math.PI / 2; return `<line x1="${38 + 24 * Math.cos(a)}" y1="${38 + 24 * Math.sin(a)}" x2="${38 + 37 * Math.cos(a)}" y2="${38 + 37 * Math.sin(a)}" stroke="var(--ink)" stroke-width="2.5"><title>Simple guessing would be right ${pct(best)}</title></line>`; })();
   return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 76 76" role="img" aria-label="${pct(v)} right">
     <circle cx="38" cy="38" r="${r}" fill="none" stroke="var(--chip)" stroke-width="8"/>
     <circle cx="38" cy="38" r="${r}" fill="none" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c * on} ${c}" transform="rotate(-90 38 38)"/>
@@ -366,12 +366,11 @@ function hero() {
   const s = D.live[hz] || { n: 0 }, p = D.portfolio;
   let left;
   if (s.n) {
-    const best = Math.max(s.always_up, s.always_down ?? 0), bestWord = s.always_down > s.always_up ? "down" : "up";
+    const best = Math.max(s.always_up, s.always_down ?? 0);
     const diff = s.hit_rate - best;
     const v = s.n < 50 ? ["neutral", `Too early to tell: only ${s.n} calls checked`] : diff > 0.02 ? ["good", "▲ Beating simple guessing"] : diff < -0.02 ? ["bad", "▼ Behind simple guessing"] : ["neutral", "About the same as simple guessing"];
     left = `<div class="eyebrow">How our ${H[hz].tab.toLowerCase()} calls are doing</div>
-      <div class="scoreRow">${ring(s.hit_rate, best, 112)}<div><div class="headline">Right ${s.right} of ${s.n} times</div>
-        <div class="sub" style="margin-top:4px">Guessing "${bestWord}" every time would be right ${pct(best)} (the black mark).</div></div></div>
+      <div class="scoreRow">${ring(s.hit_rate, best, 112)}<div><div class="headline">Right ${s.right} of ${s.n} times</div></div></div>
       <span class="verdict ${v[0]}">${v[1]}</span>`;
   } else {
     left = `<div class="eyebrow">How our ${H[hz].tab.toLowerCase()} calls are doing</div><div class="headline">No results yet</div>
