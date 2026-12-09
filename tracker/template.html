@@ -22,6 +22,13 @@ a { color: var(--accent); }
 h1 { font-size: 26px; margin: 0; letter-spacing: -0.015em; }
 h2 { font-size: 17px; margin: 30px 0 10px; letter-spacing: -0.01em; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 h2 .sub { font-weight: 400; }
+h2 { align-items: center; }
+.info { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line); color: var(--muted); font-size: 13px; font-weight: 400; cursor: help; flex: none; }
+.info .i { font: italic 600 11px Georgia, serif; }
+.info:hover, .info:focus { color: var(--ink); border-color: var(--muted); outline: none; }
+.infotip { display: none; position: absolute; left: 50%; top: calc(100% + 8px); transform: translateX(-50%); width: max-content; max-width: min(320px, 80vw); background: var(--ink); color: var(--panel); font-size: 13px; line-height: 1.4; font-weight: 400; padding: 8px 10px; border-radius: 8px; z-index: 5; box-shadow: var(--shadow); }
+.info:hover .infotip, .info:focus .infotip { display: block; }
+@media (max-width: 600px) { .infotip { left: auto; right: -8px; transform: none; } }
 .lede { color: var(--muted); margin: 4px 0 0; max-width: 70ch; }
 .sub { color: var(--muted); font-size: 13px; }
 .up { color: var(--up); } .down { color: var(--down); }
@@ -207,13 +214,13 @@ svg text { fill: var(--faint); font-size: 11px; }
   <section class="hero" id="hero"></section>
   <div class="strip-sum" id="summary"></div>
 
-  <h2><span id="callsTitle">Strongest calls today</span><span class="sub" id="callsSub"></span></h2>
+  <h2><span id="callsTitle">Strongest calls today</span><span class="info" tabindex="0" role="button" aria-label="More info"><span class="i">i</span><span class="infotip" role="tooltip" id="callsSub"></span></span></h2>
   <div class="featured" id="featured"></div>
 
-  <h2 class="lvl2"><span>More buy ideas</span><span class="sub">Weaker signals. Tap any row for details.</span></h2>
+  <h2 class="lvl2"><span>More buy ideas</span><span class="info" tabindex="0" role="button" aria-label="More info"><span class="i">i</span><span class="infotip" role="tooltip">Weaker signals. Tap any row for details.</span></span></h2>
   <div class="rows" id="rows"></div>
 
-  <h2 class="lvl2"><span>Steer clear</span><span class="sub" id="avoidSub"></span></h2>
+  <h2 class="lvl2"><span>Steer clear</span><span class="info" tabindex="0" role="button" aria-label="More info"><span class="i">i</span><span class="infotip" role="tooltip" id="avoidSub"></span></span></h2>
   <div class="rows" id="avoid"></div>
 
   <h2 class="lvl3">More details</h2>
