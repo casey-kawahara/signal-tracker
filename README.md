@@ -80,6 +80,21 @@ reverse split, market tailwind/headwind, fear spike, shelf registration). Withou
 hand-set weights score 54.1% / 56.3% on the test year (up from 51.9% / 53.3%), and the picker
 makes far fewer "likely up" calls.
 
+## Chatter-only picker (`/chatter/`)
+
+A second picker calls the same stocks using only what people say and look up: Reddit mentions
+(ApeWisdom), StockTwits bullish/bearish tags, Google searches and Wikipedia page views. Prices are
+used only to check its calls. It keeps its own locked, hash-chained log (`chatter_predictions`),
+and its page compares it head to head with the main picker.
+
+Only Wikipedia and Google searches have years of history. `scripts/fetch_chatter_history.py`
+(run by the "Fetch chatter history" workflow) saves it to `data/chatter/`, and
+`python -m tracker chatter-backtest` fits those rules on two years and tests them on the latest.
+First result (Dec 2026, 118 stocks, only 27 with a Wikipedia article): 55.2% next day and 58.3%
+next week, the same as always guessing "down". Stocks rose about as often after high attention
+as after low attention. Reddit and StockTwits rules have hand-set weights and are judged on live
+calls only.
+
 ## Scorecard
 
 The page in `docs/index.html` shows:

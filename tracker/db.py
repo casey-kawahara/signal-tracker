@@ -117,6 +117,37 @@ CREATE TRIGGER IF NOT EXISTS weights_no_update BEFORE UPDATE ON weights
 BEGIN SELECT RAISE(ABORT, 'weights are locked and cannot be edited'); END;
 CREATE TRIGGER IF NOT EXISTS weights_no_delete BEFORE DELETE ON weights
 BEGIN SELECT RAISE(ABORT, 'weights are locked and cannot be deleted'); END;
+CREATE TABLE IF NOT EXISTS wiki_articles (   -- English Wikipedia article for a ticker ('' = none)
+    ticker TEXT PRIMARY KEY, article TEXT, checked TEXT
+);
+CREATE TABLE IF NOT EXISTS wiki_views (   -- daily Wikipedia page views
+    ticker TEXT, date TEXT, views INTEGER, PRIMARY KEY (ticker, date)
+);
+CREATE TABLE IF NOT EXISTS trends_weekly (   -- Google Trends weekly search interest (5-year pulls)
+    ticker TEXT, date TEXT, interest REAL, PRIMARY KEY (ticker, date)
+);
+-- The chatter-only picker keeps its own locked log, separate from the main picker's.
+CREATE TABLE IF NOT EXISTS chatter_predictions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    created_at TEXT NOT NULL, as_of TEXT NOT NULL, ticker TEXT NOT NULL, horizon TEXT NOT NULL,
+    direction TEXT NOT NULL, prob_up REAL NOT NULL, confidence REAL NOT NULL,
+    base_close REAL NOT NULL, signals TEXT NOT NULL, reasons TEXT NOT NULL,
+    pump_flag INTEGER NOT NULL DEFAULT 0, prev_hash TEXT NOT NULL, hash TEXT NOT NULL,
+    UNIQUE (as_of, ticker, horizon)
+);
+CREATE TABLE IF NOT EXISTS chatter_outcomes (
+    prediction_id INTEGER PRIMARY KEY REFERENCES chatter_predictions(id),
+    resolved_at TEXT NOT NULL, target_date TEXT NOT NULL, target_close REAL NOT NULL,
+    actual_return REAL NOT NULL, market_return REAL, correct INTEGER NOT NULL
+);
+CREATE TRIGGER IF NOT EXISTS chatter_predictions_no_update BEFORE UPDATE ON chatter_predictions
+BEGIN SELECT RAISE(ABORT, 'predictions are locked and cannot be edited'); END;
+CREATE TRIGGER IF NOT EXISTS chatter_predictions_no_delete BEFORE DELETE ON chatter_predictions
+BEGIN SELECT RAISE(ABORT, 'predictions are locked and cannot be deleted'); END;
+CREATE TRIGGER IF NOT EXISTS chatter_outcomes_no_update BEFORE UPDATE ON chatter_outcomes
+BEGIN SELECT RAISE(ABORT, 'outcomes are final'); END;
+CREATE TRIGGER IF NOT EXISTS chatter_outcomes_no_delete BEFORE DELETE ON chatter_outcomes
+BEGIN SELECT RAISE(ABORT, 'outcomes are final'); END;
 CREATE TABLE IF NOT EXISTS runs (
     id INTEGER PRIMARY KEY AUTOINCREMENT, started_at TEXT, step TEXT, status TEXT, detail TEXT
 );
@@ -152,16 +183,16 @@ def row_hash(prev_hash, row):
     return hashlib.sha256((prev_hash + payload).encode()).hexdigest()
 
 
-def last_hash(conn):
-    r = conn.execute("SELECT hash FROM predictions ORDER BY id DESC LIMIT 1").fetchone()
+def last_hash(conn, table="predictions"):
+    r = conn.execute(f"SELECT hash FROM {table} ORDER BY id DESC LIMIT 1").fetchone()
     return r["hash"] if r else "genesis"
 
 
-def verify_chain(conn):
+def verify_chain(conn, table="predictions"):
     """Return (ok, count). Any edit to a stored prediction breaks the chain."""
     prev = "genesis"
     n = 0
-    for r in conn.execute("SELECT * FROM predictions ORDER BY id"):
+    for r in conn.execute(f"SELECT * FROM {table} ORDER BY id"):
         if r["prev_hash"] != prev or row_hash(prev, r) != r["hash"]:
             return False, n
         prev = r["hash"]

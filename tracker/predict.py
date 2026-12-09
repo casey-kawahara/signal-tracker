@@ -57,9 +57,9 @@ def _closes(conn, ticker):
     return df.set_index("date")["close"]
 
 
-def resolve(conn):
+def resolve(conn, table="predictions", out="outcomes"):
     pending = conn.execute(
-        "SELECT p.* FROM predictions p LEFT JOIN outcomes o ON o.prediction_id = p.id "
+        f"SELECT p.* FROM {table} p LEFT JOIN {out} o ON o.prediction_id = p.id "
         "WHERE o.prediction_id IS NULL").fetchall()
     cache = {}
     done = 0
@@ -79,9 +79,9 @@ def resolve(conn):
         if p["as_of"] in m.index and target_date in m.index:
             mret = float(m[target_date] / m[p["as_of"]] - 1)
         correct = int((ret > 0 and p["direction"] == "up") or (ret < 0 and p["direction"] == "down"))
-        conn.execute("INSERT INTO outcomes VALUES (?,?,?,?,?,?,?)",
+        conn.execute(f"INSERT INTO {out} VALUES (?,?,?,?,?,?,?)",
                      (p["id"], now_utc(), target_date, target, ret, mret, correct))
         done += 1
     conn.commit()
-    log.info("resolved %d predictions", done)
+    log.info("resolved %d %s", done, table)
     return done

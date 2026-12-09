@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%F0%9F%92%AC%3C/text%3E%3C/svg%3E">
+<title>Chatter-only picker</title>
+<style>
+:root {
+  --bg: #f4f3ef; --panel: #ffffff; --ink: #1b1c1e; --muted: #64666c; --faint: #9a9ca2; --line: #e5e3dd;
+  --up: #17804f; --up-bg: #e3f3ea; --down: #c23d33; --down-bg: #fbe9e7; --accent: #3654c9; --chip: #efeee9;
+  --shadow: 0 1px 2px rgba(20,20,20,.04), 0 2px 8px rgba(20,20,20,.04);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #121315; --panel: #1b1d20; --ink: #ebebe8; --muted: #a0a2a8; --faint: #6f7178; --line: #2b2e33;
+          --up: #4fc48b; --up-bg: #15291f; --down: #f2766d; --down-bg: #2e1817; --accent: #91a5ff; --chip: #24272b; --shadow: none; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 24px 16px 64px; }
+a { color: var(--accent); }
+h1 { font-size: 26px; margin: 0; letter-spacing: -0.015em; display: flex; align-items: center; gap: 10px; }
+h2 { font-size: 17px; margin: 30px 0 10px; display: flex; align-items: center; gap: 10px; }
+.back { font-size: 14px; text-decoration: none; }
+.top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-top: 6px; }
+.info { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line); color: var(--muted); font-size: 13px; font-weight: 400; cursor: help; flex: none; }
+.info .i { font: italic 600 11px Georgia, serif; }
+.infotip { display: none; position: absolute; left: 50%; top: calc(100% + 8px); transform: translateX(-50%); width: max-content; max-width: min(320px, 80vw); background: var(--ink); color: var(--panel); font-size: 13px; line-height: 1.4; padding: 8px 10px; border-radius: 8px; z-index: 5; letter-spacing: 0; }
+.info:hover .infotip, .info:focus .infotip { display: block; }
+.seg { display: inline-flex; background: var(--chip); border-radius: 10px; padding: 3px; }
+.seg button { border: 0; background: transparent; color: var(--muted); padding: 7px 14px; border-radius: 8px; font: inherit; font-size: 14px; cursor: pointer; }
+.seg button.on { background: var(--panel); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+.tile, .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+@media (max-width: 800px) { .kpis { grid-template-columns: 1fr; } }
+.tile { padding: 14px 16px; display: flex; flex-direction: column; gap: 6px; }
+.label { font-size: 12px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+.big { font-size: 30px; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.big span { font-size: 15px; color: var(--muted); font-weight: 500; }
+.note { font-size: 13px; color: var(--muted); }
+.bar { display: grid; grid-template-columns: 92px 1fr 46px; align-items: center; gap: 8px; font-size: 13px; }
+.bar .track { display: block; height: 10px; background: var(--chip); border-radius: 5px; overflow: hidden; }
+.bar .fill { display: block; height: 100%; background: var(--accent); border-radius: 5px; }
+.bar .fill.g { background: var(--faint); }
+.bar b { text-align: right; font-variant-numeric: tabular-nums; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.card { padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.hd { display: flex; justify-content: space-between; align-items: center; }
+.tk { font-weight: 750; font-size: 17px; }
+.pill { white-space: nowrap; padding: 3px 9px; border-radius: 999px; font-weight: 650; font-size: 13px; }
+.pill.up { background: var(--up-bg); color: var(--up); } .pill.down { background: var(--down-bg); color: var(--down); }
+.reasons { margin: 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { background: var(--chip); border-radius: 999px; padding: 2px 8px; font-size: 12px; color: var(--muted); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 800px) { .grid2 { grid-template-columns: 1fr; } }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+th { color: var(--muted); font-weight: 600; }
+.empty { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="../">← Main picker</a>
+  <div class="top">
+    <h1>Chatter-only picker <span class="info" tabindex="0" role="button" aria-label="More info"><span class="i">i</span><span class="infotip" role="tooltip">Calls on the same stocks as the main picker, made only from Reddit mentions, StockTwits posts, Google searches and Wikipedia views. Prices are used only to check the calls afterwards. Every call is locked before the market opens.</span></span></h1>
+    <div class="seg" id="tabs"></div>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <h2 id="latestTitle">Latest calls</h2>
+  <div class="cards" id="latest"></div>
+  <h2>Testing on past data <span class="info" tabindex="0" role="button" aria-label="More info"><span class="i">i</span><span class="infotip" role="tooltip">Only Wikipedia views and Google searches have years of history, so only those rules are tested. Weights are fitted on the older years and judged on the latest year, which the fit never saw. Reddit and StockTwits rules are judged on live calls only.</span></span></h2>
+  <div class="grid2" id="bt"></div>
+</main>
+<script>
+const D = /*__DATA__*/null;
+let hz = "1d";
+const TAB = { "1d": "Next day", "1w": "Next week" };
+const pct = v => v == null ? "–" : Math.round(v * 100) + "%";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const day = s => s ? new Date(s + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : "";
+const bar = (label, v, grey) => `<div class="bar"><span>${label}</span><span class="track"><span class="fill${grey ? " g" : ""}" style="width:${Math.round((v || 0) * 100)}%"></span></span><b>${pct(v)}</b></div>`;
+const NAMES = { wiki_spike: "Wikipedia spike", wiki_fading: "Wikipedia fading", search_spike: "Search spike", search_fading: "Search fading", reddit_spike: "Reddit spike", reddit_crowded: "Reddit top 20", crowd_euphoric: "StockTwits euphoric", crowd_fearful: "StockTwits fearful" };
+
+function tabs() {
+  const el = document.getElementById("tabs");
+  el.innerHTML = Object.keys(TAB).map(h => `<button class="${h === hz ? "on" : ""}" data-h="${h}">${TAB[h]}</button>`).join("");
+  el.querySelectorAll("button").forEach(b => b.onclick = () => { hz = b.dataset.h; render(); });
+}
+function kpis() {
+  const s = D.horizons[hz] || { n: 0 }, v = s.vs_main || { n: 0 };
+  const t1 = s.n ? `<div class="big">${pct(s.right / s.n)} <span>of ${s.n}</span></div>${bar("Chatter", s.right / s.n)}${bar("Always down", s.always_down / s.n, true)}` : `<div class="note">Results show up once the first calls are checked.</div>`;
+  const t2 = v.n ? `${bar("Chatter", v.chatter_right / v.n)}${bar("Main picker", v.main_right / v.n, true)}<div class="note">Same ${v.n} stock-days, both checked</div>` : `<div class="note">Compares both pickers on the same stocks once calls are checked.</div>`;
+  const t3 = s.buy_calls ? `<div class="big">${s.buy_right} <span>of ${s.buy_calls} rose</span></div>` : `<div class="note">${s.n ? "No buy ideas checked yet." : "Once calls are checked."}</div>`;
+  document.getElementById("kpis").innerHTML =
+    `<div class="tile"><div class="label">Calls right</div>${t1}</div>` +
+    `<div class="tile"><div class="label">Head to head</div>${t2}</div>` +
+    `<div class="tile"><div class="label">Buy ideas</div>${t3}</div>`;
+}
+function latest() {
+  const rows = D.latest.filter(r => r.horizon === hz);
+  document.getElementById("latestTitle").textContent = D.as_of ? `Latest calls · data through ${day(D.as_of)}` : "Latest calls";
+  document.getElementById("latest").innerHTML = rows.length ? rows.map(r => {
+    const s = r.signals, chips = [];
+    if (s.buzz_mentions != null) chips.push(`Reddit ${s.buzz_mentions} mentions`);
+    if (s.st_tagged) chips.push(`StockTwits ${pct(s.st_bull_ratio)} bullish`);
+    if (s.wiki_views != null) chips.push(`Wikipedia ${Math.round(s.wiki_views)} views`);
+    if (s.trends_z != null) chips.push(`Searches ${s.trends_z > 0 ? "▲" : "▼"} ${Math.abs(s.trends_z).toFixed(1)}σ`);
+    return `<div class="card"><div class="hd"><span class="tk">${esc(r.ticker)}</span><span class="pill ${r.direction}">${r.direction === "up" ? "▲ Likely up" : "▼ Likely down"}</span></div>
+      ${r.reasons.length ? `<ul class="reasons">${r.reasons.map(x => `<li>${esc(x.why)}</li>`).join("")}</ul>` : `<div class="note">No unusual chatter, so it leans on the usual small-cap drift.</div>`}
+      ${chips.length ? `<div class="chips">${chips.map(c => `<span class="chip">${esc(c)}</span>`).join("")}</div>` : ""}</div>`;
+  }).join("") : `<div class="empty">No calls yet. The first ones are locked on the next daily run.</div>`;
+}
+function backtest() {
+  const b = D.backtest, h = b && b.horizons[hz], el = document.getElementById("bt");
+  if (!h) { el.innerHTML = `<div class="tile"><div class="note">Not run yet.</div></div>`; return; }
+  const guess = Math.max(h.always_up, h.always_down);
+  const rules = h.rules.map(r => `<tr><td>${NAMES[r.rule] || esc(r.rule)}</td><td>${r.fired_test.toLocaleString()}</td><td>${pct(r.up_rate_test)}</td><td>${r.fitted === 0 ? "off" : (r.fitted > 0 ? "▲ " : "▼ ") + Math.abs(r.fitted).toFixed(2)}</td></tr>`).join("");
+  el.innerHTML = `<div class="tile"><div class="label">Latest year (${esc(day(b.test[0]))} – ${esc(day(b.test[1]))})</div>
+      ${bar("Chatter", h.fitted.hit_rate)}${bar("Guessing", guess, true)}
+      <div class="note">${h.n_test.toLocaleString()} practice calls on ${b.stocks} stocks (${b.stocks_wiki} with Wikipedia data, ${b.stocks_trends} with search data)</div></div>
+    <div class="tile"><div class="label">Each signal in the latest year</div>
+      <table><tr><th>Signal</th><th>Times seen</th><th>Rose after</th><th>Weight</th></tr>${rules}</table>
+      <div class="note">Stocks rose ${pct(h.always_up)} of the time overall.</div></div>`;
+}
+function render() { tabs(); kpis(); latest(); backtest(); }
+render();
+</script>
+</body>
+</html>

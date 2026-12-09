@@ -1,9 +1,6 @@
 name: Fetch chatter history
 on:
-  workflow_dispatch: {}
-  push:
-    branches: [claude/project-thread-tawt6e]
-    paths: [scripts/fetch_chatter_history.py, .github/workflows/chatter-history.yml]
+  workflow_dispatch: {}   # run by hand to fill gaps; already-fetched stocks are skipped
 permissions:
   contents: write
 jobs:

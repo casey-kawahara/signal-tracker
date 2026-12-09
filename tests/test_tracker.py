@@ -362,3 +362,39 @@ def test_fit_run_on_synthetic_history(tmp_path):
     assert r["train"][1] < r["test"][0]
     for v in r["horizons"].values():
         assert 0 <= v["fitted"]["hit_rate"] <= 1 and isinstance(v["adopt"], bool)
+
+
+def test_chatter_picker_uses_no_prices_and_keeps_its_own_locked_log(conn):
+    from tracker import chatter
+    from tracker.sources import wiki
+    synthetic.trends(conn, ["AAA"])
+    wiki.fetch(conn, ["AAA"])
+    f = chatter.features(conn, "AAA")
+    assert not {"close", "ret_1d", "volume_z"} & set(f.columns)
+    last = conn.execute("SELECT MAX(date) FROM prices").fetchone()[0]
+    made = chatter.make_predictions(conn, ["AAA"], today=date.fromisoformat(last) + timedelta(1))
+    assert made == 2
+    assert conn.execute("SELECT COUNT(*) FROM predictions").fetchone()[0] == 0  # main log untouched
+    with pytest.raises(sqlite3.DatabaseError, match="locked"):
+        conn.execute("UPDATE chatter_predictions SET direction='up'")
+    assert db.verify_chain(conn, "chatter_predictions") == (True, 2)
+
+
+def test_chatter_spike_rules():
+    from tracker import chatter
+    up = chatter.predict_one({"wiki_z": -2.0, "trends_z": -1.5}, "1d", chatter.start_weights("1d"))
+    down = chatter.predict_one({"wiki_z": 3.0, "buzz_jump": 5, "buzz_mentions": 40}, "1d",
+                               chatter.start_weights("1d"))
+    assert up["direction"] == "up" and down["direction"] == "down"
+    assert {r["rule"] for r in down["reasons"]} == {"wiki_spike", "reddit_spike"}
+
+
+def test_wiki_views_are_lagged_a_day(tmp_path):
+    from tracker import chatter
+    c = db.connect(tmp_path / "w.db")
+    synthetic.prices(c, [config.MARKET_TICKER], n=60)
+    days = [r[0] for r in c.execute("SELECT date FROM prices ORDER BY date")]
+    c.executemany("INSERT INTO wiki_views VALUES (?,?,?)", [("AAA", d, 100) for d in days])
+    c.execute("UPDATE wiki_views SET views=5000 WHERE date=?", (days[-1],))
+    f = chatter.features(c, "AAA")
+    assert f["wiki_views"].iloc[-1] != 5000  # the last day's spike isn't known until the next day

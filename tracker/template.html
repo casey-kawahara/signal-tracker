@@ -162,6 +162,7 @@ h2.lvl3 { margin-top: 34px; font-size: 14px; color: var(--muted); }
 .morelist { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
 .morerow { display: grid; grid-template-columns: 180px 1fr auto; gap: 14px; align-items: center; width: 100%; padding: 12px 16px; border: 0; border-bottom: 1px solid var(--line); background: transparent; font: inherit; color: inherit; text-align: left; cursor: pointer; }
 .morerow:last-child { border-bottom: 0; }
+a.morerow { text-decoration: none; }
 .morerow:hover { background: var(--chip); }
 .morerow .t { font-weight: 600; font-size: 14px; }
 .morerow .s { color: var(--muted); font-size: 13px; min-width: 0; }
@@ -698,7 +699,8 @@ function deeper() {
     how: `How stocks are picked and calls are made${allSources ? ` · ${okSources} of ${allSources} data sources working` : ""}`,
   };
   const el = document.getElementById("deeper");
-  el.innerHTML = tiles.map((t, i) => `<button class="morerow" data-i="${i}"><span class="t">${t.title}</span><span class="s">${t.sum || sums[t.id]}</span><span class="chev">›</span></button>`).join("");
+  el.innerHTML = tiles.map((t, i) => `<button class="morerow" data-i="${i}"><span class="t">${t.title}</span><span class="s">${t.sum || sums[t.id]}</span><span class="chev">›</span></button>`).join("")
+    + (D.simulation ? "" : `<a class="morerow" href="chatter/"><span class="t">Chatter-only picker</span><span class="s">The same stocks, called only from Reddit, StockTwits, searches and Wikipedia</span><span class="chev">›</span></a>`);
   el.querySelectorAll(".morerow").forEach(btn => btn.onclick = () => { const t = tiles[+btn.dataset.i]; openDlg(t.title.replace("&amp;", "&"), D.simulation ? "Practice run" : H[hz].tab + " calls", t.fn()); });
 }
 
