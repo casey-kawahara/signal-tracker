@@ -7,6 +7,7 @@
   backtest  replay the rules over past data
   report    rebuild docs/index.html
   verify    check that no locked prediction was changed
+  chatter-backtest  load chatter history and test the chatter-only rules on the latest year
   fit       fit rule weights on older history and test them on the latest year
 """
 import argparse
@@ -14,7 +15,7 @@ import logging
 import sys
 from datetime import date
 
-from . import backtest, config, db, fit, predict, report, scanner
+from . import backtest, chatter, config, db, fit, predict, report, scanner
 from .sources import borrow, earnings, finra, news, options, prices, reddit, sec, stocktwits, trends
 
 log = logging.getLogger("tracker")
@@ -100,7 +101,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="tracker", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("command", choices=["daily", "collect", "predict", "resolve", "backtest",
-                                        "report", "verify", "fit"])
+                                        "report", "verify", "fit", "chatter-backtest"])
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     conn = db.connect()
@@ -109,8 +110,11 @@ def main(argv=None):
         collect(conn)
     if cmd in ("daily", "resolve"):
         _step(conn, "resolve", predict.resolve, conn)
+        _step(conn, "chatter_history", chatter.import_history, conn)
+        _step(conn, "chatter_resolve", chatter.resolve, conn)
     if cmd in ("daily", "predict"):
         _step(conn, "predict", predict.make_predictions, conn, todays_picks(conn) or None)
+        _step(conn, "chatter_predict", chatter.make_predictions, conn, todays_picks(conn))
     if cmd in ("backtest", "daily"):  # takes seconds, so refresh it every run
         s = backtest.run(conn, sorted(set(todays_picks(conn)) | set(_recent_picks(conn))) or None)
         if s:
@@ -129,10 +133,29 @@ def main(argv=None):
                   f"always-down {v['always_down']:.1%}  always-up {v['always_up']:.1%}  "
                   f"-> {'switch' if v['adopt'] else 'keep hand-set'}")
         return 0
+    if cmd == "chatter-backtest":
+        print(f"imported {chatter.import_history(conn)} history rows")
+        r = chatter.backtest(conn)
+        if not r:
+            print("Not enough history")
+            return 1
+        print(f"Trained {r['train'][0]}..{r['train'][1]}, tested {r['test'][0]}..{r['test'][1]}, "
+              f"{r['stocks']} stocks")
+        for h, v in r["horizons"].items():
+            print(f"{h}: chatter {v['fitted']['hit_rate']:.1%} (hand-set {v['start']['hit_rate']:.1%})  "
+                  f"always-down {v['always_down']:.1%}  buy calls {v['fitted']['buy_calls']} "
+                  f"right {v['fitted']['buy_hit_rate'] or 0:.1%}  weights {v['weights']}")
+            for r_ in v["rules"]:
+                print("   ", r_)
+            for b in v["buckets"]:
+                print("   ", b)
+        return 0
     if cmd == "verify":
         ok, n = db.verify_chain(conn)
+        ok2, n2 = db.verify_chain(conn, "chatter_predictions")
         print(f"{'OK' if ok else 'BROKEN'}: {n} predictions verified")
-        return 0 if ok else 1
+        print(f"{'OK' if ok2 else 'BROKEN'}: {n2} chatter-only predictions verified")
+        return 0 if ok and ok2 else 1
     if cmd in ("daily", "report", "backtest", "predict", "resolve"):
         path = report.write(conn)
         log.info("wrote %s", path)

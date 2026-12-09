@@ -362,3 +362,41 @@ def test_fit_run_on_synthetic_history(tmp_path):
     assert r["train"][1] < r["test"][0]
     for v in r["horizons"].values():
         assert 0 <= v["fitted"]["hit_rate"] <= 1 and isinstance(v["adopt"], bool)
+
+
+def test_chatter_picker_uses_no_prices_and_keeps_its_own_locked_log(conn):
+    from tracker import chatter
+    synthetic.trends(conn, ["AAA"])
+    f = chatter.features(conn, "AAA")
+    assert not {"close", "ret_1d", "volume_z"} & set(f.columns)
+    last = conn.execute("SELECT MAX(date) FROM prices").fetchone()[0]
+    made = chatter.make_predictions(conn, ["AAA"], today=date.fromisoformat(last) + timedelta(1))
+    assert made == 2
+    assert conn.execute("SELECT COUNT(*) FROM predictions").fetchone()[0] == 0  # main log untouched
+    with pytest.raises(sqlite3.DatabaseError, match="locked"):
+        conn.execute("UPDATE chatter_predictions SET direction='up'")
+    assert db.verify_chain(conn, "chatter_predictions") == (True, 2)
+
+
+def test_chatter_spike_rules():
+    from tracker import chatter
+    up = chatter.predict_one({"trends_z": -1.5, "st_tagged": 20, "st_bull_ratio": 0.3}, "1d",
+                             chatter.start_weights("1d"))
+    down = chatter.predict_one({"trends_z": 3.0, "buzz_jump": 5, "buzz_mentions": 40}, "1d",
+                               chatter.start_weights("1d"))
+    assert up["direction"] == "up" and down["direction"] == "down"
+    assert {r["rule"] for r in down["reasons"]} == {"search_spike", "reddit_spike"}
+
+
+def test_search_week_is_only_used_after_it_ends(tmp_path):
+    from tracker import chatter
+    c = db.connect(tmp_path / "s.db")
+    synthetic.prices(c, [config.MARKET_TICKER], n=200)
+    weeks = pd.date_range(end=pd.Timestamp(date.today()), periods=30, freq="W-SUN")
+    c.executemany("INSERT INTO trends_weekly VALUES (?,?,?)",
+                  [("AAA", w.strftime("%Y-%m-%d"), 50 + (i % 3)) for i, w in enumerate(weeks)])
+    spike = weeks[-3]
+    c.execute("UPDATE trends_weekly SET interest=100 WHERE date=?", (spike.strftime("%Y-%m-%d"),))
+    f = chatter.features(c, "AAA")["trends_z"].dropna()
+    assert (f[f.index <= spike + pd.Timedelta(days=6)] < 2).all()  # not known during its own week
+    assert (f[f.index >= spike + pd.Timedelta(days=7)].iloc[:3] > 2).all()

@@ -215,4 +215,16 @@ def write(conn, out_dir=None, simulation=None):
     html = TEMPLATE.read_text().replace("/*__DATA__*/null", blob)
     (out_dir / "index.html").write_text(html)
     (out_dir / "data.json").write_text(json.dumps(data, default=str, indent=1))
+    if simulation is None:
+        write_chatter(conn, out_dir / "chatter")
     return out_dir / "index.html"
+
+
+def write_chatter(conn, out_dir):
+    from . import chatter
+    out_dir.mkdir(parents=True, exist_ok=True)
+    data = chatter.summary(conn)
+    blob = json.dumps(data, default=str).replace("</", "<\\/")
+    html = (config.ROOT / "tracker" / "chatter_template.html").read_text().replace("/*__DATA__*/null", blob)
+    (out_dir / "index.html").write_text(html)
+    (out_dir / "data.json").write_text(json.dumps(data, default=str, indent=1))
