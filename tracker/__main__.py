@@ -7,13 +7,14 @@
   backtest  replay the rules over past data
   report    rebuild docs/index.html
   verify    check that no locked prediction was changed
+  fit       fit rule weights on older history and test them on the latest year
 """
 import argparse
 import logging
 import sys
 from datetime import date
 
-from . import backtest, config, db, predict, report, scanner
+from . import backtest, config, db, fit, predict, report, scanner
 from .sources import borrow, earnings, finra, news, options, prices, reddit, sec, stocktwits, trends
 
 log = logging.getLogger("tracker")
@@ -99,7 +100,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="tracker", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("command", choices=["daily", "collect", "predict", "resolve", "backtest",
-                                        "report", "verify"])
+                                        "report", "verify", "fit"])
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     conn = db.connect()
@@ -116,6 +117,18 @@ def main(argv=None):
             for h, v in s["horizons"].items():
                 log.info("backtest %s: hit %.1f%% vs always-up %.1f%% (n=%d)", h,
                          v["hit_rate"] * 100, v["always_up"] * 100, v["n"])
+    if cmd == "fit":
+        r = fit.run(conn)
+        if not r:
+            print("Not enough history to fit")
+            return 1
+        print(f"Trained {r['train'][0]}..{r['train'][1]}, tested {r['test'][0]}..{r['test'][1]}, "
+              f"{r['stocks']} stocks")
+        for h, v in r["horizons"].items():
+            print(f"{h}: hand-set {v['start']['hit_rate']:.1%}  fitted {v['fitted']['hit_rate']:.1%}  "
+                  f"always-down {v['always_down']:.1%}  always-up {v['always_up']:.1%}  "
+                  f"-> {'switch' if v['adopt'] else 'keep hand-set'}")
+        return 0
     if cmd == "verify":
         ok, n = db.verify_chain(conn)
         print(f"{'OK' if ok else 'BROKEN'}: {n} predictions verified")

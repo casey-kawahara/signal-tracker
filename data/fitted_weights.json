@@ -1,0 +1,164 @@
+{
+ "created_at": "2026-12-09T05:56:21+00:00",
+ "stocks": 125,
+ "train": [
+  "2024-02-23",
+  "2025-12-03"
+ ],
+ "test": [
+  "2025-12-10",
+  "2026-12-08"
+ ],
+ "horizons": {
+  "1d": {
+   "lambda": 0.0001,
+   "n_train": 40687,
+   "n_test": 27308,
+   "always_up": 0.45301743078951223,
+   "always_down": 0.5469825692104877,
+   "start": {
+    "hit_rate": 0.540684048630438,
+    "log_loss": 0.6915676443960299,
+    "buy_calls": 1274,
+    "buy_hit_rate": 0.4324960753532182,
+    "buy_avg_return": 0.041768746110029994
+   },
+   "fitted": {
+    "hit_rate": 0.540684048630438,
+    "log_loss": 0.6891910596750285,
+    "buy_calls": 1094,
+    "buy_hit_rate": 0.42138939670932357,
+    "buy_avg_return": 0.03748412522216
+   },
+   "adopt": false,
+   "test_fit": {
+    "base": -0.1225,
+    "weights": {
+     "pump_pattern": -0.1699,
+     "overextended": 0.0,
+     "capitulation": 0.0,
+     "dilution": -0.1347,
+     "insider_buying": 0.2,
+     "oversold": 0.143,
+     "buzz_with_news": 0.2,
+     "short_pressure": 0.15,
+     "earnings_pop": 0.2025,
+     "earnings_drop": -0.2927,
+     "news_backed_move": 0.15,
+     "good_news": 0.15,
+     "bad_news": -0.2,
+     "squeeze_setup": 0.2,
+     "crowd_euphoric": -0.15,
+     "expensive_to_short": -0.15,
+     "gap_faded": -0.0562,
+     "gap_and_go": 0.0229,
+     "call_buying": 0.15,
+     "put_buying": -0.15,
+     "sector_tailwind": 0.1,
+     "sector_headwind": -0.1,
+     "crowd_bearish": -0.1
+    }
+   },
+   "fired_train": {
+    "pump_pattern": 265,
+    "overextended": 1302,
+    "capitulation": 305,
+    "dilution": 4284,
+    "insider_buying": 0,
+    "oversold": 874,
+    "buzz_with_news": 0,
+    "short_pressure": 0,
+    "earnings_pop": 12,
+    "earnings_drop": 18,
+    "news_backed_move": 0,
+    "good_news": 0,
+    "bad_news": 0,
+    "squeeze_setup": 0,
+    "crowd_euphoric": 0,
+    "expensive_to_short": 0,
+    "gap_faded": 293,
+    "gap_and_go": 112,
+    "call_buying": 0,
+    "put_buying": 0,
+    "sector_tailwind": 0,
+    "sector_headwind": 0,
+    "crowd_bearish": 0
+   }
+  },
+  "1w": {
+   "lambda": 0.0001,
+   "n_train": 42249,
+   "n_test": 27627,
+   "always_up": 0.42791472110616424,
+   "always_down": 0.5720852788938358,
+   "start": {
+    "hit_rate": 0.5626018025844283,
+    "log_loss": 0.6900449264561727,
+    "buy_calls": 1192,
+    "buy_hit_rate": 0.3901006711409396,
+    "buy_avg_return": 0.022452706152669106
+   },
+   "fitted": {
+    "hit_rate": 0.5612263365548196,
+    "log_loss": 0.6859018656253663,
+    "buy_calls": 1128,
+    "buy_hit_rate": 0.3670212765957447,
+    "buy_avg_return": 0.008761607028737057
+   },
+   "adopt": false,
+   "test_fit": {
+    "base": -0.1332,
+    "weights": {
+     "pump_pattern": -0.2039,
+     "overextended": -0.0528,
+     "capitulation": 0.0855,
+     "dilution": -0.2517,
+     "insider_buying": 0.4,
+     "oversold": 0.2082,
+     "buzz_with_news": 0.1,
+     "short_pressure": 0.1,
+     "earnings_pop": 0.291,
+     "earnings_drop": -0.2438,
+     "news_backed_move": 0.1,
+     "good_news": 0.15,
+     "bad_news": -0.3,
+     "squeeze_setup": 0.2,
+     "crowd_euphoric": -0.2,
+     "expensive_to_short": -0.25,
+     "gap_faded": -0.0546,
+     "gap_and_go": 0.0,
+     "call_buying": 0.15,
+     "put_buying": -0.15,
+     "sector_tailwind": 0.15,
+     "sector_headwind": -0.15,
+     "crowd_bearish": -0.1
+    }
+   },
+   "fired_train": {
+    "pump_pattern": 265,
+    "overextended": 1327,
+    "capitulation": 316,
+    "dilution": 4419,
+    "insider_buying": 0,
+    "oversold": 917,
+    "buzz_with_news": 0,
+    "short_pressure": 0,
+    "earnings_pop": 12,
+    "earnings_drop": 17,
+    "news_backed_move": 0,
+    "good_news": 0,
+    "bad_news": 0,
+    "squeeze_setup": 0,
+    "crowd_euphoric": 0,
+    "expensive_to_short": 0,
+    "gap_faded": 299,
+    "gap_and_go": 113,
+    "call_buying": 0,
+    "put_buying": 0,
+    "sector_tailwind": 0,
+    "sector_headwind": 0,
+    "crowd_bearish": 0
+   }
+  }
+ }
+}
