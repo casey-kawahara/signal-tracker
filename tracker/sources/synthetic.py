@@ -34,12 +34,12 @@ def prices(conn, tickers, n=750):
         if t == "^VIX":
             _vix(conn, days)
             continue
-        if t == "IWM":
-            t_rng = random.Random("IWM")
-            px, rows = 200.0, []
+        if t == "IWM" or t.startswith("X"):
+            t_rng = random.Random(t)
+            px, rows = 200.0 if t == "IWM" else 80.0, []
             for d in days:
                 o = px
-                px *= math.exp(t_rng.gauss(0.0003, 0.014))
+                px *= math.exp(t_rng.gauss(0.0003, 0.014 if t == "IWM" else 0.016))
                 rows.append((t, d.isoformat(), o, max(o, px), min(o, px), px, 3e7))
             conn.executemany("INSERT OR REPLACE INTO prices VALUES (?,?,?,?,?,?,?)", rows)
             continue
@@ -139,9 +139,35 @@ def stocktwits(conn, tickers, today):
     return len(tickers), 0
 
 
+def borrow(conn, tickers, today):
+    for t in tickers:
+        rng = random.Random("b" + t)
+        conn.execute("INSERT OR REPLACE INTO borrow VALUES (?,?,?,?)",
+                     (t, today, round(rng.choice([0.3, 0.5, 2, 8, 25, 80]), 2), rng.randint(0, 2_000_000)))
+    conn.commit()
+    return len(tickers), 0
+
+
+def options(conn, tickers, today):
+    for t in tickers:
+        rng = random.Random("o" + t + today)
+        if rng.random() < 0.4:
+            continue  # no listed options
+        conn.execute("INSERT OR REPLACE INTO options_daily VALUES (?,?,?,?,?,?)",
+                     (t, today, rng.randint(0, 20000), rng.randint(0, 8000), rng.randint(500, 30000),
+                      rng.randint(500, 20000)))
+    conn.commit()
+    return len(tickers), 0
+
+
 def float_short(conn, tickers, today):
+    from .. import config
     for t in tickers:
         rng = random.Random("fl" + t)
+        sector = rng.choice(list(config.SECTOR_FUNDS))
+        conn.execute("INSERT OR REPLACE INTO ticker_info VALUES (?,?,?,?)",
+                     (t, "Healthcare" if sector == "Biotechnology" else sector,
+                      sector if sector == "Biotechnology" else "", today))
         conn.execute("INSERT OR REPLACE INTO float_shares VALUES (?,?,?)", (t, today, rng.uniform(5e6, 3e8)))
         conn.execute("INSERT OR REPLACE INTO short_interest VALUES (?,?,?,?)",
                      (t, today, rng.uniform(0.02, 0.35), rng.uniform(0.5, 6)))
@@ -181,8 +207,9 @@ def scan(conn, as_of):
     if not conn.execute("SELECT 1 FROM prices WHERE ticker=? LIMIT 1", (config.REPLAY_POOL[-1],)).fetchone():
         prices(conn, config.REPLAY_POOL)
     out = []
+    ctx = config.CONTEXT_TICKERS
     pool = [r[0] for r in conn.execute("SELECT DISTINCT ticker FROM prices WHERE ticker NOT IN "
-                                       "('SPY', 'IWM', '^VIX')")]
+                                       f"({','.join('?' * len(ctx))})", ctx)]
     for t in pool:
         rows = conn.execute("SELECT close, volume FROM prices WHERE ticker=? AND date<=? "
                             "ORDER BY date DESC LIMIT 21", (t, as_of)).fetchall()

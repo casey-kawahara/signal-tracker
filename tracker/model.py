@@ -95,6 +95,31 @@ RULES = [
     ("crowd_euphoric", "Over 90% of StockTwits posts bullish after a 20%+ week run-up",
      lambda s: (_get(s, "st_tagged") or 0) >= 15 and (_get(s, "st_bull_ratio") or 0) > 0.9
      and (_get(s, "ret_5d") or 0) > 0.2, -0.15, -0.2),
+    # Dilution: a shelf registration lets the company sell new shares at any time
+    ("shelf_ready", "Has a shelf registration (S-3) from the past year, so it can sell new shares at will",
+     lambda s: (_get(s, "shelf_365d") or 0) > 0 and (_get(s, "dilution_30d") or 0) == 0, -0.1, -0.15),
+    # Borrow cost: short sellers paying a lot to bet against it
+    ("expensive_to_short", "Costs over 20% a year to borrow for shorting (Interactive Brokers)",
+     lambda s: (_get(s, "borrow_fee") or 0) > 20, -0.15, -0.25),
+    # Opening gaps
+    ("gap_faded", "Opened more than 10% above the prior close, then sold off below the open",
+     lambda s: (_get(s, "gap") or 0) > 0.10 and (_get(s, "after_open") or 0) < 0, -0.2, -0.2),
+    ("gap_and_go", "Opened more than 10% higher and kept climbing more than 5% after the open",
+     lambda s: (_get(s, "gap") or 0) > 0.10 and (_get(s, "after_open") or 0) > 0.05, 0.1, 0.0),
+    # Options activity
+    ("call_buying", "Call option volume above open interest and 3x put volume (fresh bullish bets)",
+     lambda s: (_get(s, "opt_call_volume") or 0) >= 1000
+     and (_get(s, "opt_call_volume") or 0) > (_get(s, "opt_call_oi") or 0)
+     and (_get(s, "opt_call_volume") or 0) > 3 * (_get(s, "opt_put_volume") or 0), 0.15, 0.15),
+    ("put_buying", "Put option volume above open interest and 2x call volume (fresh bearish bets)",
+     lambda s: (_get(s, "opt_put_volume") or 0) >= 1000
+     and (_get(s, "opt_put_volume") or 0) > (_get(s, "opt_put_oi") or 0)
+     and (_get(s, "opt_put_volume") or 0) > 2 * (_get(s, "opt_call_volume") or 0), -0.15, -0.15),
+    # Sector
+    ("sector_tailwind", "Its sector fund is above its 20-day average and up more than 2% this week",
+     lambda s: (_get(s, "sector_dist_ma20") or 0) > 0 and (_get(s, "sector_ret_5d") or 0) > 0.02, 0.1, 0.15),
+    ("sector_headwind", "Its sector fund is below its 20-day average and down more than 2% this week",
+     lambda s: (_get(s, "sector_dist_ma20") or 0) < 0 and (_get(s, "sector_ret_5d") or 0) < -0.02, -0.1, -0.15),
     ("crowd_bearish", "Most StockTwits posts tagged bearish",
      lambda s: (_get(s, "st_tagged") or 0) >= 10 and _ok(_get(s, "st_bull_ratio"))
      and _get(s, "st_bull_ratio") < 0.4, -0.1, -0.1),
@@ -114,7 +139,9 @@ SIGNAL_KEYS = ["close", "ret_1d", "ret_5d", "ret_20d", "dist_ma20", "rsi14", "vo
                "mentions", "mentions_z", "mention_jump", "sentiment", "trends_z", "short_ratio",
                "short_ratio_z", "short_pct_float", "mkt_ret_5d", "mkt_dist_ma20", "vix",
                "vix_chg_5d", "earnings_next_days", "earnings_move", "earnings_surprise",
-               "news_count", "news_tone", "float_shares", "st_tagged", "st_bull_ratio"]
+               "news_count", "news_tone", "float_shares", "st_tagged", "st_bull_ratio",
+               "shelf_365d", "borrow_fee", "borrow_avail", "gap", "after_open", "opt_call_volume",
+               "opt_put_volume", "opt_call_oi", "opt_put_oi", "sector_ret_5d", "sector_dist_ma20"]
 
 
 def predict(s, horizon, weights=None):
