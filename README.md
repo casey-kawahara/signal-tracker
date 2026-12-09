@@ -1,5 +1,7 @@
 # Signal Tracker
 
+Live page: https://stockpicker.1amexperiments.com (practice run at `/replay/`).
+
 An experiment: can free "alternative" signals (Reddit buzz, SEC filings, short-sale volume,
 Google Trends, price and volume patterns) predict short-term moves in small-cap and penny stocks?
 
