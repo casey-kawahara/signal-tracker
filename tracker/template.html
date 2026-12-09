@@ -22,6 +22,13 @@ a { color: var(--accent); }
 h1 { font-size: 26px; margin: 0; letter-spacing: -0.015em; }
 h2 { font-size: 17px; margin: 30px 0 10px; letter-spacing: -0.01em; display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
 h2 .sub { font-weight: 400; }
+h2 { align-items: center; }
+.info { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; border: 1px solid var(--line); color: var(--muted); font-size: 13px; font-weight: 400; cursor: help; flex: none; }
+.info .i { font: italic 600 11px Georgia, serif; }
+.info:hover, .info:focus { color: var(--ink); border-color: var(--muted); outline: none; }
+.infotip { display: none; position: absolute; left: 50%; top: calc(100% + 8px); transform: translateX(-50%); width: max-content; max-width: min(320px, 80vw); background: var(--ink); color: var(--panel); font-size: 13px; line-height: 1.4; font-weight: 400; padding: 8px 10px; border-radius: 8px; z-index: 5; box-shadow: var(--shadow); }
+.info:hover .infotip, .info:focus .infotip { display: block; }
+@media (max-width: 600px) { .infotip { left: auto; right: -8px; transform: none; } }
 .lede { color: var(--muted); margin: 4px 0 0; max-width: 70ch; }
 .sub { color: var(--muted); font-size: 13px; }
 .up { color: var(--up); } .down { color: var(--down); }
@@ -103,7 +110,12 @@ h2 .sub { font-weight: 400; }
 .hero .hs { border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
 @media (max-width: 820px) { .hero .hs { border-right: 0; border-bottom: 1px solid var(--line); } }
 .eyebrow { font-size: 12px; color: var(--muted); font-weight: 650; text-transform: uppercase; letter-spacing: .05em; }
-.hero .scoreRow { display: flex; align-items: center; gap: 18px; }
+.hero .scoreRow { display: flex; align-items: center; gap: 28px; flex: 1; padding: 6px 0; }
+.hero .scoreText { display: flex; flex-direction: column; gap: 6px; }
+.hero .bignum { font-size: 44px; font-weight: 750; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.hero .bignum span { font-size: 22px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+.hero .scoreText .verdict { margin-top: 8px; white-space: nowrap; }
+@media (max-width: 420px) { .hero .scoreRow { gap: 18px; } .hero .scoreRow .ring { width: 120px; height: 120px; } }
 .hero .headline { font-size: 20px; font-weight: 650; line-height: 1.3; letter-spacing: -0.01em; }
 .verdict { display: inline-flex; align-self: flex-start; gap: 6px; align-items: center; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 650; }
 .verdict.good { background: var(--up-bg); color: var(--up); } .verdict.bad { background: var(--down-bg); color: var(--down); } .verdict.neutral { background: var(--chip); color: var(--muted); }
@@ -111,7 +123,6 @@ h2 .sub { font-weight: 400; }
 .hero .money div { font-size: 13px; color: var(--muted); }
 .hero .money b { display: block; font-size: 36px; line-height: 1.1; font-weight: 750; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 .hero .money .ours b { color: var(--accent); }
-.hero .howto { font-size: 12px; color: var(--faint); margin-bottom: 4px; }
 .strip-sum { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
 .chipx { display: inline-flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; font-size: 13px; color: var(--muted); }
 .chipx b { color: var(--ink); }
@@ -207,13 +218,13 @@ svg text { fill: var(--faint); font-size: 11px; }
   <section class="hero" id="hero"></section>
   <div class="strip-sum" id="summary"></div>
 
-  <h2><span id="callsTitle">Strongest calls today</span><span class="sub" id="callsSub"></span></h2>
+  <h2><span id="callsTitle">Strongest calls today</span><span class="info" tabindex="0" role="button" aria-label="More info"><span class="i">i</span><span class="infotip" role="tooltip" id="callsSub"></span></span></h2>
   <div class="featured" id="featured"></div>
 
-  <h2 class="lvl2"><span>More buy ideas</span><span class="sub">Weaker signals. Tap any row for details.</span></h2>
+  <h2 class="lvl2"><span>More buy ideas</span><span class="info" tabindex="0" role="button" aria-label="More info"><span class="i">i</span><span class="infotip" role="tooltip">Weaker signals. Tap any row for details.</span></span></h2>
   <div class="rows" id="rows"></div>
 
-  <h2 class="lvl2"><span>Steer clear</span><span class="sub" id="avoidSub"></span></h2>
+  <h2 class="lvl2"><span>Steer clear</span><span class="info" tabindex="0" role="button" aria-label="More info"><span class="i">i</span><span class="infotip" role="tooltip" id="avoidSub"></span></span></h2>
   <div class="rows" id="avoid"></div>
 
   <h2 class="lvl3">More details</h2>
@@ -290,7 +301,7 @@ function openDlg(title, sub, html) {
 /* ---------- small charts ---------- */
 function ring(v, best, size = 76) {
   const k = size / 76, r = 30, c = 2 * Math.PI * r, on = Math.max(0, Math.min(1, v));
-  const tick = best == null ? "" : (() => { const a = best * 2 * Math.PI - Math.PI / 2; return `<line x1="${38 + 24 * Math.cos(a)}" y1="${38 + 24 * Math.sin(a)}" x2="${38 + 37 * Math.cos(a)}" y2="${38 + 37 * Math.sin(a)}" stroke="var(--ink)" stroke-width="2.5"/>`; })();
+  const tick = best == null ? "" : (() => { const a = best * 2 * Math.PI - Math.PI / 2; return `<line x1="${38 + 24 * Math.cos(a)}" y1="${38 + 24 * Math.sin(a)}" x2="${38 + 37 * Math.cos(a)}" y2="${38 + 37 * Math.sin(a)}" stroke="var(--ink)" stroke-width="2.5"><title>Simple guessing would be right ${pct(best)}</title></line>`; })();
   return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 76 76" role="img" aria-label="${pct(v)} right">
     <circle cx="38" cy="38" r="${r}" fill="none" stroke="var(--chip)" stroke-width="8"/>
     <circle cx="38" cy="38" r="${r}" fill="none" stroke="var(--accent)" stroke-width="8" stroke-linecap="round" stroke-dasharray="${c * on} ${c}" transform="rotate(-90 38 38)"/>
@@ -359,24 +370,21 @@ function hero() {
   const s = D.live[hz] || { n: 0 }, p = D.portfolio;
   let left;
   if (s.n) {
-    const best = Math.max(s.always_up, s.always_down ?? 0), bestWord = s.always_down > s.always_up ? "down" : "up";
+    const best = Math.max(s.always_up, s.always_down ?? 0);
     const diff = s.hit_rate - best;
-    const v = s.n < 50 ? ["neutral", `Too early to tell: only ${s.n} calls checked`] : diff > 0.02 ? ["good", "▲ Beating simple guessing"] : diff < -0.02 ? ["bad", "▼ Behind simple guessing"] : ["neutral", "About the same as simple guessing"];
+    const v = s.n < 50 ? ["neutral", `Too early to tell (${s.n} calls)`] : diff > 0.02 ? ["good", "▲ Beating guessing"] : diff < -0.02 ? ["bad", "▼ Behind guessing"] : ["neutral", "Same as guessing"];
     left = `<div class="eyebrow">How our ${H[hz].tab.toLowerCase()} calls are doing</div>
-      <div class="scoreRow">${ring(s.hit_rate, best, 112)}<div><div class="headline">Right ${s.right} of ${s.n} times</div>
-        <div class="sub" style="margin-top:4px">Guessing "${bestWord}" every time would be right ${pct(best)} (the black mark).</div></div></div>
-      <span class="verdict ${v[0]}">${v[1]}</span>`;
+      <div class="scoreRow">${ring(s.hit_rate, best, 168)}<div class="scoreText">
+        <div class="bignum">${s.right}<span> of ${s.n}</span></div><div class="sub">calls were right</div>
+        <span class="verdict ${v[0]}">${v[1]}</span></div></div>`;
   } else {
     left = `<div class="eyebrow">How our ${H[hz].tab.toLowerCase()} calls are doing</div><div class="headline">No results yet</div>
       <div class="sub">The first ${H[hz].tab.toLowerCase()} calls get checked after ${hz === "1d" ? "the next trading day" : "five trading days"}. ${D.chain.pending} calls are waiting.</div>`;
   }
   let right;
   if (p && p.days) {
-    const ahead = p.up >= p.market;
     right = `<div class="eyebrow">$1,000 following our "Likely up" picks since ${esc(shortDate(p.start_date))}</div>
-      <div class="money"><div class="ours">Our picks<b>${money(p.up)}</b></div><div>S&amp;P 500<b>${money(p.market)}</b></div>
-        <div><span class="verdict ${ahead ? "good" : "bad"}">${ahead ? "▲ Ahead of" : "▼ Behind"} the S&amp;P 500 by ${money(Math.abs(p.up - p.market))}</span></div></div>
-      <div class="howto">Buys only "Likely up" picks (${D.today.filter(t => t.horizon === "1d" && t.direction === "up").length} today). "Likely down" picks are skipped, no shorting.</div>
+      <div class="money"><div class="ours">Our picks<b>${money(p.up)}</b></div><div>S&amp;P 500<b>${money(p.market)}</b></div></div>
       ${lineChart([{ date: p.start_date, up: p.start_value, market: p.start_value }, ...p.series], [{ key: "market", label: "S&P 500", color: "var(--faint)", dash: 1, w: 1.5 }, { key: "up", label: "Our picks", color: "var(--accent)", w: 2.5 }], { height: 120, base: p.start_value, fmt: money })}`;
   } else {
     right = `<div class="eyebrow">$1,000 following our picks vs the S&amp;P 500</div><div class="headline" style="color:var(--faint)">Starts once calls are checked</div>`;
