@@ -257,6 +257,9 @@ svg text { fill: var(--faint); font-size: 11px; }
   <h2><span id="callsTitle">Our pick</span><span class="info" tabindex="0" role="button" aria-label="More info"><span class="i">i</span><span class="infotip" role="tooltip" id="callsSub"></span></span></h2>
   <div id="featured"></div>
 
+  <h2 class="lvl2"><span>Runners-up</span><span class="info" tabindex="0" role="button" aria-label="More info"><span class="i">i</span><span class="infotip" role="tooltip" id="runnersSub"></span></span></h2>
+  <div class="rows" id="runners"></div>
+
   <h2 class="lvl2"><span>Steer clear</span><span class="info" tabindex="0" role="button" aria-label="More info"><span class="i">i</span><span class="infotip" role="tooltip" id="avoidSub"></span></span></h2>
   <div class="rows" id="avoid"></div>
 
@@ -594,23 +597,25 @@ function rowcard(p, i) {
     ${spark(p.spark, "var(--muted)")}<span style="color:var(--faint);font-size:18px">›</span></button>`;
 }
 function cards() {
-  const f = document.getElementById("featured"), av = document.getElementById("avoid");
+  const f = document.getElementById("featured"), ru = document.getElementById("runners"), av = document.getElementById("avoid");
   const tgt = targetOf(hz);
   const day = tgt ? longDate(tgt) : "the target day";
   const all = D.today.filter(p => p.horizon === hz).sort((a, b) => b.confidence - a.confidence || a.ticker.localeCompare(b.ticker));
   const ups = all.filter(p => p.direction === "up"), downs = all.filter(p => p.direction !== "up");
-  const pick = ups[0];
-  visible = pick ? [pick, ...downs] : [...downs];
+  const pick = ups[0], rest = ups.slice(1);
+  visible = [...ups, ...downs];
   document.getElementById("callsTitle").textContent = D.simulation ? "Our pick on the last practice day"
     : !tgt ? "Our pick" : hz === "1d" ? `${pick || !all.length ? "Our pick" : "No pick"} for ${day}` : `${pick || !all.length ? "Our pick" : "No pick"} for the week ending ${day}`;
-  if (!all.length) { f.innerHTML = `<div class="tile empty">No calls yet. They appear after the first morning run.</div>`; av.innerHTML = ""; av.previousElementSibling.style.display = "none"; document.getElementById("callsSub").textContent = ""; return; }
+  if (!all.length) { f.innerHTML = `<div class="tile empty">No calls yet. They appear after the first morning run.</div>`; av.innerHTML = ru.innerHTML = ""; av.previousElementSibling.style.display = ru.previousElementSibling.style.display = "none"; document.getElementById("callsSub").textContent = ""; return; }
   document.getElementById("callsSub").textContent = tgt
     ? `One stock a ${H[hz].noun}: the one most likely to close higher on ${day}, from prices at the ${longDate(D.latest_as_of)} close.`
     : `One stock a ${H[hz].noun}: the one most likely to close higher.`;
   f.innerHTML = pick ? pickCard(pick, 0)
     : `<div class="tile empty">Nothing looks likely to rise ${hz === "1d" ? "on" : "by"} ${esc(day)}. Sitting out is a fine call.</div>`;
-  const off = pick ? 1 : 0;
-  av.innerHTML = downs.map((p, i) => rowcard(p, off + i)).join("");
+  ru.innerHTML = rest.map((p, i) => rowcard(p, i + 1)).join("");
+  ru.previousElementSibling.style.display = rest.length ? "" : "none";
+  document.getElementById("runnersSub").textContent = "Also leaning up, but with weaker signals than the pick. Tap any row for details.";
+  av.innerHTML = downs.map((p, i) => rowcard(p, ups.length + i)).join("");
   av.previousElementSibling.style.display = downs.length ? "" : "none";
   document.getElementById("avoidSub").textContent = `Likely to close lower on ${day}. Often hype spikes that tend to fade.`;
   document.querySelectorAll(".pick .more, .rowcard").forEach(b => b.onclick = () => {
