@@ -1,15 +1,15 @@
 {
  "horizons": {
   "1d": {
-   "n": 0,
-   "right": 0,
-   "always_down": 0,
+   "n": 10,
+   "right": 7,
+   "always_down": 7,
    "buy_calls": 0,
    "buy_right": 0,
    "vs_main": {
-    "n": 0,
-    "chatter_right": 0,
-    "main_right": 0
+    "n": 10,
+    "chatter_right": 7,
+    "main_right": 8
    }
   },
   "1w": {
@@ -27,7 +27,7 @@
  },
  "latest": [
   {
-   "ticker": "AZUL",
+   "ticker": "AURE",
    "horizon": "1d",
    "direction": "down",
    "prob_up": 0.4875,
@@ -36,14 +36,14 @@
     "buzz_mentions": null,
     "buzz_rank": null,
     "st_bull_ratio": null,
-    "st_messages": 0.0,
-    "st_tagged": 0.0,
-    "trends_z": 0.27289
+    "st_messages": null,
+    "st_tagged": null,
+    "trends_z": -0.35355
    },
    "reasons": []
   },
   {
-   "ticker": "AZUL",
+   "ticker": "AURE",
    "horizon": "1w",
    "direction": "down",
    "prob_up": 0.4875,
@@ -52,14 +52,14 @@
     "buzz_mentions": null,
     "buzz_rank": null,
     "st_bull_ratio": null,
-    "st_messages": 0.0,
-    "st_tagged": 0.0,
-    "trends_z": 0.27289
+    "st_messages": null,
+    "st_tagged": null,
+    "trends_z": -0.35355
    },
    "reasons": []
   },
   {
-   "ticker": "CURR",
+   "ticker": "CNEY",
    "horizon": "1d",
    "direction": "down",
    "prob_up": 0.4875,
@@ -67,15 +67,15 @@
     "buzz_jump": null,
     "buzz_mentions": null,
     "buzz_rank": null,
-    "st_bull_ratio": 1.0,
-    "st_messages": 4.0,
-    "st_tagged": 1.0,
-    "trends_z": null
+    "st_bull_ratio": null,
+    "st_messages": null,
+    "st_tagged": null,
+    "trends_z": -0.35355
    },
    "reasons": []
   },
   {
-   "ticker": "CURR",
+   "ticker": "CNEY",
    "horizon": "1w",
    "direction": "down",
    "prob_up": 0.4875,
@@ -83,10 +83,10 @@
     "buzz_jump": null,
     "buzz_mentions": null,
     "buzz_rank": null,
-    "st_bull_ratio": 1.0,
-    "st_messages": 4.0,
-    "st_tagged": 1.0,
-    "trends_z": null
+    "st_bull_ratio": null,
+    "st_messages": null,
+    "st_tagged": null,
+    "trends_z": -0.35355
    },
    "reasons": []
   },
@@ -99,10 +99,10 @@
     "buzz_jump": null,
     "buzz_mentions": null,
     "buzz_rank": null,
-    "st_bull_ratio": 0.0,
-    "st_messages": 7.0,
-    "st_tagged": 1.0,
-    "trends_z": null
+    "st_bull_ratio": null,
+    "st_messages": null,
+    "st_tagged": null,
+    "trends_z": -0.35355
    },
    "reasons": []
   },
@@ -115,114 +115,112 @@
     "buzz_jump": null,
     "buzz_mentions": null,
     "buzz_rank": null,
-    "st_bull_ratio": 0.0,
-    "st_messages": 7.0,
-    "st_tagged": 1.0,
+    "st_bull_ratio": null,
+    "st_messages": null,
+    "st_tagged": null,
+    "trends_z": -0.35355
+   },
+   "reasons": []
+  },
+  {
+   "ticker": "LOVE",
+   "horizon": "1d",
+   "direction": "down",
+   "prob_up": 0.4515,
+   "signals": {
+    "buzz_jump": 5.5,
+    "buzz_mentions": 10.0,
+    "buzz_rank": 69.0,
+    "st_bull_ratio": null,
+    "st_messages": null,
+    "st_tagged": null,
+    "trends_z": -1.19183
+   },
+   "reasons": [
+    {
+     "rule": "search_fading",
+     "why": "Google searches for the stock are below their recent level",
+     "weight": 0.0553
+    },
+    {
+     "rule": "reddit_spike",
+     "why": "Reddit mentions jumped more than 3x from the day before",
+     "weight": -0.2
+    }
+   ]
+  },
+  {
+   "ticker": "LOVE",
+   "horizon": "1w",
+   "direction": "down",
+   "prob_up": 0.4562,
+   "signals": {
+    "buzz_jump": 5.5,
+    "buzz_mentions": 10.0,
+    "buzz_rank": 69.0,
+    "st_bull_ratio": null,
+    "st_messages": null,
+    "st_tagged": null,
+    "trends_z": -1.19183
+   },
+   "reasons": [
+    {
+     "rule": "search_fading",
+     "why": "Google searches for the stock are below their recent level",
+     "weight": 0.1743
+    },
+    {
+     "rule": "reddit_spike",
+     "why": "Reddit mentions jumped more than 3x from the day before",
+     "weight": -0.3
+    }
+   ]
+  },
+  {
+   "ticker": "MEI",
+   "horizon": "1d",
+   "direction": "down",
+   "prob_up": 0.4875,
+   "signals": {
+    "buzz_jump": null,
+    "buzz_mentions": null,
+    "buzz_rank": null,
+    "st_bull_ratio": null,
+    "st_messages": null,
+    "st_tagged": null,
     "trends_z": null
    },
    "reasons": []
   },
   {
-   "ticker": "FAMI",
-   "horizon": "1d",
-   "direction": "down",
-   "prob_up": 0.4502,
-   "signals": {
-    "buzz_jump": 1.5,
-    "buzz_mentions": 2.0,
-    "buzz_rank": 159.0,
-    "st_bull_ratio": 0.90909,
-    "st_messages": 30.0,
-    "st_tagged": 11.0,
-    "trends_z": -0.35355
-   },
-   "reasons": [
-    {
-     "rule": "crowd_euphoric",
-     "why": "Over 85% of tagged StockTwits posts are bullish",
-     "weight": -0.15
-    }
-   ]
-  },
-  {
-   "ticker": "FAMI",
+   "ticker": "MEI",
    "horizon": "1w",
    "direction": "down",
-   "prob_up": 0.4378,
-   "signals": {
-    "buzz_jump": 1.5,
-    "buzz_mentions": 2.0,
-    "buzz_rank": 159.0,
-    "st_bull_ratio": 0.90909,
-    "st_messages": 30.0,
-    "st_tagged": 11.0,
-    "trends_z": -0.35355
-   },
-   "reasons": [
-    {
-     "rule": "crowd_euphoric",
-     "why": "Over 85% of tagged StockTwits posts are bullish",
-     "weight": -0.2
-    }
-   ]
-  },
-  {
-   "ticker": "IVA",
-   "horizon": "1d",
-   "direction": "down",
-   "prob_up": 0.4502,
+   "prob_up": 0.4875,
    "signals": {
     "buzz_jump": null,
     "buzz_mentions": null,
     "buzz_rank": null,
-    "st_bull_ratio": 1.0,
-    "st_messages": 30.0,
-    "st_tagged": 19.0,
-    "trends_z": 0.91139
+    "st_bull_ratio": null,
+    "st_messages": null,
+    "st_tagged": null,
+    "trends_z": null
    },
-   "reasons": [
-    {
-     "rule": "crowd_euphoric",
-     "why": "Over 85% of tagged StockTwits posts are bullish",
-     "weight": -0.15
-    }
-   ]
+   "reasons": []
   },
   {
-   "ticker": "IVA",
-   "horizon": "1w",
-   "direction": "down",
-   "prob_up": 0.4378,
-   "signals": {
-    "buzz_jump": null,
-    "buzz_mentions": null,
-    "buzz_rank": null,
-    "st_bull_ratio": 1.0,
-    "st_messages": 30.0,
-    "st_tagged": 19.0,
-    "trends_z": 0.91139
-   },
-   "reasons": [
-    {
-     "rule": "crowd_euphoric",
-     "why": "Over 85% of tagged StockTwits posts are bullish",
-     "weight": -0.2
-    }
-   ]
-  },
-  {
-   "ticker": "MAMA",
+   "ticker": "PLBY",
    "horizon": "1d",
    "direction": "down",
    "prob_up": 0.47,
    "signals": {
-    "buzz_jump": 2.0,
-    "buzz_mentions": 3.0,
-    "buzz_rank": 136.0,
-    "st_bull_ratio": 0.33333,
-    "st_messages": 12.0,
-    "st_tagged": 3.0,
-    "trends_z": 3.48926
+    "buzz_jump": null,
+    "buzz_mentions": null,
+    "buzz_rank": null,
+    "st_bull_ratio": null,
+    "st_messages": null,
+    "st_tagged": null,
+    "trends_z": 2.00347
    },
    "reasons": [
     {
@@ -233,23 +231,23 @@
    ]
   },
   {
-   "ticker": "MAMA",
+   "ticker": "PLBY",
    "horizon": "1w",
    "direction": "down",
    "prob_up": 0.4875,
    "signals": {
-    "buzz_jump": 2.0,
-    "buzz_mentions": 3.0,
-    "buzz_rank": 136.0,
-    "st_bull_ratio": 0.33333,
-    "st_messages": 12.0,
-    "st_tagged": 3.0,
-    "trends_z": 3.48926
+    "buzz_jump": null,
+    "buzz_mentions": null,
+    "buzz_rank": null,
+    "st_bull_ratio": null,
+    "st_messages": null,
+    "st_tagged": null,
+    "trends_z": 2.00347
    },
    "reasons": []
   },
   {
-   "ticker": "NUS",
+   "ticker": "PRQR",
    "horizon": "1d",
    "direction": "down",
    "prob_up": 0.4875,
@@ -257,15 +255,15 @@
     "buzz_jump": null,
     "buzz_mentions": null,
     "buzz_rank": null,
-    "st_bull_ratio": 1.0,
-    "st_messages": 19.0,
-    "st_tagged": 3.0,
-    "trends_z": null
+    "st_bull_ratio": null,
+    "st_messages": null,
+    "st_tagged": null,
+    "trends_z": -0.50572
    },
    "reasons": []
   },
   {
-   "ticker": "NUS",
+   "ticker": "PRQR",
    "horizon": "1w",
    "direction": "down",
    "prob_up": 0.4875,
@@ -273,26 +271,26 @@
     "buzz_jump": null,
     "buzz_mentions": null,
     "buzz_rank": null,
-    "st_bull_ratio": 1.0,
-    "st_messages": 19.0,
-    "st_tagged": 3.0,
-    "trends_z": null
+    "st_bull_ratio": null,
+    "st_messages": null,
+    "st_tagged": null,
+    "trends_z": -0.50572
    },
    "reasons": []
   },
   {
-   "ticker": "PLAB",
+   "ticker": "VNDA",
    "horizon": "1d",
    "direction": "down",
    "prob_up": 0.47,
    "signals": {
-    "buzz_jump": 7.0,
-    "buzz_mentions": 6.0,
-    "buzz_rank": 83.0,
-    "st_bull_ratio": 1.0,
-    "st_messages": 30.0,
-    "st_tagged": 6.0,
-    "trends_z": 15.45993
+    "buzz_jump": 5.0,
+    "buzz_mentions": 9.0,
+    "buzz_rank": 78.0,
+    "st_bull_ratio": null,
+    "st_messages": null,
+    "st_tagged": null,
+    "trends_z": 2.11988
    },
    "reasons": [
     {
@@ -303,67 +301,23 @@
    ]
   },
   {
-   "ticker": "PLAB",
+   "ticker": "VNDA",
    "horizon": "1w",
    "direction": "down",
    "prob_up": 0.4875,
    "signals": {
-    "buzz_jump": 7.0,
-    "buzz_mentions": 6.0,
-    "buzz_rank": 83.0,
-    "st_bull_ratio": 1.0,
-    "st_messages": 30.0,
-    "st_tagged": 6.0,
-    "trends_z": 15.45993
+    "buzz_jump": 5.0,
+    "buzz_mentions": 9.0,
+    "buzz_rank": 78.0,
+    "st_bull_ratio": null,
+    "st_messages": null,
+    "st_tagged": null,
+    "trends_z": 2.11988
    },
    "reasons": []
   },
   {
-   "ticker": "WOOF",
-   "horizon": "1d",
-   "direction": "down",
-   "prob_up": 0.4502,
-   "signals": {
-    "buzz_jump": null,
-    "buzz_mentions": null,
-    "buzz_rank": null,
-    "st_bull_ratio": 0.92857,
-    "st_messages": 30.0,
-    "st_tagged": 14.0,
-    "trends_z": 0.94931
-   },
-   "reasons": [
-    {
-     "rule": "crowd_euphoric",
-     "why": "Over 85% of tagged StockTwits posts are bullish",
-     "weight": -0.15
-    }
-   ]
-  },
-  {
-   "ticker": "WOOF",
-   "horizon": "1w",
-   "direction": "down",
-   "prob_up": 0.4378,
-   "signals": {
-    "buzz_jump": null,
-    "buzz_mentions": null,
-    "buzz_rank": null,
-    "st_bull_ratio": 0.92857,
-    "st_messages": 30.0,
-    "st_tagged": 14.0,
-    "trends_z": 0.94931
-   },
-   "reasons": [
-    {
-     "rule": "crowd_euphoric",
-     "why": "Over 85% of tagged StockTwits posts are bullish",
-     "weight": -0.2
-    }
-   ]
-  },
-  {
-   "ticker": "XHG",
+   "ticker": "WNW",
    "horizon": "1d",
    "direction": "down",
    "prob_up": 0.4875,
@@ -371,15 +325,15 @@
     "buzz_jump": null,
     "buzz_mentions": null,
     "buzz_rank": null,
-    "st_bull_ratio": 0.8125,
-    "st_messages": 30.0,
-    "st_tagged": 16.0,
-    "trends_z": -0.35355
+    "st_bull_ratio": null,
+    "st_messages": null,
+    "st_tagged": null,
+    "trends_z": null
    },
    "reasons": []
   },
   {
-   "ticker": "XHG",
+   "ticker": "WNW",
    "horizon": "1w",
    "direction": "down",
    "prob_up": 0.4875,
@@ -387,10 +341,42 @@
     "buzz_jump": null,
     "buzz_mentions": null,
     "buzz_rank": null,
-    "st_bull_ratio": 0.8125,
-    "st_messages": 30.0,
-    "st_tagged": 16.0,
-    "trends_z": -0.35355
+    "st_bull_ratio": null,
+    "st_messages": null,
+    "st_tagged": null,
+    "trends_z": null
+   },
+   "reasons": []
+  },
+  {
+   "ticker": "YSXT",
+   "horizon": "1d",
+   "direction": "down",
+   "prob_up": 0.4875,
+   "signals": {
+    "buzz_jump": null,
+    "buzz_mentions": null,
+    "buzz_rank": null,
+    "st_bull_ratio": null,
+    "st_messages": null,
+    "st_tagged": null,
+    "trends_z": null
+   },
+   "reasons": []
+  },
+  {
+   "ticker": "YSXT",
+   "horizon": "1w",
+   "direction": "down",
+   "prob_up": 0.4875,
+   "signals": {
+    "buzz_jump": null,
+    "buzz_mentions": null,
+    "buzz_rank": null,
+    "st_bull_ratio": null,
+    "st_messages": null,
+    "st_tagged": null,
+    "trends_z": null
    },
    "reasons": []
   }
@@ -427,7 +413,7 @@
    "backtested": false
   }
  ],
- "as_of": "2026-12-09",
+ "as_of": "2026-12-10",
  "backtest": {
   "created_at": "2026-12-09T07:28:59+00:00",
   "stocks": 117,
