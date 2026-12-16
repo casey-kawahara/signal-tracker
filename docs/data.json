@@ -15,132 +15,132 @@
   {
    "step": "prices",
    "status": "ok",
-   "detail": "62 ok",
-   "started_at": "2026-12-15T10:13:25+00:00"
+   "detail": "60 ok",
+   "started_at": "2026-12-16T06:02:17+00:00"
   },
   {
    "step": "yahoo_screener",
    "status": "ok",
    "detail": "500 stocks",
-   "started_at": "2026-12-15T10:13:25+00:00"
+   "started_at": "2026-12-16T06:02:17+00:00"
   },
   {
    "step": "reddit_mentions",
    "status": "ok",
    "detail": "300 stocks",
-   "started_at": "2026-12-15T10:13:26+00:00"
+   "started_at": "2026-12-16T06:02:18+00:00"
   },
   {
    "step": "scan",
    "status": "ok",
-   "detail": "497 found",
-   "started_at": "2026-12-15T10:13:39+00:00"
+   "detail": "493 found",
+   "started_at": "2026-12-16T06:02:36+00:00"
   },
   {
    "step": "prices_shortlist",
    "status": "ok",
-   "detail": "25 ok",
-   "started_at": "2026-12-15T10:13:42+00:00"
+   "detail": "27 ok",
+   "started_at": "2026-12-16T06:02:40+00:00"
   },
   {
    "step": "pick",
    "status": "ok",
    "detail": "10 found",
-   "started_at": "2026-12-15T10:13:42+00:00"
+   "started_at": "2026-12-16T06:02:40+00:00"
   },
   {
    "step": "sec",
    "status": "ok",
    "detail": "10 ok",
-   "started_at": "2026-12-15T10:13:51+00:00"
+   "started_at": "2026-12-16T06:02:46+00:00"
   },
   {
    "step": "reddit_tone",
    "status": "skipped",
    "detail": "not set up",
-   "started_at": "2026-12-15T10:13:51+00:00"
+   "started_at": "2026-12-16T06:02:46+00:00"
   },
   {
    "step": "finra_short_volume",
    "status": "ok",
    "detail": "",
-   "started_at": "2026-12-15T10:13:51+00:00"
+   "started_at": "2026-12-16T06:02:46+00:00"
   },
   {
    "step": "short_interest_float",
    "status": "ok",
    "detail": "",
-   "started_at": "2026-12-15T10:13:53+00:00"
+   "started_at": "2026-12-16T06:02:48+00:00"
   },
   {
    "step": "google_trends",
    "status": "ok",
    "detail": "10 ok",
-   "started_at": "2026-12-15T10:14:16+00:00"
+   "started_at": "2026-12-16T06:03:14+00:00"
   },
   {
    "step": "earnings_dates",
    "status": "partial",
-   "detail": "7 ok, 3 failed (see Actions log)",
-   "started_at": "2026-12-15T10:14:20+00:00"
+   "detail": "8 ok, 2 failed (see Actions log)",
+   "started_at": "2026-12-16T06:03:18+00:00"
   },
   {
    "step": "news",
    "status": "ok",
    "detail": "10 ok",
-   "started_at": "2026-12-15T10:14:23+00:00"
+   "started_at": "2026-12-16T06:03:21+00:00"
   },
   {
    "step": "stocktwits",
-   "status": "partial",
-   "detail": "9 ok, 1 failed (see Actions log)",
-   "started_at": "2026-12-15T10:14:34+00:00"
+   "status": "error",
+   "detail": "0 ok, 10 failed (see Actions log)",
+   "started_at": "2026-12-16T06:03:21+00:00"
   },
   {
    "step": "borrow_cost",
    "status": "partial",
-   "detail": "7 ok, 3 failed (see Actions log)",
-   "started_at": "2026-12-15T10:14:35+00:00"
+   "detail": "8 ok, 2 failed (see Actions log)",
+   "started_at": "2026-12-16T06:03:22+00:00"
   },
   {
    "step": "options",
    "status": "ok",
-   "detail": "5 ok",
-   "started_at": "2026-12-15T10:14:37+00:00"
+   "detail": "6 ok",
+   "started_at": "2026-12-16T06:03:23+00:00"
   },
   {
    "step": "resolve",
-   "status": "ok",
-   "detail": "20",
-   "started_at": "2026-12-15T10:14:37+00:00"
+   "status": "error",
+   "detail": "IntegrityError('NOT NULL constraint failed: outcomes.target_close')",
+   "started_at": "2026-12-16T06:03:23+00:00"
   },
   {
    "step": "chatter_history",
    "status": "ok",
    "detail": "31964",
-   "started_at": "2026-12-15T10:14:37+00:00"
+   "started_at": "2026-12-16T06:03:23+00:00"
   },
   {
    "step": "chatter_resolve",
-   "status": "ok",
-   "detail": "10",
-   "started_at": "2026-12-15T10:14:37+00:00"
+   "status": "error",
+   "detail": "IntegrityError('NOT NULL constraint failed: chatter_outcomes.target_close')",
+   "started_at": "2026-12-16T06:03:23+00:00"
   },
   {
    "step": "predict",
-   "status": "ok",
-   "detail": "20",
-   "started_at": "2026-12-15T10:14:37+00:00"
+   "status": "error",
+   "detail": "IntegrityError('NOT NULL constraint failed: predictions.base_close')",
+   "started_at": "2026-12-16T06:03:23+00:00"
   },
   {
    "step": "chatter_predict",
-   "status": "ok",
-   "detail": "20",
-   "started_at": "2026-12-15T10:14:37+00:00"
+   "status": "error",
+   "detail": "TypeError(\"float() argument must be a string or a real number, not 'NoneType'\")",
+   "started_at": "2026-12-16T06:03:23+00:00"
   }
  ],
- "scanned": 497,
- "generated_at": "2026-12-15T10:14:51+00:00",
+ "scanned": 493,
+ "generated_at": "2026-12-16T06:03:55+00:00",
  "watchlist": [
   "SNDL",
   "BBAI",
@@ -555,6 +555,13 @@
    "picked_rank": 1,
    "news": [
     {
+     "published": "2026-12-15T13:47:10+00:00",
+     "title": "Cabaletta\u2019s stock crashes on CAR-T trial death",
+     "publisher": "Clinical Trials Arena",
+     "url": "https://www.clinicaltrialsarena.com/news/cabalettas-stock-crashes-on-car-t-trial-death/",
+     "tone": 0.0
+    },
+    {
      "published": "2026-12-14T19:21:16+00:00",
      "title": "Update: Cabaletta Bio Shares Fall After Pausing Autoimmune Disease Trial Following Patient Death",
      "publisher": "MT Newswires",
@@ -573,13 +580,6 @@
      "title": "BC-Most Active Stocks",
      "publisher": "Associated Press",
      "url": "https://finance.yahoo.com/news/bc-most-active-stocks-153016883.html",
-     "tone": 0.0
-    },
-    {
-     "published": "2026-12-14T14:43:45+00:00",
-     "title": "Why Did Cabaletta Bio Shares Drop 40%?",
-     "publisher": "InvestorsHub",
-     "url": "https://investorshub.advfn.com/market-news/article/41776/why-did-cabaletta-bio-shares-drop-40",
      "tone": 0.0
     }
    ],
@@ -708,6 +708,13 @@
    "picked_rank": 1,
    "news": [
     {
+     "published": "2026-12-15T13:47:10+00:00",
+     "title": "Cabaletta\u2019s stock crashes on CAR-T trial death",
+     "publisher": "Clinical Trials Arena",
+     "url": "https://www.clinicaltrialsarena.com/news/cabalettas-stock-crashes-on-car-t-trial-death/",
+     "tone": 0.0
+    },
+    {
      "published": "2026-12-14T19:21:16+00:00",
      "title": "Update: Cabaletta Bio Shares Fall After Pausing Autoimmune Disease Trial Following Patient Death",
      "publisher": "MT Newswires",
@@ -726,13 +733,6 @@
      "title": "BC-Most Active Stocks",
      "publisher": "Associated Press",
      "url": "https://finance.yahoo.com/news/bc-most-active-stocks-153016883.html",
-     "tone": 0.0
-    },
-    {
-     "published": "2026-12-14T14:43:45+00:00",
-     "title": "Why Did Cabaletta Bio Shares Drop 40%?",
-     "publisher": "InvestorsHub",
-     "url": "https://investorshub.advfn.com/market-news/article/41776/why-did-cabaletta-bio-shares-drop-40",
      "tone": 0.0
     }
    ],
@@ -7871,9 +7871,10 @@
   }
  ],
  "backtest": {
-  "created_at": "2026-12-15T10:14:50+00:00",
+  "created_at": "2026-12-16T06:03:55+00:00",
   "tickers": [
    "AACI",
+   "ABSI",
    "ABTC",
    "AEHL",
    "AIAI",
@@ -7897,6 +7898,7 @@
    "BYAH",
    "BYND",
    "BYSI",
+   "BZAI",
    "CABA",
    "CABO",
    "CADL",
@@ -7909,6 +7911,8 @@
    "CNEY",
    "CRGO",
    "CURR",
+   "DUO",
+   "EJH",
    "ELOG",
    "ELRY",
    "ENRD",
@@ -7957,6 +7961,8 @@
    "SIDU",
    "SLGL",
    "SLSN",
+   "SMHI",
+   "SPWH",
    "SPWR",
    "SRFM",
    "SSTK",
@@ -7973,55 +7979,56 @@
    "WNW",
    "WOOF",
    "WQEY",
+   "WTF",
    "XHG",
    "XTND",
    "YSXT"
   ],
   "start": "2024-02-23",
-  "end": "2026-12-11",
+  "end": "2026-12-14",
   "horizons": {
    "1d": {
-    "n": 53453,
-    "hit_rate": 0.5340018333863394,
-    "always_up": 0.4612463285503152,
-    "always_down": 0.5387536714496848,
-    "follow_market": 0.49175911548463136,
-    "strategy_avg_return": -0.00051119787734504,
-    "buy_hold_avg_return": 0.003126527777626659,
-    "pump_flags": 412,
-    "pump_then_down": 0.6237864077669902,
+    "n": 57740,
+    "hit_rate": 0.533754762729477,
+    "always_up": 0.46063387599584343,
+    "always_down": 0.5393661240041565,
+    "follow_market": 0.4912885348112227,
+    "strategy_avg_return": -0.00046571338562149836,
+    "buy_hold_avg_return": 0.0028270810069482228,
+    "pump_flags": 447,
+    "pump_then_down": 0.6241610738255033,
     "rules": [
      {
       "rule": "pump_pattern",
       "why": "Buzz or volume spike plus a price jump with no news or filing behind it",
-      "fired": 412,
+      "fired": 447,
       "says": "down",
-      "hit_rate": 0.6237864077669902,
-      "avg_return": -0.013943852104343792
+      "hit_rate": 0.6241610738255033,
+      "avg_return": -0.01582369742249765
      },
      {
       "rule": "overextended",
       "why": "Up more than 30% in 5 days",
-      "fired": 2017,
+      "fired": 2150,
       "says": "down",
-      "hit_rate": 0.5438770451165097,
-      "avg_return": 0.007540137892952448
+      "hit_rate": 0.5455813953488372,
+      "avg_return": 0.006709258817777149
      },
      {
       "rule": "capitulation",
       "why": "Down more than 25% in 5 days on heavy volume",
-      "fired": 676,
+      "fired": 727,
       "says": "up",
-      "hit_rate": 0.44970414201183434,
-      "avg_return": 0.0975478076280066
+      "hit_rate": 0.4497936726272352,
+      "avg_return": 0.08796178958481878
      },
      {
       "rule": "dilution",
       "why": "Offering or share-sale filing in the last 30 days",
-      "fired": 9931,
+      "fired": 10651,
       "says": "down",
-      "hit_rate": 0.567918638606384,
-      "avg_return": 0.009030934492237564
+      "hit_rate": 0.5665195756267017,
+      "avg_return": 0.008176294279648796
      },
      {
       "rule": "insider_buying",
@@ -8034,10 +8041,10 @@
      {
       "rule": "oversold",
       "why": "RSI below 25",
-      "fired": 1454,
+      "fired": 1569,
       "says": "up",
-      "hit_rate": 0.4573590096286107,
-      "avg_return": 0.04030386208032708
+      "hit_rate": 0.4608030592734226,
+      "avg_return": 0.037895051190586546
      },
      {
       "rule": "buzz_with_news",
@@ -8052,42 +8059,42 @@
      {
       "rule": "earnings_pop",
       "why": "Reported earnings in the last 3 sessions and jumped more than 5% on it",
-      "fired": 136,
+      "fired": 174,
       "says": "up",
-      "hit_rate": 0.4852941176470588,
-      "avg_return": 0.0019481898911504285
+      "hit_rate": 0.46551724137931033,
+      "avg_return": 0.0006694185663562118
      },
      {
       "rule": "earnings_drop",
       "why": "Reported earnings in the last 3 sessions and fell more than 5% on it",
-      "fired": 208,
+      "fired": 278,
       "says": "down",
-      "hit_rate": 0.5817307692307693,
-      "avg_return": -0.0064535798365513534
+      "hit_rate": 0.5935251798561151,
+      "avg_return": -0.008709827003338977
      },
      {
       "rule": "news_backed_move",
       "why": "Jumped more than 10% with a fresh, not-negative news headline behind it",
-      "fired": 45,
+      "fired": 48,
       "says": "up",
-      "hit_rate": 0.4888888888888889,
-      "avg_return": 0.10357084382948185
+      "hit_rate": 0.4791666666666667,
+      "avg_return": 0.09602995208186192
      },
      {
       "rule": "good_news",
       "why": "Fresh headlines read clearly positive (approval, contract, beat, upgrade)",
-      "fired": 46,
+      "fired": 49,
       "says": "up",
-      "hit_rate": 0.41304347826086957,
-      "avg_return": 0.8998461553515406
+      "hit_rate": 0.40816326530612246,
+      "avg_return": 0.8435506644576405
      },
      {
       "rule": "bad_news",
       "why": "Fresh headlines read clearly negative (offering, lawsuit, miss, downgrade)",
-      "fired": 28,
+      "fired": 33,
       "says": "down",
-      "hit_rate": 0.6071428571428571,
-      "avg_return": -0.04384690728098301
+      "hit_rate": 0.5757575757575758,
+      "avg_return": -0.05326719633353118
      },
      {
       "rule": "squeeze_setup",
@@ -8116,18 +8123,18 @@
      {
       "rule": "gap_faded",
       "why": "Opened more than 10% above the prior close, then sold off below the open",
-      "fired": 497,
+      "fired": 531,
       "says": "down",
-      "hit_rate": 0.5694164989939637,
-      "avg_return": 0.001279572146212033
+      "hit_rate": 0.5649717514124294,
+      "avg_return": 0.010461369236934642
      },
      {
       "rule": "gap_and_go",
       "why": "Opened more than 10% higher and kept climbing more than 5% after the open",
-      "fired": 189,
+      "fired": 208,
       "says": "up",
-      "hit_rate": 0.3915343915343915,
-      "avg_return": 0.025027522784453686
+      "hit_rate": 0.375,
+      "avg_return": 0.013127538853566743
      },
      {
       "rule": "call_buying",
@@ -8145,18 +8152,18 @@
      {
       "rule": "sector_tailwind",
       "why": "Its sector fund is above its 20-day average and up more than 2% this week",
-      "fired": 4261,
+      "fired": 5284,
       "says": "up",
-      "hit_rate": 0.4726590002346867,
-      "avg_return": 0.0022496493696742715
+      "hit_rate": 0.4699091597274792,
+      "avg_return": 0.0026018977087330503
      },
      {
       "rule": "sector_headwind",
       "why": "Its sector fund is below its 20-day average and down more than 2% this week",
-      "fired": 3179,
+      "fired": 3955,
       "says": "down",
-      "hit_rate": 0.522805913809374,
-      "avg_return": 0.0008393474756485589
+      "hit_rate": 0.5266750948166877,
+      "avg_return": 0.0007678669703202189
      },
      {
       "rule": "crowd_bearish",
@@ -8170,68 +8177,68 @@
     "confidence": [
      {
       "range": "0.00-0.10",
-      "n": 41791,
-      "hit_rate": 0.5264769926539207
+      "n": 45187,
+      "hit_rate": 0.526434594020404
      },
      {
       "range": "0.10-0.25",
-      "n": 10553,
-      "hit_rate": 0.5592722448592817
+      "n": 11362,
+      "hit_rate": 0.5580883647245203
      },
      {
       "range": "0.25-0.50",
-      "n": 1079,
-      "hit_rate": 0.5783132530120482
+      "n": 1159,
+      "hit_rate": 0.5815358067299397
      },
      {
       "range": "0.50-1.00",
-      "n": 30,
-      "hit_rate": 0.5333333333333333
+      "n": 32,
+      "hit_rate": 0.5
      }
     ]
    },
    "1w": {
-    "n": 54968,
-    "hit_rate": 0.5470091689710377,
-    "always_up": 0.44334885751710085,
-    "always_down": 0.5566511424828992,
-    "follow_market": 0.47987920244505894,
-    "strategy_avg_return": -0.008736474803802371,
-    "buy_hold_avg_return": 0.011174321001678122,
-    "pump_flags": 393,
-    "pump_then_down": 0.6564885496183206,
+    "n": 59366,
+    "hit_rate": 0.5464407236465317,
+    "always_up": 0.44417680153623285,
+    "always_down": 0.5558231984637672,
+    "follow_market": 0.4804601960718256,
+    "strategy_avg_return": -0.0075846264328589055,
+    "buy_hold_avg_return": 0.010244089615010603,
+    "pump_flags": 428,
+    "pump_then_down": 0.6542056074766355,
     "rules": [
      {
       "rule": "pump_pattern",
       "why": "Buzz or volume spike plus a price jump with no news or filing behind it",
-      "fired": 393,
+      "fired": 428,
       "says": "down",
-      "hit_rate": 0.6564885496183206,
-      "avg_return": 0.003351725523012333
+      "hit_rate": 0.6542056074766355,
+      "avg_return": 0.0038620796047727723
      },
      {
       "rule": "overextended",
       "why": "Up more than 30% in 5 days",
-      "fired": 1937,
+      "fired": 2070,
       "says": "down",
-      "hit_rate": 0.6024780588538978,
-      "avg_return": 0.018990849779180367
+      "hit_rate": 0.6019323671497585,
+      "avg_return": 0.016371190632615835
      },
      {
       "rule": "capitulation",
       "why": "Down more than 25% in 5 days on heavy volume",
-      "fired": 637,
+      "fired": 688,
       "says": "up",
-      "hit_rate": 0.43956043956043955,
-      "avg_return": 0.16005935282645295
+      "hit_rate": 0.4433139534883721,
+      "avg_return": 0.14421814197540117
      },
      {
       "rule": "dilution",
       "why": "Offering or share-sale filing in the last 30 days",
-      "fired": 10190,
+      "fired": 10932,
       "says": "down",
-      "hit_rate": 0.5958783120706576,
-      "avg_return": 0.03869595699434017
+      "hit_rate": 0.5945847054518844,
+      "avg_return": 0.03465891489553753
      },
      {
       "rule": "insider_buying",
@@ -8244,10 +8251,10 @@
      {
       "rule": "oversold",
       "why": "RSI below 25",
-      "fired": 1484,
+      "fired": 1599,
       "says": "up",
-      "hit_rate": 0.47304582210242585,
-      "avg_return": 0.09001954933362825
+      "hit_rate": 0.4790494058786742,
+      "avg_return": 0.0851156157873216
      },
      {
       "rule": "buzz_with_news",
@@ -8262,42 +8269,42 @@
      {
       "rule": "earnings_pop",
       "why": "Reported earnings in the last 3 sessions and jumped more than 5% on it",
-      "fired": 137,
+      "fired": 176,
       "says": "up",
-      "hit_rate": 0.4233576642335766,
-      "avg_return": -0.010047828480334645
+      "hit_rate": 0.42613636363636365,
+      "avg_return": -0.006030678265538497
      },
      {
       "rule": "earnings_drop",
       "why": "Reported earnings in the last 3 sessions and fell more than 5% on it",
-      "fired": 192,
+      "fired": 261,
       "says": "down",
-      "hit_rate": 0.6041666666666666,
-      "avg_return": -0.02884075410397646
+      "hit_rate": 0.5900383141762452,
+      "avg_return": -0.026939925560861597
      },
      {
       "rule": "news_backed_move",
       "why": "Jumped more than 10% with a fresh, not-negative news headline behind it",
-      "fired": 37,
+      "fired": 40,
       "says": "up",
-      "hit_rate": 0.3783783783783784,
-      "avg_return": 0.23086446010750547
+      "hit_rate": 0.375,
+      "avg_return": 0.21991562401587622
      },
      {
       "rule": "good_news",
       "why": "Fresh headlines read clearly positive (approval, contract, beat, upgrade)",
-      "fired": 41,
+      "fired": 44,
       "says": "up",
-      "hit_rate": 0.36585365853658536,
-      "avg_return": 1.1713832215123616
+      "hit_rate": 0.36363636363636365,
+      "avg_return": 1.0893692178876135
      },
      {
       "rule": "bad_news",
       "why": "Fresh headlines read clearly negative (offering, lawsuit, miss, downgrade)",
-      "fired": 24,
+      "fired": 30,
       "says": "down",
       "hit_rate": 0.6666666666666666,
-      "avg_return": -0.04644857030910243
+      "avg_return": -0.064695896893276
      },
      {
       "rule": "squeeze_setup",
@@ -8317,18 +8324,18 @@
      {
       "rule": "gap_faded",
       "why": "Opened more than 10% above the prior close, then sold off below the open",
-      "fired": 492,
+      "fired": 526,
       "says": "down",
-      "hit_rate": 0.5873983739837398,
-      "avg_return": 0.03616305353054462
+      "hit_rate": 0.591254752851711,
+      "avg_return": 0.03725679624534916
      },
      {
       "rule": "gap_and_go",
       "why": "Opened more than 10% higher and kept climbing more than 5% after the open",
-      "fired": 181,
+      "fired": 200,
       "says": "down",
-      "hit_rate": 0.6740331491712708,
-      "avg_return": -0.012789298632043903
+      "hit_rate": 0.675,
+      "avg_return": -0.01722272713473369
      },
      {
       "rule": "call_buying",
@@ -8343,18 +8350,18 @@
      {
       "rule": "sector_tailwind",
       "why": "Its sector fund is above its 20-day average and up more than 2% this week",
-      "fired": 4356,
+      "fired": 5411,
       "says": "up",
-      "hit_rate": 0.4476584022038568,
-      "avg_return": 0.009821110358293968
+      "hit_rate": 0.4513029014969507,
+      "avg_return": 0.009284526438341156
      },
      {
       "rule": "sector_headwind",
       "why": "Its sector fund is below its 20-day average and down more than 2% this week",
-      "fired": 3188,
+      "fired": 3974,
       "says": "down",
-      "hit_rate": 0.5492471769134254,
-      "avg_return": -0.0010617652370388407
+      "hit_rate": 0.5538500251635632,
+      "avg_return": -0.004817678467958046
      },
      {
       "rule": "crowd_bearish",
@@ -8365,23 +8372,23 @@
     "confidence": [
      {
       "range": "0.00-0.10",
-      "n": 42400,
-      "hit_rate": 0.5353537735849057
+      "n": 45842,
+      "hit_rate": 0.5348152349373937
      },
      {
       "range": "0.10-0.25",
-      "n": 2196,
-      "hit_rate": 0.5045537340619308
+      "n": 2557,
+      "hit_rate": 0.5131012905748924
      },
      {
       "range": "0.25-0.50",
-      "n": 10081,
-      "hit_rate": 0.6022220017855372
+      "n": 10654,
+      "hit_rate": 0.6016519617045242
      },
      {
       "range": "0.50-1.00",
-      "n": 291,
-      "hit_rate": 0.6529209621993127
+      "n": 313,
+      "hit_rate": 0.6421725239616614
      }
     ]
    }
@@ -8394,73 +8401,73 @@
  },
  "runs": [
   {
-   "started_at": "2026-12-15T10:14:37+00:00",
+   "started_at": "2026-12-16T06:03:23+00:00",
    "step": "chatter_predict",
-   "status": "ok",
-   "detail": "20"
+   "status": "error",
+   "detail": "TypeError(\"float() argument must be a string or a real number, not 'NoneType'\")"
   },
   {
-   "started_at": "2026-12-15T10:14:37+00:00",
+   "started_at": "2026-12-16T06:03:23+00:00",
    "step": "predict",
-   "status": "ok",
-   "detail": "20"
+   "status": "error",
+   "detail": "IntegrityError('NOT NULL constraint failed: predictions.base_close')"
   },
   {
-   "started_at": "2026-12-15T10:14:37+00:00",
+   "started_at": "2026-12-16T06:03:23+00:00",
    "step": "chatter_resolve",
-   "status": "ok",
-   "detail": "10"
+   "status": "error",
+   "detail": "IntegrityError('NOT NULL constraint failed: chatter_outcomes.target_close')"
   },
   {
-   "started_at": "2026-12-15T10:14:37+00:00",
+   "started_at": "2026-12-16T06:03:23+00:00",
    "step": "chatter_history",
    "status": "ok",
    "detail": "31964"
   },
   {
-   "started_at": "2026-12-15T10:14:37+00:00",
+   "started_at": "2026-12-16T06:03:23+00:00",
    "step": "resolve",
-   "status": "ok",
-   "detail": "20"
+   "status": "error",
+   "detail": "IntegrityError('NOT NULL constraint failed: outcomes.target_close')"
   },
   {
-   "started_at": "2026-12-15T10:14:37+00:00",
+   "started_at": "2026-12-16T06:03:23+00:00",
    "step": "options",
    "status": "ok",
-   "detail": "5 ok"
+   "detail": "6 ok"
   },
   {
-   "started_at": "2026-12-15T10:14:35+00:00",
+   "started_at": "2026-12-16T06:03:22+00:00",
    "step": "borrow_cost",
    "status": "partial",
-   "detail": "7 ok, 3 failed (see Actions log)"
+   "detail": "8 ok, 2 failed (see Actions log)"
   },
   {
-   "started_at": "2026-12-15T10:14:34+00:00",
+   "started_at": "2026-12-16T06:03:21+00:00",
    "step": "stocktwits",
-   "status": "partial",
-   "detail": "9 ok, 1 failed (see Actions log)"
+   "status": "error",
+   "detail": "0 ok, 10 failed (see Actions log)"
   },
   {
-   "started_at": "2026-12-15T10:14:23+00:00",
+   "started_at": "2026-12-16T06:03:21+00:00",
    "step": "news",
    "status": "ok",
    "detail": "10 ok"
   },
   {
-   "started_at": "2026-12-15T10:14:20+00:00",
+   "started_at": "2026-12-16T06:03:18+00:00",
    "step": "earnings_dates",
    "status": "partial",
-   "detail": "7 ok, 3 failed (see Actions log)"
+   "detail": "8 ok, 2 failed (see Actions log)"
   },
   {
-   "started_at": "2026-12-15T10:14:16+00:00",
+   "started_at": "2026-12-16T06:03:14+00:00",
    "step": "google_trends",
    "status": "ok",
    "detail": "10 ok"
   },
   {
-   "started_at": "2026-12-15T10:13:53+00:00",
+   "started_at": "2026-12-16T06:02:48+00:00",
    "step": "short_interest_float",
    "status": "ok",
    "detail": ""
@@ -8474,8 +8481,8 @@
   "horizons": {
    "1d": {
     "since": "2026-12-08",
-    "latest": "2026-12-14",
-    "days": 5,
+    "latest": "2026-12-15",
+    "days": 6,
     "rules": [
      {
       "rule": "bad_news",
@@ -8489,6 +8496,7 @@
        -0.2,
        -0.2,
        -0.188,
+       -0.1981,
        -0.1981
       ]
      },
@@ -8500,6 +8508,7 @@
       "n": 0,
       "right": 0,
       "history": [
+       0.2,
        0.2,
        0.2,
        0.2,
@@ -8518,6 +8527,7 @@
        0.15,
        0.15,
        0.1576,
+       0.1574,
        0.1574
       ]
      },
@@ -8525,7 +8535,7 @@
       "rule": "capitulation",
       "why": "Down more than 25% in 5 days on heavy volume",
       "start": 0.3,
-      "weight": 0.2532,
+      "weight": 0.2535,
       "n": 27,
       "right": 12,
       "history": [
@@ -8533,7 +8543,8 @@
        0.2769,
        0.2752,
        0.2687,
-       0.2532
+       0.2532,
+       0.2535
       ]
      },
      {
@@ -8548,6 +8559,7 @@
        -0.1052,
        -0.1052,
        -0.1051,
+       -0.105,
        -0.105
       ]
      },
@@ -8555,7 +8567,7 @@
       "rule": "crowd_euphoric",
       "why": "Over 90% of StockTwits posts bullish after a 20%+ week run-up",
       "start": -0.15,
-      "weight": -0.1412,
+      "weight": -0.1413,
       "n": 1,
       "right": 0,
       "history": [
@@ -8563,14 +8575,15 @@
        -0.15,
        -0.15,
        -0.15,
-       -0.1412
+       -0.1412,
+       -0.1413
       ]
      },
      {
       "rule": "dilution",
       "why": "Offering or share-sale filing in the last 30 days",
       "start": -0.3,
-      "weight": -0.3533,
+      "weight": -0.353,
       "n": 28,
       "right": 22,
       "history": [
@@ -8578,14 +8591,15 @@
        -0.3251,
        -0.337,
        -0.3427,
-       -0.3533
+       -0.3533,
+       -0.353
       ]
      },
      {
       "rule": "earnings_drop",
       "why": "Reported earnings in the last 3 sessions and fell more than 5% on it",
       "start": -0.25,
-      "weight": -0.2379,
+      "weight": -0.238,
       "n": 5,
       "right": 2,
       "history": [
@@ -8593,14 +8607,15 @@
        -0.25,
        -0.2529,
        -0.2377,
-       -0.2379
+       -0.2379,
+       -0.238
       ]
      },
      {
       "rule": "earnings_pop",
       "why": "Reported earnings in the last 3 sessions and jumped more than 5% on it",
       "start": 0.25,
-      "weight": 0.2346,
+      "weight": 0.2348,
       "n": 1,
       "right": 0,
       "history": [
@@ -8608,35 +8623,38 @@
        0.25,
        0.25,
        0.25,
-       0.2346
+       0.2346,
+       0.2348
       ]
      },
      {
       "rule": "expensive_to_short",
       "why": "Costs over 20% a year to borrow for shorting (Interactive Brokers)",
       "start": -0.15,
-      "weight": -0.1665,
+      "weight": -0.1664,
       "n": 10,
       "right": 9,
       "history": [
        -0.15,
        -0.1576,
        -0.1595,
-       -0.1665
+       -0.1665,
+       -0.1664
       ]
      },
      {
       "rule": "gap_and_go",
       "why": "Opened more than 10% higher and kept climbing more than 5% after the open",
       "start": 0.1,
-      "weight": 0.0888,
+      "weight": 0.0889,
       "n": 4,
       "right": 1,
       "history": [
        0.1,
        0.0943,
        0.0941,
-       0.0888
+       0.0888,
+       0.0889
       ]
      },
      {
@@ -8650,6 +8668,7 @@
        -0.2,
        -0.2,
        -0.1989,
+       -0.1989,
        -0.1989
       ]
      },
@@ -8657,7 +8676,7 @@
       "rule": "good_news",
       "why": "Fresh headlines read clearly positive (approval, contract, beat, upgrade)",
       "start": 0.15,
-      "weight": 0.1407,
+      "weight": 0.1408,
       "n": 3,
       "right": 1,
       "history": [
@@ -8665,7 +8684,8 @@
        0.15,
        0.1494,
        0.1494,
-       0.1407
+       0.1407,
+       0.1408
       ]
      },
      {
@@ -8680,6 +8700,7 @@
        0.2137,
        0.2136,
        0.2023,
+       0.1914,
        0.1914
       ]
      },
@@ -8695,6 +8716,7 @@
        0.1576,
        0.1541,
        0.1614,
+       0.1525,
        0.1525
       ]
      },
@@ -8710,6 +8732,7 @@
        -0.2985,
        -0.3013,
        -0.2943,
+       -0.2924,
        -0.2924
       ]
      },
@@ -8717,7 +8740,7 @@
       "rule": "oversold",
       "why": "RSI below 25",
       "start": 0.2,
-      "weight": 0.1952,
+      "weight": 0.1953,
       "n": 13,
       "right": 8,
       "history": [
@@ -8725,14 +8748,15 @@
        0.2052,
        0.2041,
        0.2063,
-       0.1952
+       0.1952,
+       0.1953
       ]
      },
      {
       "rule": "pump_pattern",
       "why": "Buzz or volume spike plus a price jump with no news or filing behind it",
       "start": -0.5,
-      "weight": -0.4602,
+      "weight": -0.4605,
       "n": 43,
       "right": 24,
       "history": [
@@ -8740,7 +8764,8 @@
        -0.4572,
        -0.4575,
        -0.4525,
-       -0.4602
+       -0.4602,
+       -0.4605
       ]
      },
      {
@@ -8754,6 +8779,7 @@
        -0.15,
        -0.15,
        -0.15,
+       -0.15,
        -0.15
       ]
      },
@@ -8761,14 +8787,15 @@
       "rule": "sector_headwind",
       "why": "Its sector fund is below its 20-day average and down more than 2% this week",
       "start": -0.1,
-      "weight": -0.1097,
+      "weight": -0.1096,
       "n": 16,
       "right": 12,
       "history": [
        -0.1,
        -0.1052,
        -0.1048,
-       -0.1097
+       -0.1097,
+       -0.1096
       ]
      },
      {
@@ -8782,6 +8809,7 @@
        0.1,
        0.1,
        0.1,
+       0.0997,
        0.0997
       ]
      },
@@ -8793,6 +8821,7 @@
       "n": 0,
       "right": 0,
       "history": [
+       0.15,
        0.15,
        0.15,
        0.15,
@@ -8812,6 +8841,7 @@
        0.2,
        0.2,
        0.2,
+       0.2098,
        0.2098
       ]
      }
