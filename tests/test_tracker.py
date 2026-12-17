@@ -400,3 +400,23 @@ def test_search_week_is_only_used_after_it_ends(tmp_path):
     f = chatter.features(c, "AAA")["trends_z"].dropna()
     assert (f[f.index <= spike + pd.Timedelta(days=6)] < 2).all()  # not known during its own week
     assert (f[f.index >= spike + pd.Timedelta(days=7)].iloc[:3] > 2).all()
+
+
+
+def test_learned_vs_original_on_the_same_calls(tmp_path):
+    c = db.connect(tmp_path / "w.db")
+    _fake_call(c, "2026-12-01", "2026-12-02", -0.05, ["oversold"])  # before learning: ignored
+    learn.weights_for(c, "2026-12-09", "1d")
+    learn.weights_for(c, "2026-12-10", "1d")
+    _fake_call(c, "2026-12-09", "2026-12-10", -0.05, [])           # both say down: right
+    # learned call says down, but the original weights (oversold +0.2) would have said up
+    reasons = json.dumps([{"rule": "oversold", "weight": 0.01, "start_weight": 0.2}])
+    cur = c.execute("INSERT INTO predictions (created_at, as_of, ticker, horizon, direction, prob_up, "
+                    "confidence, base_close, signals, reasons, pump_flag, prev_hash, hash) VALUES "
+                    "('x','2026-12-10','ZZZ','1d','down',0.49,0.02,1,'{}',?,0,'x','x')", (reasons,))
+    c.execute("INSERT INTO outcomes VALUES (?,?,?,?,?,?,?)", (cur.lastrowid, "x", "2026-12-11", 1.05, 0.05, 0.0, 0))
+    r = learn.compare(c, "1d")
+    assert (r["n"], r["learned_right"], r["start_right"], r["changed"]) == (2, 1, 2, 1)
+    assert [(d["date"], d["learned_rate"], d["original_rate"]) for d in r["series"]] == \
+        [("2026-12-09", 1.0, 1.0), ("2026-12-10", 0.5, 1.0)]
+    assert r["flips"][0]["ticker"] == "ZZZ" and r["flips"][0]["original"] == "up"

@@ -170,23 +170,40 @@ def summary(conn):
 
 
 def compare(conn, horizon):
-    """On checked calls, how did the learned weights do vs the starting weights?
+    """On checked calls, how did the learned weights do vs the original (starting) weights?
 
-    The starting-weight call is rebuilt from the rules that fired, which every call stores.
+    Both are scored on exactly the same calls: those made once learning was on. The original
+    call is rebuilt from the rules that fired, which every call stores with the starting weight
+    it had then (rules since removed keep theirs). Returns totals, a day-by-day running count
+    for the page's chart, and the calls where the two disagreed.
     """
     start = starting_weights(horizon)
     n = changed = learned_right = start_right = 0
-    for direction, reasons, ret in conn.execute(
-            "SELECT p.direction, p.reasons, o.actual_return FROM predictions p "
+    days, flips = {}, []
+    for as_of, ticker, direction, reasons, ret in conn.execute(
+            "SELECT p.as_of, p.ticker, p.direction, p.reasons, o.actual_return FROM predictions p "
             "JOIN outcomes o ON o.prediction_id=p.id JOIN (SELECT DISTINCT as_of FROM weights "
-            "WHERE horizon=?) w ON w.as_of = p.as_of WHERE p.horizon=?", (horizon, horizon)):
+            "WHERE horizon=?) w ON w.as_of = p.as_of WHERE p.horizon=? ORDER BY p.as_of, p.ticker",
+            (horizon, horizon)):
         if not ret:
             continue
-        logit = model.BASE + sum(start.get(r["rule"], 0) for r in json.loads(reasons))
-        start_dir = "up" if _sigmoid(logit) >= 0.5 else "down"
+        logit = model.BASE + sum(r.get("start_weight", start.get(r["rule"], 0)) for r in json.loads(reasons))
+        start_dir = "up" if logit >= 0 else "down"
         actual = "up" if ret > 0 else "down"
         n += 1
         learned_right += direction == actual
         start_right += start_dir == actual
         changed += direction != start_dir
-    return {"n": n, "changed": changed, "learned_right": learned_right, "start_right": start_right}
+        d = days.setdefault(as_of, {"date": as_of, "n": 0, "learned": 0, "original": 0})
+        d["n"] += 1
+        d["learned"] += direction == actual
+        d["original"] += start_dir == actual
+        if direction != start_dir:
+            flips.append({"as_of": as_of, "ticker": ticker, "learned": direction,
+                          "original": start_dir, "actual_return": ret})
+    series, tn, tl, to = [], 0, 0, 0
+    for d in days.values():
+        tn, tl, to = tn + d["n"], tl + d["learned"], to + d["original"]
+        series.append({**d, "learned_rate": tl / tn, "original_rate": to / tn})
+    return {"n": n, "changed": changed, "learned_right": learned_right, "start_right": start_right,
+            "series": series, "flips": flips[::-1]}
