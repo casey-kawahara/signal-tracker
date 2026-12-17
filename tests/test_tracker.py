@@ -400,3 +400,18 @@ def test_search_week_is_only_used_after_it_ends(tmp_path):
     f = chatter.features(c, "AAA")["trends_z"].dropna()
     assert (f[f.index <= spike + pd.Timedelta(days=6)] < 2).all()  # not known during its own week
     assert (f[f.index >= spike + pd.Timedelta(days=7)].iloc[:3] > 2).all()
+
+
+def test_hit_rate_by_week_and_before_after_learning(tmp_path):
+    from tracker import report
+    c = db.connect(tmp_path / "w.db")
+    for as_of, ret in [("2026-11-30", 0.05), ("2026-12-02", -0.05),  # week of Nov 30: 1 of 2
+                       ("2026-12-07", -0.05), ("2026-12-09", -0.05)]:  # week of Dec 7: 2 of 2
+        _fake_call(c, as_of, as_of, ret, [])
+    learn.weights_for(c, "2026-12-09", "1d")  # learning starts Dec 9
+    s = report.live_stats(c)["1d"]
+    assert [(w["week"], w["right"], w["n"]) for w in s["weekly"]] == \
+        [("2026-11-30", 1, 2), ("2026-12-07", 2, 2)]
+    sp = s["learning_split"]
+    assert sp["since"] == "2026-12-09"
+    assert (sp["before"]["right"], sp["before"]["n"], sp["after"]["right"], sp["after"]["n"]) == (2, 3, 1, 1)

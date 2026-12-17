@@ -72,6 +72,25 @@ def live_stats(conn):
         cum = by_day.cumsum()
         series = [{"date": d, "model": r.right / r.n, "always_up": r.ups / r.n}
                   for d, r in cum.iterrows()]
+        # week by week (calls grouped by the Monday of the week they were made), to show the trend
+        # rather than one cumulative number; "guess" is the better of always-up / always-down that week
+        wk = pd.to_datetime(g["as_of"])
+        g["week"] = (wk - pd.to_timedelta(wk.dt.weekday, unit="D")).dt.strftime("%Y-%m-%d")
+        weekly = []
+        for w, x in g.groupby("week"):
+            ups, downs = int((x["actual_return"] > 0).sum()), int((x["actual_return"] < 0).sum())
+            weekly.append({"week": w, "n": int(len(x)), "right": int(x["correct"].sum()),
+                           "days": int(x["as_of"].nunique()), "hit_rate": float(x["correct"].mean()),
+                           "guess": max(ups, downs) / len(x)})
+        # before vs since the picker started reweighting its rules
+        since = conn.execute("SELECT MIN(as_of) FROM weights WHERE horizon=?", (label,)).fetchone()[0]
+        split = None
+        if since:
+            split = {"since": since}
+            for part, x in (("before", g[g["as_of"] < since]), ("after", g[g["as_of"] >= since])):
+                split[part] = {"n": int(len(x)), "right": int(x["correct"].sum()),
+                               "guess": max(int((x["actual_return"] > 0).sum()),
+                                            int((x["actual_return"] < 0).sum()))} if len(x) else None
         conf = []
         for lo, hi, name in [(0, 0.1, "Low"), (0.1, 0.3, "Medium"), (0.3, 1.01, "High")]:
             sub = g[(g["confidence"] >= lo) & (g["confidence"] < hi)]
@@ -95,6 +114,8 @@ def live_stats(conn):
             "pump_then_down": _f((g.loc[g["pump_flag"] == 1, "actual_return"] < 0).mean())
             if g["pump_flag"].any() else None,
             "series": series,
+            "weekly": weekly,
+            "learning_split": split,
             "confidence": conf,
             "right": int(g["correct"].sum()),
             "per_ticker": {t: {"n": int(len(x)), "right": int(x["correct"].sum())}
