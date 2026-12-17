@@ -231,18 +231,10 @@ table.data td { padding: 7px 8px; border-bottom: 1px solid var(--line); }
 table.data tr:last-child td { border-bottom: 0; }
 .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 4px; }
 .trendhead { display: flex; align-items: center; gap: 6px; }
-.weeks { display: flex; gap: 10px; align-items: stretch; margin-top: 8px; }
-.wk { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; font-variant-numeric: tabular-nums; }
-.wk .p { font-size: 13px; font-weight: 650; }
-.wk .col { position: relative; width: 100%; max-width: 46px; background: var(--chip); border-radius: 7px; }
-.wk .fill { position: absolute; left: 0; right: 0; bottom: 0; background: var(--accent); border-radius: 7px; }
-.wk.part .fill { opacity: .5; }
-.wk .gt { position: absolute; left: -4px; right: -4px; border-top: 2px solid var(--ink); }
-.wk .d { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
-.wk .lo { font-size: 10.5px; color: var(--accent); font-weight: 650; white-space: nowrap; height: 13px; }
-.weeks.noLo .lo { display: none; }
-.wkkey { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 6px; }
-.wkkey i { display: inline-block; width: 12px; vertical-align: middle; margin-right: 5px; }
+.lvo { display: flex; gap: 22px; flex-wrap: wrap; margin: 8px 0 2px; }
+.lvo div { font-size: 12.5px; color: var(--muted); }
+.lvo b { display: block; font-size: 26px; line-height: 1.15; font-weight: 750; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.lvo .ours b { color: var(--accent); }
 .legend i { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 5px; border-radius: 2px; }
 svg text { fill: var(--faint); font-size: 11px; }
 .chartwrap { position: relative; }
@@ -357,16 +349,15 @@ function openDlg(title, sub, html) {
 
 /* ---------- small charts ---------- */
 function info(text) { return `<span class="info" tabindex="0" role="button" aria-label="More info"><span class="i">i</span><span class="infotip" role="tooltip">${text}</span></span>`; }
-/* share of calls right for each week's calls, with what guessing one way would have scored that week */
-function weekBars(s, height = 72, max = 8) {
-  const W = (s.weekly || []).slice(-max); if (!W.length) return "";
-  const since = s.learning_split && s.learning_split.since;
-  const lo = since ? W.findIndex(w => { const e = new Date(w.week + "T12:00:00"); e.setDate(e.getDate() + 7); return since >= w.week && new Date(since + "T12:00:00") < e; }) : -1;
-  return `<div class="weeks${lo < 0 ? " noLo" : ""}">${W.map((w, i) => `<div class="wk${i === W.length - 1 && w.days < 3 ? " part" : ""}" title="Calls made the week of ${esc(shortDate(w.week))}: ${w.right} of ${w.n} right${i === W.length - 1 && w.days < 3 ? ` (only ${w.days} day${w.days === 1 ? "" : "s"} checked so far)` : ""}. Guessing one way: ${pct(w.guess)}.">
-      <span class="p">${pct(w.hit_rate)}</span>
-      <div class="col" style="height:${height}px"><div class="fill" style="height:${(w.hit_rate * 100).toFixed(1)}%"></div><div class="gt" style="bottom:${(w.guess * 100).toFixed(1)}%"></div></div>
-      <span class="d">${esc(shortDate(w.week))}</span><span class="lo">${i === lo ? "▲ learning" : ""}</span></div>`).join("")}</div>`;
+/* the picker's learned rules vs its original (starting) rules, scored on the same calls */
+function lvoState() { const L = ((D.learning || {}).horizons || {})[hz]; const c = L && L.compare; return c && c.n ? { L, c } : null; }
+function lvoNums(c) {
+  return `<div class="lvo"><div class="ours">Learned rules<b>${pct(c.learned_right / c.n)}</b>${c.learned_right} of ${c.n} right</div><div>Original rules<b>${pct(c.start_right / c.n)}</b>${c.start_right} of ${c.n} right</div><div>Calls changed<b>${c.changed}</b>of ${c.n}</div></div>`;
 }
+function lvoChart(c, height) {
+  return lineChart(c.series, [{ key: "original_rate", label: "Original rules", color: "var(--faint)", dash: 1, w: 2 }, { key: "learned_rate", label: "Learned rules", color: "var(--accent)", w: 2.5 }], { height, fmt: v => pct(v, 1) });
+}
+function lvoTip(L) { return `Both are scored on exactly the same calls: the ones made since ${esc(shortDate(L.since))}, when the picker started reweighting its rules. "Original" is what the starting weights would have called. The gap between the lines is what learning has added (or cost) so far; the market moves both the same way.`; }
 function ring(v, best, size = 76) {
   const k = size / 76, r = 30, c = 2 * Math.PI * r, on = Math.max(0, Math.min(1, v));
   const tick = best == null ? "" : (() => { const a = best * 2 * Math.PI - Math.PI / 2; return `<line x1="${38 + 24 * Math.cos(a)}" y1="${38 + 24 * Math.sin(a)}" x2="${38 + 37 * Math.cos(a)}" y2="${38 + 37 * Math.sin(a)}" stroke="var(--ink)" stroke-width="2.5"><title>Simple guessing would be right ${pct(best)}</title></line>`; })();
@@ -445,7 +436,7 @@ function hero() {
       <div class="scoreRow">${ring(s.hit_rate, best, 168)}<div class="scoreText">
         <div class="bignum">${s.right}<span> of ${s.n}</span></div><div class="sub">calls were right</div>
         <span class="verdict ${v[0]}">${v[1]}</span></div></div>
-      ${(s.weekly || []).length > 1 ? `<div class="trend"><div class="trendhead"><span class="eyebrow">Week by week</span>${info(`Share of calls right among the calls made each week. The dark line on each bar is what guessing one way (all "up" or all "down") would have scored that week. A faded bar is a week with only a day or two checked so far.${s.learning_split ? ` The picker started reweighting its rules on ${esc(shortDate(s.learning_split.since))}.` : ""}`)}</div>${weekBars(s)}</div>` : ""}`;
+      ${(st => st ? `<div class="trend"><div class="trendhead"><span class="eyebrow">Learned vs original rules</span>${info(lvoTip(st.L))}</div>${lvoNums(st.c)}${lvoChart(st.c, 90)}</div>` : "")(lvoState())}`;
   } else {
     left = `<div class="eyebrow">How our ${H[hz].tab.toLowerCase()} calls are doing</div><div class="headline">No results yet</div>
       <div class="sub">The first ${H[hz].tab.toLowerCase()} calls get checked after ${hz === "1d" ? "the next trading day" : "five trading days"}. ${D.chain.pending} calls are waiting.</div>`;
@@ -661,18 +652,16 @@ function scoreDetail() {
     ${mk("Vs. following the market", spct(s.follow_market == null ? null : s.hit_rate - s.follow_market), `guess each stock moves like the S&amp;P 500 just did: ${pct(s.follow_market, 1)}`, cls(s.follow_market == null ? null : s.hit_rate - s.follow_market))}
     ${mk("Size of moves", pct(s.avg_move_right, 1), `average move when right · ${pct(s.avg_move_wrong, 1)} when wrong`)}
   </div>
-  ${(s.weekly || []).length ? `<h4>Week by week</h4>${weekBars(s, 140, 12)}<div class="wkkey"><span><i style="height:10px;background:var(--accent);border-radius:3px"></i>Our calls</span><span><i style="border-top:2px solid var(--ink)"></i>Guessing one way that week</span></div>` : ""}
-  ${learnSplit(s)}
+  ${lvoDetail()}
   <h4>Running total</h4>
   ${lineChart(s.series, [{ key: "always_up", label: 'Always guessing "up"', color: "var(--faint)", dash: 1, w: 1.5 }, { key: "model", label: "Our calls", color: "var(--accent)", w: 2.5 }], { height: 200, base: 0.5, fmt: v => pct(v) })}
   ${s.confidence.length ? `<h4>Does higher confidence mean more often right?</h4>${s.confidence.map(c => hbar(c.bucket, c.hit_rate, `${c.n} calls`)).join("")}` : ""}`;
 }
-function learnSplit(s) {
-  const sp = s.learning_split; if (!sp || !sp.before || !sp.after) return "";
-  const c = ((D.learning || {}).horizons || {})[hz]; const cmp = c && c.compare;
-  const card = (label, x) => mk(label, pct(x.right / x.n, 1), `${x.right} of ${x.n} right · guessing one way ${pct(x.guess / x.n, 1)}`, cls(x.right / x.n - x.guess / x.n));
-  return `<h4>Before and since learning ${cmp && cmp.n ? info(`Since ${esc(shortDate(sp.since))} the reweighted rules changed ${cmp.changed} of ${cmp.n} checked calls. With the starting weights it would have been right ${cmp.start_right} times; it was right ${cmp.learned_right}. ${Math.abs(cmp.learned_right - cmp.start_right) <= 2 ? "So far the reweighting itself has made little difference; the rest is the market and the stocks picked." : `That's ${Math.abs(cmp.learned_right - cmp.start_right)} ${cmp.learned_right > cmp.start_right ? "more" : "fewer"} right calls from the reweighting.`}`) : ""}</h4>
-  <div class="mini">${card(`Before ${esc(shortDate(sp.since))}`, sp.before)}${card(`Since ${esc(shortDate(sp.since))}`, sp.after)}</div>`;
+function lvoDetail() {
+  const st = lvoState(); if (!st) return "";
+  const { L, c } = st;
+  return `<h4>Learned vs original rules ${info(lvoTip(L))}</h4>${lvoNums(c)}${lvoChart(c, 160)}
+  ${c.flips.length ? `<h4>Calls the learning changed</h4><div class="tablewrap"><table class="data"><tr><th>Called</th><th>Stock</th><th>Learned</th><th>Original</th><th>What happened</th></tr>${c.flips.map(f => `<tr><td>${esc(shortDate(f.as_of))}</td><td>${esc(f.ticker)}</td><td>${f.learned === "up" ? "Up" : "Down"}</td><td>${f.original === "up" ? "Up" : "Down"}</td><td class="${cls(f.actual_return)}">${spct(f.actual_return, 1)} · ${(f.actual_return > 0) === (f.learned === "up") ? "learned was right" : "original was right"}</td></tr>`).join("")}</table></div>` : ""}`;
 }
 function hbar(label, v, title, color = "var(--accent)") {
   return `<div class="hbar" title="${esc(title)}"><span>${esc(label)}</span><div class="track"><div class="fill" style="width:${(v * 100).toFixed(1)}%;background:${color}"></div></div><b>${pct(v)}</b></div>`;
