@@ -140,8 +140,8 @@ def _news(conn, ticker, f):
 
 
 def build(conn, ticker):
-    px = _series(conn, "SELECT date, open, close, volume FROM prices WHERE ticker=? ORDER BY date",
-                 ticker, ["open", "close", "volume"])
+    px = _series(conn, "SELECT date, open, high, low, close, volume FROM prices WHERE ticker=? "
+                       "ORDER BY date", ticker, ["open", "high", "low", "close", "volume"])
     if len(px) < 30:
         return pd.DataFrame()
     f = pd.DataFrame(index=px.index)
@@ -158,6 +158,14 @@ def build(conn, ticker):
     o = px["open"].where(px["open"] > 0)
     f["gap"] = o / c.shift(1) - 1
     f["after_open"] = c / o - 1
+    # How wild the stock has been: daily swings and count of 15%+ days, past 20 sessions,
+    # where it closed within the day's range (1 = at the high), and how far below its 20-day high
+    daily = c.pct_change()
+    f["vol20"] = daily.rolling(20, min_periods=10).std()
+    f["big_days20"] = (daily.abs() > 0.15).astype(float).rolling(20, min_periods=1).sum()
+    hi, lo = px["high"].where(px["high"] > 0), px["low"].where(px["low"] > 0)
+    f["close_in_range"] = ((c - lo) / (hi - lo)).where(hi > lo)
+    f["off_high20"] = 1 - c / hi.rolling(20, min_periods=5).max()
 
     # SEC filings (by filing date)
     fl = pd.read_sql_query("SELECT form, filed, items, insider_buy_shares b, insider_sell_shares s "

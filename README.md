@@ -80,6 +80,18 @@ reverse split, market tailwind/headwind, fear spike, shelf registration). Withou
 hand-set weights score 54.1% / 56.3% on the test year (up from 51.9% / 53.3%), and the picker
 makes far fewer "likely up" calls.
 
+## Big-move odds and long shots (`python -m tracker bigmove-fit`)
+
+In mid-December several stocks called "likely down" closed 15%+ higher the next day. On three
+years of history (217 stocks), the stocks that jump 15%+ are the same kind that crash 15%+:
+fresh runners, beaten-down names, cheap shares, heavy volume. Price data spots a coming big move
+well (AUC 0.79 next day) but barely tells which way, and runners usually still close lower, so
+the up/down calls are unchanged. Instead `tracker/bigmove.py` gives every pick its chance of a
+15%+ jump and of a 15%+ drop, locked with the call, and the page lists the three best "Long
+shots". Test year (Dec 2025 to Dec 2026): jump odds held up (said 12% -> 13%, 17% -> 17%; the
+top bucket overstated), while drops ran about twice the stated odds in that falling year.
+Live results show in "Big moves" under More details. Weights: `data/bigmove_weights.json`.
+
 ## Chatter-only picker (`/chatter/`)
 
 A second picker calls the same stocks using only what people say and look up: Reddit mentions

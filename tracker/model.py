@@ -126,7 +126,8 @@ SIGNAL_KEYS = ["close", "ret_1d", "ret_5d", "ret_20d", "dist_ma20", "rsi14", "vo
                "vix_chg_5d", "earnings_next_days", "earnings_move", "earnings_surprise",
                "news_count", "news_tone", "float_shares", "st_tagged", "st_bull_ratio",
                "shelf_365d", "borrow_fee", "borrow_avail", "gap", "after_open", "opt_call_volume",
-               "opt_put_volume", "opt_call_oi", "opt_put_oi", "sector_ret_5d", "sector_dist_ma20"]
+               "opt_put_volume", "opt_call_oi", "opt_put_oi", "sector_ret_5d", "sector_dist_ma20",
+               "vol20", "big_days20", "close_in_range", "off_high20"]
 
 
 def predict(s, horizon, weights=None):

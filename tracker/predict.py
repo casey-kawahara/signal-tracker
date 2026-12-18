@@ -5,7 +5,7 @@ from datetime import date, datetime, timezone
 
 import pandas as pd
 
-from . import config, db, learn, model, signals
+from . import bigmove, config, db, learn, model, signals
 
 log = logging.getLogger(__name__)
 
@@ -26,7 +26,9 @@ def make_predictions(conn, tickers=None, today=None, max_stale_days=5):
         if (today - date.fromisoformat(as_of)).days > max_stale_days:
             log.warning("%s data is stale (last %s); skipping", t, as_of)
             continue
-        snap = json.dumps(model.snapshot(s), sort_keys=True)
+        snap = model.snapshot(s)
+        snap.update(bigmove.odds(s))  # chance of a 15%+ jump / drop, locked with the call
+        snap = json.dumps(snap, sort_keys=True)
         for h in config.HORIZONS:
             if conn.execute("SELECT 1 FROM predictions WHERE as_of=? AND ticker=? AND horizon=?",
                             (as_of, t, h)).fetchone():
