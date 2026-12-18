@@ -110,6 +110,12 @@ h2 { align-items: center; }
 .hero > div { padding: 22px 24px; }
 .hero .hs { border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
 @media (max-width: 820px) { .hero .hs { border-right: 0; border-bottom: 1px solid var(--line); } }
+/* bottom row of the hero: learned vs original, numbers on the left, chart on the right, lined up with the row above */
+.hero > .hl { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; padding: 0; border-top: 1px solid var(--line); }
+.hero > .hl > div { padding: 20px 24px; }
+.hero > .hl .hlnums { border-right: 1px solid var(--line); display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+.hero > .hl .hlchart { display: flex; flex-direction: column; justify-content: center; }
+@media (max-width: 820px) { .hero > .hl .hlnums { border-right: 0; padding-bottom: 4px; } .hero > .hl .hlchart { padding-top: 8px; } }
 .eyebrow { font-size: 12px; color: var(--muted); font-weight: 650; text-transform: uppercase; letter-spacing: .05em; }
 .hero .scoreRow { display: flex; align-items: center; gap: 28px; flex: 1; padding: 6px 0; }
 .hero .scoreText { display: flex; flex-direction: column; gap: 6px; }
@@ -435,8 +441,7 @@ function hero() {
     left = `<div class="eyebrow">How our ${H[hz].tab.toLowerCase()} calls are doing</div>
       <div class="scoreRow">${ring(s.hit_rate, best, 168)}<div class="scoreText">
         <div class="bignum">${s.right}<span> of ${s.n}</span></div><div class="sub">calls were right</div>
-        <span class="verdict ${v[0]}">${v[1]}</span></div></div>
-      ${(st => st ? `<div class="trend"><div class="trendhead"><span class="eyebrow">Learned vs original rules</span>${info(lvoTip(st.L))}</div>${lvoNums(st.c)}${lvoChart(st.c, 90)}</div>` : "")(lvoState())}`;
+        <span class="verdict ${v[0]}">${v[1]}</span></div></div>`;
   } else {
     left = `<div class="eyebrow">How our ${H[hz].tab.toLowerCase()} calls are doing</div><div class="headline">No results yet</div>
       <div class="sub">The first ${H[hz].tab.toLowerCase()} calls get checked after ${hz === "1d" ? "the next trading day" : "five trading days"}. ${D.chain.pending} calls are waiting.</div>`;
@@ -449,7 +454,9 @@ function hero() {
   } else {
     right = `<div class="eyebrow">$1,000 following our picks vs the S&amp;P 500</div><div class="headline" style="color:var(--faint)">Starts once calls are checked</div>`;
   }
-  document.getElementById("hero").innerHTML = `<div class="hs">${left}</div><div>${right}</div>`;
+  const st = s.n ? lvoState() : null;
+  const lower = st ? `<div class="hl"><div class="hlnums"><div class="trendhead"><span class="eyebrow">Learned vs original rules</span>${info(lvoTip(st.L))}</div>${lvoNums(st.c)}</div><div class="hlchart">${lvoChart(st.c, 96)}</div></div>` : "";
+  document.getElementById("hero").innerHTML = `<div class="hs">${left}</div><div>${right}</div>${lower}`;
   const calls = D.today.filter(t => t.horizon === hz), ups = calls.filter(c => c.direction === "up").length, downs = calls.length - ups, hype = calls.filter(c => c.pump_flag).length;
   document.getElementById("summary").innerHTML = calls.length ? [
     `<span class="chipx"><b>${calls.length}</b> picks ${D.scanned && !D.simulation ? `from ${D.scanned.toLocaleString()} stocks` : D.simulation ? "on the last day" : "today"}</span>`,
