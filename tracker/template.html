@@ -183,6 +183,8 @@ h2.lvl3 { margin-top: 34px; font-size: 14px; color: var(--muted); }
 .rowcard .mid .why { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .rowcard .spark { height: 28px; }
 .rowcard .pill { font-size: 12px; padding: 2px 8px; }
+.odds { display: flex; gap: 2px 12px; flex-wrap: wrap; font-size: 13px; }
+.odds b { font-weight: 650; }
 @media (max-width: 420px) { .rowcard { grid-template-columns: 60px 1fr auto; } .rowcard .spark { display: none; } }
 .wrow { display: grid; grid-template-columns: minmax(150px, 1.3fr) 1.4fr 96px; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); }
 .wrow:last-child { border-bottom: 0; }
@@ -270,6 +272,9 @@ svg text { fill: var(--faint); font-size: 11px; }
 
   <h2 class="lvl2"><span>Runners-up</span><span class="info" tabindex="0" role="button" aria-label="More info"><span class="i">i</span><span class="infotip" role="tooltip" id="runnersSub"></span></span></h2>
   <div class="rows" id="runners"></div>
+
+  <h2 class="lvl2"><span>Long shots</span><span class="info" tabindex="0" role="button" aria-label="More info"><span class="i">i</span><span class="infotip" role="tooltip" id="shotsSub"></span></span></h2>
+  <div class="rows" id="shots"></div>
 
   <h2 class="lvl2"><span>Steer clear</span><span class="info" tabindex="0" role="button" aria-label="More info"><span class="i">i</span><span class="infotip" role="tooltip" id="avoidSub"></span></span></h2>
   <div class="rows" id="avoid"></div>
@@ -538,6 +543,7 @@ function pickCard(p, i) {
       <div class="stats">
         <div class="k"><div class="l">Chance of closing higher</div><div class="v up">${pct(p.prob_up)}</div><div class="c">a coin flip is 50%</div></div>
         <div class="k"><div class="l">Confidence</div><div class="v">${confWord(p.confidence)}</div><div class="c">how much the signals agree</div></div>
+        ${bigOdds(p) ? `<div class="k"><div class="l">Chance of a 15%+ jump</div><div class="v up">${oneIn(bigOdds(p).jump)}</div><div class="c">15%+ drop: ${oneIn(bigOdds(p).drop)}</div></div>` : ""}
         ${other ? `<div class="k"><div class="l">${H[other.horizon].tab}</div><div class="v ${other.direction}">${other.direction === "up" ? "▲ Up" : "▼ Down"}</div><div class="c">${confWord(other.confidence).toLowerCase()} confidence</div></div>` : ""}
         <div class="k"><div class="l">Past calls on ${esc(t)}</div><div class="v">${rec ? `${rec.right} of ${rec.n}` : "–"}</div><div class="c">${rec ? "right" : "none checked yet"}</div></div>
       </div>
@@ -588,6 +594,7 @@ function stockDetail(p) {
   return `<div class="mini">
       <div class="k"><div class="l">The call (${H[hz].tab.toLowerCase()})</div><div class="v ${p.direction}">${p.direction === "up" ? "▲ Up" : "▼ Down"}</div><div class="c">${pct(p.prob_up)} chance of closing higher</div></div>
       <div class="k"><div class="l">Confidence</div><div class="v">${confWord(p.confidence)}</div><div class="c">how strongly the signals agree</div></div>
+      ${bigOdds(p) ? `<div class="k"><div class="l">Chance of a 15%+ jump</div><div class="v up">${oneIn(bigOdds(p).jump)}</div><div class="c">15%+ drop: ${oneIn(bigOdds(p).drop)}</div></div>` : ""}
       ${other ? `<div class="k"><div class="l">${H[other.horizon].tab}</div><div class="v ${other.direction}">${other.direction === "up" ? "▲ Up" : "▼ Down"}</div><div class="c">${confWord(other.confidence).toLowerCase()} confidence</div></div>` : ""}
     </div>
     ${p.spark && p.spark.length > 1 ? `<h4>Price, last ${p.spark.length} trading days</h4>${spark(p.spark, p.direction === "up" ? "var(--up)" : "var(--down)").replace('class="spark"', 'class="spark" style="height:90px"').replace(/<circle[^>]*><\/svg>/, "</svg>")}` : ""}
@@ -610,7 +617,22 @@ function learnNote(r) {
   if (m <= 0.9) return ` <span class="sub">(counts less than it used to: it's been wrong more often than expected)</span>`;
   return "";
 }
+/* Chance of a 15%+ jump / drop by the target day (tracker/bigmove.py), locked with the call */
+function bigOdds(p) {
+  const sg = p.signals || {}, j = sg["jump_" + p.horizon], d = sg["drop_" + p.horizon];
+  return j == null || d == null ? null : { jump: j, drop: d };
+}
+const oneIn = x => x >= 0.5 ? pct(x) : `1 in ${Math.max(2, Math.round(1 / x))}`;
+const isLongShot = p => { const o = bigOdds(p); return !!o && o.jump >= ((D.bigmove || {}).long_shot || {})[p.horizon]; };
+function oddsLine(o) { return `<span class="odds"><span class="up">▲ 15%+ jump <b>${oneIn(o.jump)}</b></span><span class="down">▼ 15%+ drop <b>${oneIn(o.drop)}</b></span></span>`; }
 let visible = [];
+function shotcard(p, i) {
+  const o = bigOdds(p);
+  return `<button class="rowcard" data-i="${i}" aria-label="${esc(p.ticker)}: ${oneIn(o.jump)} chance of a 15% jump, ${oneIn(o.drop)} chance of a 15% drop. Open details">
+    <div><div class="tk">${esc(p.ticker)}</div><div class="sub" style="font-size:12px">$${(+p.base_close).toFixed(2)}</div></div>
+    <div class="mid">${oddsLine(o)}<div class="why">${esc((p.picked_why || [headline(p)])[0])}</div></div>
+    ${spark(p.spark, "var(--muted)")}<span style="color:var(--faint);font-size:18px">›</span></button>`;
+}
 function rowcard(p, i) {
   const up = p.direction === "up", d = p.picked_detail || {};
   return `<button class="rowcard" data-i="${i}" aria-label="${esc(p.ticker)}: likely ${p.direction}. Open details">
@@ -625,21 +647,28 @@ function cards() {
   const day = tgt ? longDate(tgt) : "the target day";
   const all = D.today.filter(p => p.horizon === hz).sort((a, b) => b.confidence - a.confidence || a.ticker.localeCompare(b.ticker));
   const ups = all.filter(p => p.direction === "up"), downs = all.filter(p => p.direction !== "up");
-  const pick = ups[0], rest = ups.slice(1);
-  visible = [...ups, ...downs];
+  const pick = ups[0];
+  const shots = all.filter(p => p !== pick && isLongShot(p)).sort((a, b) => bigOdds(b).jump - bigOdds(a).jump).slice(0, 3);
+  const rest = ups.slice(1).filter(p => !shots.includes(p)), clear = downs.filter(p => !shots.includes(p));
+  visible = [pick, ...rest, ...shots, ...clear].filter(Boolean);
+  const sh = document.getElementById("shots");
   document.getElementById("callsTitle").textContent = D.simulation ? "Our pick on the last practice day"
     : !tgt ? "Our pick" : hz === "1d" ? `${pick || !all.length ? "Our pick" : "No pick"} for ${day}` : `${pick || !all.length ? "Our pick" : "No pick"} for the week ending ${day}`;
-  if (!all.length) { f.innerHTML = `<div class="tile empty">No calls yet. They appear after the first morning run.</div>`; av.innerHTML = ru.innerHTML = ""; av.previousElementSibling.style.display = ru.previousElementSibling.style.display = "none"; document.getElementById("callsSub").textContent = ""; return; }
+  if (!all.length) { f.innerHTML = `<div class="tile empty">No calls yet. They appear after the first morning run.</div>`; av.innerHTML = ru.innerHTML = document.getElementById("shots").innerHTML = ""; document.getElementById("shots").previousElementSibling.style.display = "none"; av.previousElementSibling.style.display = ru.previousElementSibling.style.display = "none"; document.getElementById("callsSub").textContent = ""; return; }
   document.getElementById("callsSub").textContent = tgt
     ? `One stock a ${H[hz].noun}: the one most likely to close higher on ${day}, from prices at the ${longDate(D.latest_as_of)} close.`
     : `One stock a ${H[hz].noun}: the one most likely to close higher.`;
   f.innerHTML = pick ? pickCard(pick, 0)
     : `<div class="tile empty">Nothing looks likely to rise ${hz === "1d" ? "on" : "by"} ${esc(day)}. Sitting out is a fine call.</div>`;
-  ru.innerHTML = rest.map((p, i) => rowcard(p, i + 1)).join("");
+  const off = pick ? 1 : 0;
+  ru.innerHTML = rest.map((p, i) => rowcard(p, i + off)).join("");
   ru.previousElementSibling.style.display = rest.length ? "" : "none";
   document.getElementById("runnersSub").textContent = "Also leaning up, but with weaker signals than the pick. Tap any row for details.";
-  av.innerHTML = downs.map((p, i) => rowcard(p, ups.length + i)).join("");
-  av.previousElementSibling.style.display = downs.length ? "" : "none";
+  sh.innerHTML = shots.map((p, i) => shotcard(p, off + rest.length + i)).join("");
+  sh.previousElementSibling.style.display = shots.length ? "" : "none";
+  document.getElementById("shotsSub").textContent = `The picks with the best chance of closing 15%+ higher on ${day}, whatever the call. They are about as likely to drop 15%+, so treat them as small bets.`;
+  av.innerHTML = clear.map((p, i) => rowcard(p, off + rest.length + shots.length + i)).join("");
+  av.previousElementSibling.style.display = clear.length ? "" : "none";
   document.getElementById("avoidSub").textContent = `Likely to close lower on ${day}. Often hype spikes that tend to fade.`;
   document.querySelectorAll(".pick .more, .rowcard").forEach(b => b.onclick = () => {
     const p = visible[+b.dataset.i], d = p.picked_detail || {};
@@ -759,6 +788,20 @@ function learnDetail() {
     ${L.changes.length ? `<div class="tablewrap"><table class="data"><tr><th>Day</th><th>Signal</th><th>Before</th><th>After</th><th>Vs start</th></tr>${L.changes.map(x => `<tr><td>${esc(shortDate(x.date))}</td><td>${esc(ruleName(x.rule))}</td><td>${Math.abs(x.from).toFixed(3)}</td><td>${Math.abs(x.to).toFixed(3)}</td><td class="sub">${spct(x.to / x.start - 1, 0)}</td></tr>`).join("")}</table></div>`
       : `<p class="sub" style="margin:0">No changes yet. Weights recorded on ${L.days} day${L.days === 1 ? "" : "s"} so far; each new checked call can nudge them.</p>`}` + slow;
 }
+function bigDetail() {
+  const B = D.bigmove || {}, L = (B.live || {})[hz] || {}, T = B.test || {}, day = hz === "1d" ? "day" : "week";
+  const yd = x => x ? new Date(x + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }) : "–";
+  const ls = L.long_shots || {};
+  const cal = k => { const t = T[k]; return t ? `<tr><td>${k.startsWith("jump") ? "15%+ jump" : "15%+ drop"}</td><td>${pct(t.base_rate, 1)}</td>${t.buckets.filter(b => b.range[0] >= 0.05).map(b => `<td>${pct(b.predicted)} → <b>${pct(b.actual)}</b> <span class="sub">(${b.n.toLocaleString()})</span></td>`).join("")}</tr>` : ""; };
+  return `<div class="mini">
+      ${mk("15%+ jumps", L.n ? `${L.jumps}` : "–", L.n ? `expected ${L.expected_jumps} from the odds, over ${L.n} checked calls` : "none checked yet", "up")}
+      ${mk("15%+ drops", L.n ? `${L.drops}` : "–", L.n ? `expected ${L.expected_drops}` : "", "down")}
+      ${mk("Long shots", ls.n ? `${ls.jumps} of ${ls.n}` : "–", ls.n ? `jumped 15%+ · ${ls.drops} dropped 15%+` : "none checked yet")}
+    </div>
+    <p class="sub">Stocks that jump 15%+ in a ${day} are mostly the same kind that drop 15%+: fresh runners, beaten-down names, cheap shares, heavy trading. Our data can tell a big move is coming much better than chance, but not which way, so these odds never change a call.</p>
+    ${T["jump_" + hz] ? `<h4>Checked on a year the odds never saw (${esc(yd((B.test_years || [])[0]))} to ${esc(yd((B.test_years || [])[1]))})</h4>
+    <div class="tablewrap"><table class="data"><tr><th></th><th>Usual</th><th colspan="5">When we said → what happened (stock-days)</th></tr>${cal("jump_" + hz)}${cal("drop_" + hz)}</table></div>` : ""}`;
+}
 function howDetail() {
   const names = { yahoo_screener: "Stock scan", reddit_mentions: "Reddit mentions", reddit_tone: "Reddit tone", prices: "Prices", sec: "SEC filings", finra_short_volume: "Short selling", short_interest: "Short interest", google_trends: "Google searches" };
   const list = (D.sources || []).filter(s => names[s.step]);
@@ -783,6 +826,7 @@ function deeper() {
     { id: "learn", title: "How the picker is learning", fn: learnDetail },
     { id: "vs", title: "Vs. the S&P 500", fn: vsDetail, body: p && p.days ? `<div class="pair"><div class="ours">Our picks<b>${money(p.up)}</b></div><div>S&amp;P 500<b>${money(p.market)}</b></div><div>Every call<b style="color:var(--warn)">${money(p.both)}</b></div></div><div class="note">from $1,000 on ${esc(shortDate(p.start_date))}</div>` : `<div class="note">What $1,000 following the picks would be worth vs the index.</div>` },
     { id: "calls", title: "Every past call", fn: recentDetail, body: recent.length ? `<div class="strip">${recent.map(r => `<span class="${r.correct ? "r" : "w"}" title="${esc(r.ticker)} ${esc(shortDate(r.as_of))}"></span>`).join("")}</div><div class="note">Last ${recent.length} ${H[hz].tab.toLowerCase()} calls: green right, red wrong</div>` : `<div class="note">Each call, what happened, and whether it was right.</div>` },
+    { id: "big", title: "Big moves", fn: bigDetail },
     { id: "hype", title: "Hype warnings", fn: pumpsDetail, body: `<div class="big">${D.pumps.length}</div><div class="note">${done.length ? `${fell} of ${done.length} fell the week after` : "flagged so far"}</div>` },
     { id: "bt", title: "Testing on past data", fn: backtestDetail, body: bs ? `${hbar("Our rules", bs.hit_rate, "")}${hbar("Guessing", Math.max(bs.always_up, bs.always_down ?? 0), "", "var(--faint)")}<div class="note">${bs.n.toLocaleString()} practice calls, ${new Date(b.start).getFullYear()}–${new Date(b.end).getFullYear()}</div>` : `<div class="note">Not run yet.</div>` },
     { id: "how", title: "How this works", fn: howDetail, body: `<div class="note">How stocks are picked, how calls are made, and how they're kept honest.</div>${allSources ? `<div class="note"><b style="color:var(--ink)">${okSources} of ${allSources}</b> data sources working</div>` : ""}` },
@@ -792,6 +836,7 @@ function deeper() {
     learn: (() => { const st = learnState(); if (!st) return "Reweights each signal by its track record. Starts on the next run"; const n = st.up.length + st.down.length; return n ? `${st.up.length} signal${st.up.length === 1 ? "" : "s"} counting more, ${st.down.length} counting less, from ${st.L.learned_from} checked calls` : `Weights still at their starting points, ${st.L.learned_from} checked calls so far`; })(),
     vs: p && p.days ? `${money(p.up)} following the picks · ${money(p.market)} in the S&P 500 · ${money(p.both)} following every call` : "Once calls are checked",
     calls: recent.length ? `${D.recent.filter(r => r.horizon === hz).length} checked calls, each with what actually happened` : "Nothing checked yet",
+    big: (() => { const L = (((D.bigmove || {}).live || {})[hz]) || {}; return L.n ? `Expected ${L.expected_jumps} jumps of 15%+, got ${L.jumps} · expected ${L.expected_drops} drops, got ${L.drops}` : "How often picks jump or drop 15%+, vs the odds we gave"; })(),
     hype: `${D.pumps.length} flagged${done.length ? `, ${fell} of ${done.length} fell the week after` : ""}`,
     bt: bs ? `Rules right ${pct(bs.hit_rate)} vs ${pct(Math.max(bs.always_up, bs.always_down ?? 0))} guessing, over ${bs.n.toLocaleString()} practice calls` : "Not run yet",
     how: `How stocks are picked and calls are made${allSources ? ` · ${okSources} of ${allSources} data sources working` : ""}`,

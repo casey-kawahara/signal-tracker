@@ -420,3 +420,29 @@ def test_learned_vs_original_on_the_same_calls(tmp_path):
     assert [(d["date"], d["learned_rate"], d["original_rate"]) for d in r["series"]] == \
         [("2026-12-09", 1.0, 1.0), ("2026-12-10", 0.5, 1.0)]
     assert r["flips"][0]["ticker"] == "ZZZ" and r["flips"][0]["original"] == "up"
+
+
+def test_big_move_odds_fit_and_get_locked_with_the_call(conn, tmp_path, monkeypatch):
+    from tracker import bigmove
+    synthetic.prices(conn, ["BBB", "CCC"], n=420)
+    monkeypatch.setattr(bigmove, "PATH", tmp_path / "bigmove.json")
+    monkeypatch.setattr(bigmove, "TEST_DAYS", 100)
+    r = bigmove.run(conn)
+    assert r and set(r["weights"]) == set(bigmove.TARGETS)
+    assert len(r["weights"]["jump_1d"]["w"]) == len(bigmove.FEATURES)
+    _, s = signals.latest(conn, "AAA")
+    o = bigmove.odds(s)
+    assert set(o) == set(bigmove.TARGETS) and all(0 < v < 1 for v in o.values())
+    _lock_one(conn)
+    snap = json.loads(conn.execute("SELECT signals FROM predictions LIMIT 1").fetchone()[0])
+    assert snap["jump_1d"] == o["jump_1d"]  # the odds are locked with the call
+    assert bigmove.live_check(conn)["1d"]["n"] == 0  # nothing checked yet
+
+
+def test_big_move_features_flag_cheap_runners():
+    from tracker import bigmove
+    names = [f[0] for f in bigmove.FEATURES]
+    x = dict(zip(names, bigmove.features({"close": 1.5, "ret_1d": 0.3, "close_in_range": 0.9})))
+    assert x["cheap_runner"] == 1 and x["strong_close"] == 1 and x["faded"] == 0
+    x = dict(zip(names, bigmove.features({})))  # missing data stays neutral
+    assert x["cheap_runner"] == 0 and x["move"] == 0

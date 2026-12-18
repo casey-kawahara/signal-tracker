@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 import numpy as np
 import pandas as pd
 
-from . import config, db, learn
+from . import bigmove, config, db, learn, signals
 
 TEMPLATE = (config.ROOT / "tracker" / "template.html")
 
@@ -166,6 +166,12 @@ def build(conn):
     for r in today:  # latest headlines for the stock's detail view
         r["news"] = _rows(conn, "SELECT published, title, publisher, url, tone FROM news "
                                 "WHERE ticker=? ORDER BY published DESC LIMIT 4", (r["ticker"],))
+    for r in today:  # calls locked before the big-move odds existed: work them out for display
+        if r.get("signals") is not None and "jump_1d" not in r["signals"]:
+            f = signals.build(conn, r["ticker"])
+            d = pd.Timestamp(r["as_of"])
+            if d in f.index:
+                r["signals"].update(bigmove.odds(f.loc[d]))
     for r in today:  # last ~30 closes for the card sparkline
         r["spark"] = [round(x[0], 4) for x in conn.execute(
             "SELECT close FROM (SELECT date, close FROM prices WHERE ticker=? AND date<=? "
@@ -202,6 +208,9 @@ def build(conn):
         "chain": {"ok": ok, "count": count, "pending": pending},
         "runs": runs,
         "learning": learn.summary(conn),
+        "bigmove": {"long_shot": bigmove.LONG_SHOT, "live": bigmove.live_check(conn),
+                    "test": (bigmove.load() or {}).get("test_check"),
+                    "test_years": (bigmove.load() or {}).get("test")},
     }
     return data
 

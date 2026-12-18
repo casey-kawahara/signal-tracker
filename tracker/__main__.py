@@ -9,13 +9,14 @@
   verify    check that no locked prediction was changed
   chatter-backtest  load chatter history and test the chatter-only rules on the latest year
   fit       fit rule weights on older history and test them on the latest year
+  bigmove-fit  fit the odds of a 15%+ jump or drop (bigmove.py) and check them on the latest year
 """
 import argparse
 import logging
 import sys
 from datetime import date
 
-from . import backtest, chatter, config, db, fit, predict, report, scanner
+from . import backtest, bigmove, chatter, config, db, fit, predict, report, scanner
 from .sources import borrow, earnings, finra, news, options, prices, reddit, sec, stocktwits, trends
 
 log = logging.getLogger("tracker")
@@ -101,7 +102,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="tracker", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("command", choices=["daily", "collect", "predict", "resolve", "backtest",
-                                        "report", "verify", "fit", "chatter-backtest"])
+                                        "report", "verify", "fit", "bigmove-fit",
+                                        "chatter-backtest"])
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
     conn = db.connect()
@@ -132,6 +134,17 @@ def main(argv=None):
             print(f"{h}: hand-set {v['start']['hit_rate']:.1%}  fitted {v['fitted']['hit_rate']:.1%}  "
                   f"always-down {v['always_down']:.1%}  always-up {v['always_up']:.1%}  "
                   f"-> {'switch' if v['adopt'] else 'keep hand-set'}")
+        return 0
+    if cmd == "bigmove-fit":
+        r = bigmove.run(conn)
+        if not r:
+            print("Not enough history to fit")
+            return 1
+        print(f"Trained {r['train'][0]}..{r['train'][1]}, tested {r['test'][0]}..{r['test'][1]}, "
+              f"{r['stocks']} stocks")
+        for t, v in r["test_check"].items():
+            print(f"{t}: usual {v['base_rate']:.1%}, AUC {v['auc']}  " + "  ".join(
+                f"said {b['predicted']:.0%} -> {b['actual']:.0%} (n={b['n']})" for b in v["buckets"]))
         return 0
     if cmd == "chatter-backtest":
         print(f"imported {chatter.import_history(conn)} history rows")
