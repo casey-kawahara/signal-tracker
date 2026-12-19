@@ -1,0 +1,37 @@
+{
+ "ATER": {
+  "checked": "2026-12-19",
+  "file": "ATER.png",
+  "light": false
+ },
+ "CABO": {
+  "checked": "2026-12-19",
+  "file": "CABO.png",
+  "light": false
+ },
+ "ELDN": {
+  "checked": "2026-12-19",
+  "file": "ELDN.png",
+  "light": false
+ },
+ "PZG": {
+  "checked": "2026-12-19",
+  "file": "PZG.png",
+  "light": false
+ },
+ "SER": {
+  "checked": "2026-12-19",
+  "file": "SER.png",
+  "light": false
+ },
+ "TROO": {
+  "checked": "2026-12-19",
+  "file": "TROO.png",
+  "light": false
+ },
+ "WIMI": {
+  "checked": "2026-12-19",
+  "file": "WIMI.png",
+  "light": false
+ }
+}

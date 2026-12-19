@@ -446,3 +446,25 @@ def test_big_move_features_flag_cheap_runners():
     assert x["cheap_runner"] == 1 and x["strong_close"] == 1 and x["faded"] == 0
     x = dict(zip(names, bigmove.features({})))  # missing data stays neutral
     assert x["cheap_runner"] == 0 and x["move"] == 0
+
+
+def test_logo_cleanup_rejects_blanks_and_flags_white_logos():
+    import io
+    from PIL import Image
+    from tracker import logos
+
+    def png(color, size=(200, 200), draw=None):
+        im = Image.new("RGBA", size, color)
+        if draw:
+            im.paste(draw[0], draw[1])
+        b = io.BytesIO()
+        im.save(b, "PNG")
+        return b.getvalue()
+
+    assert logos._clean(b"not an image") is None
+    assert logos._clean(png((0, 0, 0, 0))) is None            # fully transparent
+    assert logos._clean(png((255, 255, 255, 255))) is None    # plain white square
+    data, light = logos._clean(png((0, 0, 0, 0), draw=((20, 60, 200, 255), (40, 40, 160, 160))))
+    assert not light and Image.open(io.BytesIO(data)).size == (120, 120)  # cropped to the logo
+    _, light = logos._clean(png((0, 0, 0, 0), draw=((255, 255, 255, 255), (40, 40, 160, 160))))
+    assert light                                               # white logo: page puts it on a dark tile
