@@ -1,11 +1,12 @@
 """Build the scorecard as one static HTML page (docs/index.html), served free by GitHub Pages."""
 import json
+import os
 from datetime import datetime, timezone
 
 import numpy as np
 import pandas as pd
 
-from . import bigmove, config, db, learn, signals
+from . import bigmove, config, db, learn, logos, signals
 
 TEMPLATE = (config.ROOT / "tracker" / "template.html")
 
@@ -220,6 +221,11 @@ def write(conn, out_dir=None, simulation=None):
     out_dir.mkdir(parents=True, exist_ok=True)
     data = build(conn)
     data["simulation"] = simulation
+    tickers = {r["ticker"] for r in data["today"]}
+    if not config.OFFLINE:
+        logos.ensure(tickers)
+    data["logos"] = logos.for_page(tickers)
+    data["logo_base"] = os.path.relpath(logos.DIR, out_dir).replace(os.sep, "/") + "/"
     blob = json.dumps(data, default=str).replace("</", "<\\/")
     html = TEMPLATE.read_text().replace("/*__DATA__*/null", blob)
     (out_dir / "index.html").write_text(html)

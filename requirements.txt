@@ -3,3 +3,4 @@ pandas>=2.0
 numpy>=1.26
 requests>=2.31
 pytrends>=4.9
+Pillow>=10.0

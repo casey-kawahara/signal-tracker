@@ -140,7 +140,7 @@
   }
  ],
  "scanned": 492,
- "generated_at": "2026-12-18T17:49:26+00:00",
+ "generated_at": "2026-12-19T05:43:09+00:00",
  "watchlist": [
   "SNDL",
   "BBAI",
@@ -11849,5 +11849,36 @@
    "2026-12-17"
   ]
  },
- "simulation": null
+ "simulation": null,
+ "logos": {
+  "ATER": {
+   "file": "ATER.png",
+   "light": false
+  },
+  "ELDN": {
+   "file": "ELDN.png",
+   "light": false
+  },
+  "WIMI": {
+   "file": "WIMI.png",
+   "light": false
+  },
+  "PZG": {
+   "file": "PZG.png",
+   "light": false
+  },
+  "CABO": {
+   "file": "CABO.png",
+   "light": false
+  },
+  "TROO": {
+   "file": "TROO.png",
+   "light": false
+  },
+  "SER": {
+   "file": "SER.png",
+   "light": false
+  }
+ },
+ "logo_base": "logos/"
 }
