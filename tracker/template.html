@@ -312,9 +312,12 @@ button, input, select { font-family: inherit; }
 
 <script>
 const D = /*__DATA__*/null;
-const H = { "1d": { tab: "Next day", noun: "day" }, "1w": { tab: "Next week", noun: "week" } };
+// "Next week" is hidden for now (Casey, Dec 2026). The daily run still records one-week calls.
+// To bring the tab back, restore the "1w" entry below.
+const H = { "1d": { tab: "Next day", noun: "day" } /* , "1w": { tab: "Next week", noun: "week" } */ };
 let hz = "1d";
 try { hz = localStorage.getItem("hz") || "1d"; } catch (e) {}
+if (!H[hz]) hz = "1d";
 const dlg = document.getElementById("dlg");
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 
@@ -550,7 +553,7 @@ function card(p, i) {
 }
 function pickCard(p, i) {
   const sg = p.signals || {}, d = p.picked_detail || {};
-  const t = p.ticker, other = D.today.find(x => x.ticker === t && x.horizon !== hz);
+  const t = p.ticker, other = D.today.find(x => x.ticker === t && x.horizon !== hz && H[x.horizon]);
   const rec = (D.live[hz] && D.live[hz].per_ticker || {})[t];
   const rs = p.reasons || [], w = r => r.weight || r.start_weight;
   const li = (r, c) => `<li class="${c}">${esc(PLAIN[r.rule] || r.why)}</li>`;
@@ -616,7 +619,7 @@ function facts(sg) {
   return `<div class="factgroups">${titles.filter(([g]) => G[g]).map(([g, t]) => `<section class="factgroup"><h5>${t}</h5><table class="facts">${G[g].join("")}</table></section>`).join("")}</div>`;
 }
 function stockDetail(p) {
-  const t = p.ticker, other = D.today.find(x => x.ticker === t && x.horizon !== hz);
+  const t = p.ticker, other = D.today.find(x => x.ticker === t && x.horizon !== hz && H[x.horizon]);
   const rec = (D.live[hz] && D.live[hz].per_ticker || {})[t];
   const past = D.recent.filter(r => r.ticker === t && r.horizon === hz).slice(0, 20).reverse();
   const reasons = (p.reasons || []).map(r => `<li class="${(r.weight || r.start_weight) > 0 ? "pos" : "neg"}">${esc(PLAIN[r.rule] || r.why)}${learnNote(r)}</li>`).join("");
