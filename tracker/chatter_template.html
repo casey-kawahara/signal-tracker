@@ -82,7 +82,8 @@ button, input, select { font-family: inherit; }
 <script>
 const D = /*__DATA__*/null;
 let hz = "1d";
-const TAB = { "1d": "Next day", "1w": "Next week" };
+// "Next week" hidden for now (Dec 2026); restore the "1w" entry to bring it back.
+const TAB = { "1d": "Next day" /* , "1w": "Next week" */ };
 const pct = v => v == null ? "–" : Math.round(v * 100) + "%";
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const day = s => s ? new Date(s + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }) : "";
