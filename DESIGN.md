@@ -13,5 +13,5 @@ Rules for `tracker/template.html` (the live page and the practice page). Follow 
 
 ## Fonts
 
-- Text uses **IBM Plex Sans**; prices, percents, tickers and other numbers use **IBM Plex Mono**, so figures line up like a trading screen. Both load from Google Fonts, with system fonts as the fallback.
-- When adding a new number style, add its selector to the Plex Mono rule at the end of the `<style>` block.
+- All text uses **Space Grotesk**, loaded from Google Fonts with system fonts as the fallback. Prices, percents, tickers and other numbers use even-width digits so figures line up.
+- When adding a new number style, add its selector to the tabular-number rule at the end of the `<style>` block.
