@@ -92,6 +92,8 @@ const NAMES = { search_spike: "Search spike", search_fading: "Search fading", re
 
 function tabs() {
   const el = document.getElementById("tabs");
+  // With only one time frame (Next week is hidden), there is nothing to switch, so hide the tab bar.
+  el.style.display = Object.keys(TAB).length < 2 ? "none" : "";
   el.innerHTML = Object.keys(TAB).map(h => `<button class="${h === hz ? "on" : ""}" data-h="${h}">${TAB[h]}</button>`).join("");
   el.querySelectorAll("button").forEach(b => b.onclick = () => { hz = b.dataset.h; render(); });
 }

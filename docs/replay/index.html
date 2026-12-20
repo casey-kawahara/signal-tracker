@@ -432,6 +432,8 @@ function wireCharts(root) {
 /* ---------- header + KPI tiles ---------- */
 function tabs() {
   const t = document.getElementById("htabs");
+  // With only one time frame (Next week is hidden), there is nothing to switch, so hide the tab bar.
+  t.style.display = Object.keys(H).length < 2 ? "none" : "";
   t.innerHTML = Object.entries(H).map(([k, v]) => `<button role="tab" aria-selected="${k === hz}" data-h="${k}" class="${k === hz ? "on" : ""}">${v.tab}${targetOf(k) ? ` <span class="tabdate">· ${esc(shortDate(targetOf(k)))}</span>` : ""}</button>`).join("");
   t.querySelectorAll("button").forEach(b => b.onclick = () => { hz = b.dataset.h; try { localStorage.setItem("hz", hz); } catch (e) {} render(); });
 }
