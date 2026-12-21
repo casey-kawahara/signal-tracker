@@ -9,9 +9,44 @@
   "file": "CABO.png",
   "light": false
  },
+ "CARS": {
+  "checked": "2026-12-21",
+  "file": "CARS.png",
+  "light": false
+ },
+ "CSBR": {
+  "checked": "2026-12-21",
+  "file": "CSBR.png",
+  "light": false
+ },
+ "DGNX": {
+  "checked": "2026-12-21",
+  "file": "DGNX.png",
+  "light": true
+ },
+ "DH": {
+  "checked": "2026-12-21",
+  "file": "DH.png",
+  "light": false
+ },
+ "DXLG": {
+  "checked": "2026-12-21",
+  "file": "DXLG.png",
+  "light": false
+ },
  "ELDN": {
   "checked": "2026-12-19",
   "file": "ELDN.png",
+  "light": false
+ },
+ "HEPS": {
+  "checked": "2026-12-21",
+  "file": "HEPS.png",
+  "light": false
+ },
+ "PETS": {
+  "checked": "2026-12-21",
+  "file": "PETS.png",
   "light": false
  },
  "PZG": {
@@ -29,9 +64,19 @@
   "file": "TROO.png",
   "light": false
  },
+ "TVGN": {
+  "checked": "2026-12-21",
+  "file": "TVGN.png",
+  "light": false
+ },
  "WIMI": {
   "checked": "2026-12-19",
   "file": "WIMI.png",
+  "light": false
+ },
+ "XRX": {
+  "checked": "2026-12-21",
+  "file": "XRX.png",
   "light": false
  }
 }
