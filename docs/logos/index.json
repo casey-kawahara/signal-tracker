@@ -1,4 +1,9 @@
 {
+ "AIOT": {
+  "checked": "2026-12-22",
+  "file": "AIOT.png",
+  "light": false
+ },
  "ATER": {
   "checked": "2026-12-19",
   "file": "ATER.png",
@@ -14,9 +19,19 @@
   "file": "CARS.png",
   "light": false
  },
+ "CPHI": {
+  "checked": "2026-12-22",
+  "file": "CPHI.png",
+  "light": false
+ },
  "CSBR": {
   "checked": "2026-12-21",
   "file": "CSBR.png",
+  "light": false
+ },
+ "DAVA": {
+  "checked": "2026-12-22",
+  "file": "DAVA.png",
   "light": false
  },
  "DGNX": {
@@ -39,9 +54,19 @@
   "file": "ELDN.png",
   "light": false
  },
+ "ENRD": {
+  "checked": "2026-12-22",
+  "file": "ENRD.png",
+  "light": false
+ },
  "HEPS": {
   "checked": "2026-12-21",
   "file": "HEPS.png",
+  "light": false
+ },
+ "KLXE": {
+  "checked": "2026-12-22",
+  "file": "KLXE.png",
   "light": false
  },
  "PETS": {
@@ -59,6 +84,21 @@
   "file": "SER.png",
   "light": false
  },
+ "SIF": {
+  "checked": "2026-12-22",
+  "file": "SIF.png",
+  "light": false
+ },
+ "SOC": {
+  "checked": "2026-12-22",
+  "file": "SOC.png",
+  "light": true
+ },
+ "SRFM": {
+  "checked": "2026-12-22",
+  "file": "SRFM.png",
+  "light": true
+ },
  "TROO": {
   "checked": "2026-12-19",
   "file": "TROO.png",
@@ -72,6 +112,11 @@
  "WIMI": {
   "checked": "2026-12-19",
   "file": "WIMI.png",
+  "light": false
+ },
+ "WYY": {
+  "checked": "2026-12-22",
+  "file": "WYY.png",
   "light": false
  },
  "XRX": {
