@@ -1,33 +1,33 @@
 {
  "horizons": {
   "1d": {
-   "n": 80,
-   "right": 49,
-   "always_down": 49,
+   "n": 90,
+   "right": 56,
+   "always_down": 56,
    "buy_calls": 0,
    "buy_right": 0,
    "vs_main": {
-    "n": 80,
-    "chatter_right": 49,
-    "main_right": 50
+    "n": 90,
+    "chatter_right": 56,
+    "main_right": 55
    }
   },
   "1w": {
-   "n": 40,
-   "right": 25,
-   "always_down": 25,
+   "n": 50,
+   "right": 30,
+   "always_down": 30,
    "buy_calls": 0,
    "buy_right": 0,
    "vs_main": {
-    "n": 40,
-    "chatter_right": 25,
-    "main_right": 23
+    "n": 50,
+    "chatter_right": 30,
+    "main_right": 30
    }
   }
  },
  "latest": [
   {
-   "ticker": "AIOT",
+   "ticker": "AIIO",
    "horizon": "1d",
    "direction": "down",
    "prob_up": 0.4875,
@@ -35,15 +35,15 @@
     "buzz_jump": null,
     "buzz_mentions": null,
     "buzz_rank": null,
-    "st_bull_ratio": 0.33333,
-    "st_messages": 13.0,
-    "st_tagged": 3.0,
-    "trends_z": -0.35355
+    "st_bull_ratio": 1.0,
+    "st_messages": 27.0,
+    "st_tagged": 8.0,
+    "trends_z": 0.73256
    },
    "reasons": []
   },
   {
-   "ticker": "AIOT",
+   "ticker": "AIIO",
    "horizon": "1w",
    "direction": "down",
    "prob_up": 0.4875,
@@ -51,103 +51,15 @@
     "buzz_jump": null,
     "buzz_mentions": null,
     "buzz_rank": null,
-    "st_bull_ratio": 0.33333,
-    "st_messages": 13.0,
-    "st_tagged": 3.0,
-    "trends_z": -0.35355
+    "st_bull_ratio": 1.0,
+    "st_messages": 27.0,
+    "st_tagged": 8.0,
+    "trends_z": 0.73256
    },
    "reasons": []
   },
   {
-   "ticker": "CPHI",
-   "horizon": "1d",
-   "direction": "down",
-   "prob_up": 0.4502,
-   "signals": {
-    "buzz_jump": null,
-    "buzz_mentions": null,
-    "buzz_rank": null,
-    "st_bull_ratio": 0.89286,
-    "st_messages": 30.0,
-    "st_tagged": 28.0,
-    "trends_z": null
-   },
-   "reasons": [
-    {
-     "rule": "crowd_euphoric",
-     "why": "Over 85% of tagged StockTwits posts are bullish",
-     "weight": -0.15
-    }
-   ]
-  },
-  {
-   "ticker": "CPHI",
-   "horizon": "1w",
-   "direction": "down",
-   "prob_up": 0.4378,
-   "signals": {
-    "buzz_jump": null,
-    "buzz_mentions": null,
-    "buzz_rank": null,
-    "st_bull_ratio": 0.89286,
-    "st_messages": 30.0,
-    "st_tagged": 28.0,
-    "trends_z": null
-   },
-   "reasons": [
-    {
-     "rule": "crowd_euphoric",
-     "why": "Over 85% of tagged StockTwits posts are bullish",
-     "weight": -0.2
-    }
-   ]
-  },
-  {
-   "ticker": "DAVA",
-   "horizon": "1d",
-   "direction": "down",
-   "prob_up": 0.4502,
-   "signals": {
-    "buzz_jump": null,
-    "buzz_mentions": null,
-    "buzz_rank": null,
-    "st_bull_ratio": 1.0,
-    "st_messages": 30.0,
-    "st_tagged": 11.0,
-    "trends_z": 0.58303
-   },
-   "reasons": [
-    {
-     "rule": "crowd_euphoric",
-     "why": "Over 85% of tagged StockTwits posts are bullish",
-     "weight": -0.15
-    }
-   ]
-  },
-  {
-   "ticker": "DAVA",
-   "horizon": "1w",
-   "direction": "down",
-   "prob_up": 0.4378,
-   "signals": {
-    "buzz_jump": null,
-    "buzz_mentions": null,
-    "buzz_rank": null,
-    "st_bull_ratio": 1.0,
-    "st_messages": 30.0,
-    "st_tagged": 11.0,
-    "trends_z": 0.58303
-   },
-   "reasons": [
-    {
-     "rule": "crowd_euphoric",
-     "why": "Over 85% of tagged StockTwits posts are bullish",
-     "weight": -0.2
-    }
-   ]
-  },
-  {
-   "ticker": "ENRD",
+   "ticker": "ARBE",
    "horizon": "1d",
    "direction": "down",
    "prob_up": 0.47,
@@ -155,10 +67,10 @@
     "buzz_jump": null,
     "buzz_mentions": null,
     "buzz_rank": null,
-    "st_bull_ratio": 0.66667,
-    "st_messages": 16.0,
-    "st_tagged": 12.0,
-    "trends_z": 4.46649
+    "st_bull_ratio": 0.82353,
+    "st_messages": 30.0,
+    "st_tagged": 17.0,
+    "trends_z": 5.72756
    },
    "reasons": [
     {
@@ -169,7 +81,7 @@
    ]
   },
   {
-   "ticker": "ENRD",
+   "ticker": "ARBE",
    "horizon": "1w",
    "direction": "down",
    "prob_up": 0.4875,
@@ -177,177 +89,15 @@
     "buzz_jump": null,
     "buzz_mentions": null,
     "buzz_rank": null,
-    "st_bull_ratio": 0.66667,
-    "st_messages": 16.0,
-    "st_tagged": 12.0,
-    "trends_z": 4.46649
+    "st_bull_ratio": 0.82353,
+    "st_messages": 30.0,
+    "st_tagged": 17.0,
+    "trends_z": 5.72756
    },
    "reasons": []
   },
   {
-   "ticker": "KLXE",
-   "horizon": "1d",
-   "direction": "down",
-   "prob_up": 0.4502,
-   "signals": {
-    "buzz_jump": null,
-    "buzz_mentions": null,
-    "buzz_rank": null,
-    "st_bull_ratio": 1.0,
-    "st_messages": 27.0,
-    "st_tagged": 10.0,
-    "trends_z": null
-   },
-   "reasons": [
-    {
-     "rule": "crowd_euphoric",
-     "why": "Over 85% of tagged StockTwits posts are bullish",
-     "weight": -0.15
-    }
-   ]
-  },
-  {
-   "ticker": "KLXE",
-   "horizon": "1w",
-   "direction": "down",
-   "prob_up": 0.4378,
-   "signals": {
-    "buzz_jump": null,
-    "buzz_mentions": null,
-    "buzz_rank": null,
-    "st_bull_ratio": 1.0,
-    "st_messages": 27.0,
-    "st_tagged": 10.0,
-    "trends_z": null
-   },
-   "reasons": [
-    {
-     "rule": "crowd_euphoric",
-     "why": "Over 85% of tagged StockTwits posts are bullish",
-     "weight": -0.2
-    }
-   ]
-  },
-  {
-   "ticker": "SIF",
-   "horizon": "1d",
-   "direction": "down",
-   "prob_up": 0.4875,
-   "signals": {
-    "buzz_jump": null,
-    "buzz_mentions": null,
-    "buzz_rank": null,
-    "st_bull_ratio": 1.0,
-    "st_messages": 30.0,
-    "st_tagged": 9.0,
-    "trends_z": null
-   },
-   "reasons": []
-  },
-  {
-   "ticker": "SIF",
-   "horizon": "1w",
-   "direction": "down",
-   "prob_up": 0.4875,
-   "signals": {
-    "buzz_jump": null,
-    "buzz_mentions": null,
-    "buzz_rank": null,
-    "st_bull_ratio": 1.0,
-    "st_messages": 30.0,
-    "st_tagged": 9.0,
-    "trends_z": null
-   },
-   "reasons": []
-  },
-  {
-   "ticker": "SOC",
-   "horizon": "1d",
-   "direction": "down",
-   "prob_up": 0.4875,
-   "signals": {
-    "buzz_jump": 5.0,
-    "buzz_mentions": 4.0,
-    "buzz_rank": 85.0,
-    "st_bull_ratio": 0.83333,
-    "st_messages": 30.0,
-    "st_tagged": 12.0,
-    "trends_z": 0.78801
-   },
-   "reasons": []
-  },
-  {
-   "ticker": "SOC",
-   "horizon": "1w",
-   "direction": "down",
-   "prob_up": 0.4875,
-   "signals": {
-    "buzz_jump": 5.0,
-    "buzz_mentions": 4.0,
-    "buzz_rank": 85.0,
-    "st_bull_ratio": 0.83333,
-    "st_messages": 30.0,
-    "st_tagged": 12.0,
-    "trends_z": 0.78801
-   },
-   "reasons": []
-  },
-  {
-   "ticker": "SRFM",
-   "horizon": "1d",
-   "direction": "down",
-   "prob_up": 0.4639,
-   "signals": {
-    "buzz_jump": null,
-    "buzz_mentions": null,
-    "buzz_rank": null,
-    "st_bull_ratio": 1.0,
-    "st_messages": 30.0,
-    "st_tagged": 16.0,
-    "trends_z": -1.25499
-   },
-   "reasons": [
-    {
-     "rule": "search_fading",
-     "why": "Google searches for the stock are below their recent level",
-     "weight": 0.0553
-    },
-    {
-     "rule": "crowd_euphoric",
-     "why": "Over 85% of tagged StockTwits posts are bullish",
-     "weight": -0.15
-    }
-   ]
-  },
-  {
-   "ticker": "SRFM",
-   "horizon": "1w",
-   "direction": "down",
-   "prob_up": 0.4811,
-   "signals": {
-    "buzz_jump": null,
-    "buzz_mentions": null,
-    "buzz_rank": null,
-    "st_bull_ratio": 1.0,
-    "st_messages": 30.0,
-    "st_tagged": 16.0,
-    "trends_z": -1.25499
-   },
-   "reasons": [
-    {
-     "rule": "search_fading",
-     "why": "Google searches for the stock are below their recent level",
-     "weight": 0.1743
-    },
-    {
-     "rule": "crowd_euphoric",
-     "why": "Over 85% of tagged StockTwits posts are bullish",
-     "weight": -0.2
-    }
-   ]
-  },
-  {
-   "ticker": "WYY",
+   "ticker": "CRML",
    "horizon": "1d",
    "direction": "down",
    "prob_up": 0.47,
@@ -355,10 +105,10 @@
     "buzz_jump": null,
     "buzz_mentions": null,
     "buzz_rank": null,
-    "st_bull_ratio": 0.5,
+    "st_bull_ratio": 0.83333,
     "st_messages": 30.0,
     "st_tagged": 12.0,
-    "trends_z": 3.06007
+    "trends_z": 2.51827
    },
    "reasons": [
     {
@@ -369,7 +119,7 @@
    ]
   },
   {
-   "ticker": "WYY",
+   "ticker": "CRML",
    "horizon": "1w",
    "direction": "down",
    "prob_up": 0.4875,
@@ -377,37 +127,32 @@
     "buzz_jump": null,
     "buzz_mentions": null,
     "buzz_rank": null,
-    "st_bull_ratio": 0.5,
+    "st_bull_ratio": 0.83333,
     "st_messages": 30.0,
     "st_tagged": 12.0,
-    "trends_z": 3.06007
+    "trends_z": 2.51827
    },
    "reasons": []
   },
   {
-   "ticker": "XRX",
+   "ticker": "GPRO",
    "horizon": "1d",
    "direction": "down",
-   "prob_up": 0.3775,
+   "prob_up": 0.4329,
    "signals": {
-    "buzz_jump": 3.58333,
-    "buzz_mentions": 42.0,
-    "buzz_rank": 9.0,
+    "buzz_jump": 3.5,
+    "buzz_mentions": 6.0,
+    "buzz_rank": 48.0,
     "st_bull_ratio": 1.0,
     "st_messages": 30.0,
-    "st_tagged": 19.0,
-    "trends_z": -0.15263
+    "st_tagged": 22.0,
+    "trends_z": 2.822
    },
    "reasons": [
     {
-     "rule": "reddit_spike",
-     "why": "Reddit mentions jumped more than 3x from the day before",
-     "weight": -0.2
-    },
-    {
-     "rule": "reddit_crowded",
-     "why": "One of the 20 most-mentioned stocks on Reddit",
-     "weight": -0.1
+     "rule": "search_spike",
+     "why": "Google searches for the stock jumped well above their recent level",
+     "weight": -0.0701
     },
     {
      "rule": "crowd_euphoric",
@@ -417,36 +162,242 @@
    ]
   },
   {
-   "ticker": "XRX",
+   "ticker": "GPRO",
    "horizon": "1w",
    "direction": "down",
-   "prob_up": 0.3318,
+   "prob_up": 0.4378,
    "signals": {
-    "buzz_jump": 3.58333,
-    "buzz_mentions": 42.0,
-    "buzz_rank": 9.0,
+    "buzz_jump": 3.5,
+    "buzz_mentions": 6.0,
+    "buzz_rank": 48.0,
     "st_bull_ratio": 1.0,
     "st_messages": 30.0,
-    "st_tagged": 19.0,
-    "trends_z": -0.15263
+    "st_tagged": 22.0,
+    "trends_z": 2.822
    },
    "reasons": [
-    {
-     "rule": "reddit_spike",
-     "why": "Reddit mentions jumped more than 3x from the day before",
-     "weight": -0.3
-    },
-    {
-     "rule": "reddit_crowded",
-     "why": "One of the 20 most-mentioned stocks on Reddit",
-     "weight": -0.15
-    },
     {
      "rule": "crowd_euphoric",
      "why": "Over 85% of tagged StockTwits posts are bullish",
      "weight": -0.2
     }
    ]
+  },
+  {
+   "ticker": "GRSD",
+   "horizon": "1d",
+   "direction": "down",
+   "prob_up": 0.4875,
+   "signals": {
+    "buzz_jump": null,
+    "buzz_mentions": null,
+    "buzz_rank": null,
+    "st_bull_ratio": 1.0,
+    "st_messages": 25.0,
+    "st_tagged": 9.0,
+    "trends_z": null
+   },
+   "reasons": []
+  },
+  {
+   "ticker": "GRSD",
+   "horizon": "1w",
+   "direction": "down",
+   "prob_up": 0.4875,
+   "signals": {
+    "buzz_jump": null,
+    "buzz_mentions": null,
+    "buzz_rank": null,
+    "st_bull_ratio": 1.0,
+    "st_messages": 25.0,
+    "st_tagged": 9.0,
+    "trends_z": null
+   },
+   "reasons": []
+  },
+  {
+   "ticker": "LXEH",
+   "horizon": "1d",
+   "direction": "down",
+   "prob_up": 0.4875,
+   "signals": {
+    "buzz_jump": null,
+    "buzz_mentions": null,
+    "buzz_rank": null,
+    "st_bull_ratio": null,
+    "st_messages": 1.0,
+    "st_tagged": 0.0,
+    "trends_z": null
+   },
+   "reasons": []
+  },
+  {
+   "ticker": "LXEH",
+   "horizon": "1w",
+   "direction": "down",
+   "prob_up": 0.4875,
+   "signals": {
+    "buzz_jump": null,
+    "buzz_mentions": null,
+    "buzz_rank": null,
+    "st_bull_ratio": null,
+    "st_messages": 1.0,
+    "st_tagged": 0.0,
+    "trends_z": null
+   },
+   "reasons": []
+  },
+  {
+   "ticker": "MNOV",
+   "horizon": "1d",
+   "direction": "down",
+   "prob_up": 0.4502,
+   "signals": {
+    "buzz_jump": null,
+    "buzz_mentions": null,
+    "buzz_rank": null,
+    "st_bull_ratio": 0.85714,
+    "st_messages": 30.0,
+    "st_tagged": 14.0,
+    "trends_z": null
+   },
+   "reasons": [
+    {
+     "rule": "crowd_euphoric",
+     "why": "Over 85% of tagged StockTwits posts are bullish",
+     "weight": -0.15
+    }
+   ]
+  },
+  {
+   "ticker": "MNOV",
+   "horizon": "1w",
+   "direction": "down",
+   "prob_up": 0.4378,
+   "signals": {
+    "buzz_jump": null,
+    "buzz_mentions": null,
+    "buzz_rank": null,
+    "st_bull_ratio": 0.85714,
+    "st_messages": 30.0,
+    "st_tagged": 14.0,
+    "trends_z": null
+   },
+   "reasons": [
+    {
+     "rule": "crowd_euphoric",
+     "why": "Over 85% of tagged StockTwits posts are bullish",
+     "weight": -0.2
+    }
+   ]
+  },
+  {
+   "ticker": "NUAI",
+   "horizon": "1d",
+   "direction": "down",
+   "prob_up": 0.4502,
+   "signals": {
+    "buzz_jump": 3.5,
+    "buzz_mentions": 6.0,
+    "buzz_rank": 54.0,
+    "st_bull_ratio": 1.0,
+    "st_messages": 30.0,
+    "st_tagged": 15.0,
+    "trends_z": 0.49246
+   },
+   "reasons": [
+    {
+     "rule": "crowd_euphoric",
+     "why": "Over 85% of tagged StockTwits posts are bullish",
+     "weight": -0.15
+    }
+   ]
+  },
+  {
+   "ticker": "NUAI",
+   "horizon": "1w",
+   "direction": "down",
+   "prob_up": 0.4378,
+   "signals": {
+    "buzz_jump": 3.5,
+    "buzz_mentions": 6.0,
+    "buzz_rank": 54.0,
+    "st_bull_ratio": 1.0,
+    "st_messages": 30.0,
+    "st_tagged": 15.0,
+    "trends_z": 0.49246
+   },
+   "reasons": [
+    {
+     "rule": "crowd_euphoric",
+     "why": "Over 85% of tagged StockTwits posts are bullish",
+     "weight": -0.2
+    }
+   ]
+  },
+  {
+   "ticker": "TONX",
+   "horizon": "1d",
+   "direction": "down",
+   "prob_up": 0.4875,
+   "signals": {
+    "buzz_jump": null,
+    "buzz_mentions": null,
+    "buzz_rank": null,
+    "st_bull_ratio": 0.0,
+    "st_messages": 7.0,
+    "st_tagged": 2.0,
+    "trends_z": null
+   },
+   "reasons": []
+  },
+  {
+   "ticker": "TONX",
+   "horizon": "1w",
+   "direction": "down",
+   "prob_up": 0.4875,
+   "signals": {
+    "buzz_jump": null,
+    "buzz_mentions": null,
+    "buzz_rank": null,
+    "st_bull_ratio": 0.0,
+    "st_messages": 7.0,
+    "st_tagged": 2.0,
+    "trends_z": null
+   },
+   "reasons": []
+  },
+  {
+   "ticker": "UP",
+   "horizon": "1d",
+   "direction": "down",
+   "prob_up": 0.4875,
+   "signals": {
+    "buzz_jump": 4.5,
+    "buzz_mentions": 8.0,
+    "buzz_rank": 37.0,
+    "st_bull_ratio": 1.0,
+    "st_messages": 12.0,
+    "st_tagged": 3.0,
+    "trends_z": -0.67079
+   },
+   "reasons": []
+  },
+  {
+   "ticker": "UP",
+   "horizon": "1w",
+   "direction": "down",
+   "prob_up": 0.4875,
+   "signals": {
+    "buzz_jump": 4.5,
+    "buzz_mentions": 8.0,
+    "buzz_rank": 37.0,
+    "st_bull_ratio": 1.0,
+    "st_messages": 12.0,
+    "st_tagged": 3.0,
+    "trends_z": -0.67079
+   },
+   "reasons": []
   }
  ],
  "rules": [
@@ -481,7 +432,7 @@
    "backtested": false
   }
  ],
- "as_of": "2026-12-22",
+ "as_of": "2026-12-23",
  "backtest": {
   "created_at": "2026-12-09T07:28:59+00:00",
   "stocks": 117,

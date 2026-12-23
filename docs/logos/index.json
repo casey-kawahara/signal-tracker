@@ -1,8 +1,18 @@
 {
+ "AIIO": {
+  "checked": "2026-12-23",
+  "file": "AIIO.png",
+  "light": false
+ },
  "AIOT": {
   "checked": "2026-12-22",
   "file": "AIOT.png",
   "light": false
+ },
+ "ARBE": {
+  "checked": "2026-12-23",
+  "file": "ARBE.png",
+  "light": true
  },
  "ATER": {
   "checked": "2026-12-19",
@@ -22,6 +32,11 @@
  "CPHI": {
   "checked": "2026-12-22",
   "file": "CPHI.png",
+  "light": false
+ },
+ "CRML": {
+  "checked": "2026-12-23",
+  "file": "CRML.png",
   "light": false
  },
  "CSBR": {
@@ -59,6 +74,15 @@
   "file": "ENRD.png",
   "light": false
  },
+ "GPRO": {
+  "checked": "2026-12-23",
+  "file": "GPRO.png",
+  "light": true
+ },
+ "GRSD": {
+  "checked": "2026-12-23",
+  "file": null
+ },
  "HEPS": {
   "checked": "2026-12-21",
   "file": "HEPS.png",
@@ -67,6 +91,21 @@
  "KLXE": {
   "checked": "2026-12-22",
   "file": "KLXE.png",
+  "light": false
+ },
+ "LXEH": {
+  "checked": "2026-12-23",
+  "file": "LXEH.png",
+  "light": false
+ },
+ "MNOV": {
+  "checked": "2026-12-23",
+  "file": "MNOV.png",
+  "light": true
+ },
+ "NUAI": {
+  "checked": "2026-12-23",
+  "file": "NUAI.png",
   "light": false
  },
  "PETS": {
@@ -99,6 +138,11 @@
   "file": "SRFM.png",
   "light": true
  },
+ "TONX": {
+  "checked": "2026-12-23",
+  "file": "TONX.png",
+  "light": false
+ },
  "TROO": {
   "checked": "2026-12-19",
   "file": "TROO.png",
@@ -107,6 +151,11 @@
  "TVGN": {
   "checked": "2026-12-21",
   "file": "TVGN.png",
+  "light": false
+ },
+ "UP": {
+  "checked": "2026-12-23",
+  "file": "UP.png",
   "light": false
  },
  "WIMI": {
