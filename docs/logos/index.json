@@ -29,6 +29,11 @@
   "file": "CARS.png",
   "light": false
  },
+ "CMRC": {
+  "checked": "2026-12-24",
+  "file": "CMRC.png",
+  "light": false
+ },
  "CPHI": {
   "checked": "2026-12-22",
   "file": "CPHI.png",
@@ -74,6 +79,11 @@
   "file": "ENRD.png",
   "light": false
  },
+ "ETS": {
+  "checked": "2026-12-24",
+  "file": "ETS.png",
+  "light": false
+ },
  "GPRO": {
   "checked": "2026-12-23",
   "file": "GPRO.png",
@@ -108,6 +118,11 @@
   "file": "NUAI.png",
   "light": false
  },
+ "NUCL": {
+  "checked": "2026-12-24",
+  "file": "NUCL.png",
+  "light": false
+ },
  "PETS": {
   "checked": "2026-12-21",
   "file": "PETS.png",
@@ -116,6 +131,11 @@
  "PZG": {
   "checked": "2026-12-19",
   "file": "PZG.png",
+  "light": false
+ },
+ "RGP": {
+  "checked": "2026-12-24",
+  "file": "RGP.png",
   "light": false
  },
  "SER": {
@@ -163,9 +183,24 @@
   "file": "WIMI.png",
   "light": false
  },
+ "WNW": {
+  "checked": "2026-12-24",
+  "file": "WNW.png",
+  "light": false
+ },
+ "WTF": {
+  "checked": "2026-12-24",
+  "file": "WTF.png",
+  "light": false
+ },
  "WYY": {
   "checked": "2026-12-22",
   "file": "WYY.png",
+  "light": false
+ },
+ "XIFR": {
+  "checked": "2026-12-24",
+  "file": "XIFR.png",
   "light": false
  },
  "XRX": {
