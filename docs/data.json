@@ -16,131 +16,131 @@
    "step": "prices",
    "status": "ok",
    "detail": "62 ok",
-   "started_at": "2026-12-24T19:03:20+00:00"
+   "started_at": "2026-12-25T18:54:45+00:00"
   },
   {
    "step": "yahoo_screener",
    "status": "ok",
    "detail": "500 stocks",
-   "started_at": "2026-12-24T19:03:21+00:00"
+   "started_at": "2026-12-25T18:54:45+00:00"
   },
   {
    "step": "reddit_mentions",
    "status": "ok",
    "detail": "300 stocks",
-   "started_at": "2026-12-24T19:03:22+00:00"
+   "started_at": "2026-12-25T18:54:46+00:00"
   },
   {
    "step": "scan",
    "status": "ok",
    "detail": "495 found",
-   "started_at": "2026-12-24T19:03:27+00:00"
+   "started_at": "2026-12-25T18:54:50+00:00"
   },
   {
    "step": "prices_shortlist",
    "status": "ok",
-   "detail": "22 ok",
-   "started_at": "2026-12-24T19:03:29+00:00"
+   "detail": "16 ok",
+   "started_at": "2026-12-25T18:54:52+00:00"
   },
   {
    "step": "pick",
    "status": "ok",
    "detail": "10 found",
-   "started_at": "2026-12-24T19:03:29+00:00"
+   "started_at": "2026-12-25T18:54:52+00:00"
   },
   {
    "step": "sec",
    "status": "ok",
    "detail": "10 ok",
-   "started_at": "2026-12-24T19:03:42+00:00"
+   "started_at": "2026-12-25T18:54:54+00:00"
   },
   {
    "step": "reddit_tone",
    "status": "skipped",
    "detail": "not set up",
-   "started_at": "2026-12-24T19:03:42+00:00"
+   "started_at": "2026-12-25T18:54:54+00:00"
   },
   {
    "step": "finra_short_volume",
    "status": "ok",
    "detail": "",
-   "started_at": "2026-12-24T19:03:43+00:00"
+   "started_at": "2026-12-25T18:54:55+00:00"
   },
   {
    "step": "short_interest_float",
    "status": "ok",
    "detail": "",
-   "started_at": "2026-12-24T19:03:44+00:00"
+   "started_at": "2026-12-25T18:54:56+00:00"
   },
   {
    "step": "google_trends",
    "status": "partial",
    "detail": "9 ok, 1 failed (see Actions log)",
-   "started_at": "2026-12-24T19:04:05+00:00"
+   "started_at": "2026-12-25T18:55:17+00:00"
   },
   {
    "step": "earnings_dates",
    "status": "partial",
    "detail": "6 ok, 4 failed (see Actions log)",
-   "started_at": "2026-12-24T19:04:08+00:00"
+   "started_at": "2026-12-25T18:55:20+00:00"
   },
   {
    "step": "news",
    "status": "ok",
    "detail": "10 ok",
-   "started_at": "2026-12-24T19:04:11+00:00"
+   "started_at": "2026-12-25T18:55:22+00:00"
   },
   {
    "step": "stocktwits",
    "status": "ok",
    "detail": "10 ok",
-   "started_at": "2026-12-24T19:04:22+00:00"
+   "started_at": "2026-12-25T18:55:35+00:00"
   },
   {
    "step": "borrow_cost",
    "status": "ok",
    "detail": "10 ok",
-   "started_at": "2026-12-24T19:04:24+00:00"
+   "started_at": "2026-12-25T18:55:36+00:00"
   },
   {
    "step": "options",
    "status": "ok",
    "detail": "6 ok",
-   "started_at": "2026-12-24T19:04:24+00:00"
+   "started_at": "2026-12-25T18:55:37+00:00"
   },
   {
    "step": "resolve",
    "status": "ok",
-   "detail": "19",
-   "started_at": "2026-12-24T19:04:24+00:00"
+   "detail": "1",
+   "started_at": "2026-12-25T18:55:37+00:00"
   },
   {
    "step": "chatter_history",
    "status": "ok",
    "detail": "31964",
-   "started_at": "2026-12-24T19:04:24+00:00"
+   "started_at": "2026-12-25T18:55:37+00:00"
   },
   {
    "step": "chatter_resolve",
    "status": "ok",
-   "detail": "19",
-   "started_at": "2026-12-24T19:04:25+00:00"
+   "detail": "1",
+   "started_at": "2026-12-25T18:55:37+00:00"
   },
   {
    "step": "predict",
    "status": "ok",
-   "detail": "20",
-   "started_at": "2026-12-24T19:04:25+00:00"
+   "detail": "0",
+   "started_at": "2026-12-25T18:55:38+00:00"
   },
   {
    "step": "chatter_predict",
    "status": "ok",
-   "detail": "20",
-   "started_at": "2026-12-24T19:04:25+00:00"
+   "detail": "0",
+   "started_at": "2026-12-25T18:55:38+00:00"
   }
  ],
  "scanned": 495,
- "generated_at": "2026-12-24T19:04:53+00:00",
+ "generated_at": "2026-12-25T18:56:06+00:00",
  "watchlist": [
   "SNDL",
   "BBAI",
@@ -900,7 +900,7 @@
     0.483,
     0.468,
     0.73,
-    0.7122
+    0.712
    ]
   },
   {
@@ -1066,7 +1066,7 @@
     0.483,
     0.468,
     0.73,
-    0.7122
+    0.712
    ]
   },
   {
@@ -2128,6 +2128,13 @@
    "picked_rank": 2,
    "news": [
     {
+     "published": "2026-12-24T21:57:02+00:00",
+     "title": "Stock Market Today, Dec. 24: Stocks Keep Climbing as Easing Trade Tensions Fuel a Santa Claus Rally",
+     "publisher": "Motley Fool",
+     "url": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-stocks-keep-climbing-as-easing-trade-tensions-fuel-a-santa-claus-rally/",
+     "tone": 0.0
+    },
+    {
      "published": "2026-12-24T11:15:11+00:00",
      "title": "Resources Connection Shares Skyrocket After $74 Million Business Sale",
      "publisher": "GuruFocus.com",
@@ -2147,13 +2154,6 @@
      "publisher": "Investing.com",
      "url": "https://finance.yahoo.com/markets/stocks/articles/resources-connection-stock-surges-74m-214112812.html",
      "tone": 1.0
-    },
-    {
-     "published": "2026-12-16T12:05:02+00:00",
-     "title": "ABM Industries (ABM) Surpasses Q4 Earnings and Revenue Estimates",
-     "publisher": "Zacks",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/abm-industries-abm-surpasses-q4-120502332.html",
-     "tone": 0.0
     }
    ],
    "spark": [
@@ -2300,6 +2300,13 @@
    "picked_rank": 2,
    "news": [
     {
+     "published": "2026-12-24T21:57:02+00:00",
+     "title": "Stock Market Today, Dec. 24: Stocks Keep Climbing as Easing Trade Tensions Fuel a Santa Claus Rally",
+     "publisher": "Motley Fool",
+     "url": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-stocks-keep-climbing-as-easing-trade-tensions-fuel-a-santa-claus-rally/",
+     "tone": 0.0
+    },
+    {
      "published": "2026-12-24T11:15:11+00:00",
      "title": "Resources Connection Shares Skyrocket After $74 Million Business Sale",
      "publisher": "GuruFocus.com",
@@ -2319,13 +2326,6 @@
      "publisher": "Investing.com",
      "url": "https://finance.yahoo.com/markets/stocks/articles/resources-connection-stock-surges-74m-214112812.html",
      "tone": 1.0
-    },
-    {
-     "published": "2026-12-16T12:05:02+00:00",
-     "title": "ABM Industries (ABM) Surpasses Q4 Earnings and Revenue Estimates",
-     "publisher": "Zacks",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/abm-industries-abm-surpasses-q4-120502332.html",
-     "tone": 0.0
     }
    ],
    "spark": [
@@ -2851,7 +2851,7 @@
     0.56,
     0.529,
     0.528,
-    0.6202
+    0.62
    ]
   },
   {
@@ -2988,7 +2988,7 @@
     0.56,
     0.529,
     0.528,
-    0.6202
+    0.62
    ]
   },
   {
@@ -3108,32 +3108,32 @@
    "picked_rank": 5,
    "news": [
     {
-     "published": "2026-12-24T17:42:38+00:00",
-     "title": "Sector Update: Financial Stocks Rise in Afternoon Trading",
-     "publisher": "MT Newswires",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/sector-financial-stocks-rise-afternoon-174238033.html",
-     "tone": 0.0
-    },
-    {
-     "published": "2026-12-24T17:35:18+00:00",
-     "title": "Sector Update: Energy Stocks Rise Thursday Afternoon",
-     "publisher": "MT Newswires",
-     "url": "https://finance.yahoo.com/energy/articles/sector-energy-stocks-rise-thursday-173518526.html",
-     "tone": 0.0
-    },
-    {
-     "published": "2026-12-24T16:56:17+00:00",
-     "title": "XPLR Infrastructure Soars 97% on All-Cash $11-a-Unit Ares Buyout",
+     "published": "2026-12-25T17:58:06+00:00",
+     "title": "NextEra Is the Quiet Winner in Ares\u2019 $11-a-Unit XPLR Buyout",
      "publisher": "TIKR",
-     "url": "https://www.tikr.com/blog/xplr-infrastructure-soars-97-on-all-cash-11-a-unit-ares-buyout?ref=yahoofinance&tlnk=yf-261224-3p2vwwxm",
-     "tone": 1.0
+     "url": "https://www.tikr.com/blog/nextera-is-the-quiet-winner-in-ares-11-a-unit-xplr-buyout?ref=yahoofinance&tlnk=yf-261225-pmhm7792",
+     "tone": 0.0
     },
     {
-     "published": "2026-12-24T16:54:12+00:00",
-     "title": "Top Midday Stories: Singapore to Charge Firm in Nvidia Chip Probe; SpaceX Lifts Starlink Speed Cap in Ukraine",
-     "publisher": "MT Newswires",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/top-midday-stories-singapore-charge-165412742.html",
-     "tone": -1.0
+     "published": "2026-12-25T12:10:13+00:00",
+     "title": "Why NextEra Energy Could Make Sense To Own Through 3 ETFs",
+     "publisher": "Simply Wall St.",
+     "url": "https://finance.yahoo.com/energy/articles/why-nextera-energy-could-sense-121013550.html",
+     "tone": 0.0
+    },
+    {
+     "published": "2026-12-25T11:53:57+00:00",
+     "title": "XPLR Infrastructure (XIFR) Scores a Huge Christmas Win as Shares Nearly Double",
+     "publisher": "Insider Monkey",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/xplr-infrastructure-xifr-scores-huge-115357465.html",
+     "tone": 0.0
+    },
+    {
+     "published": "2026-12-25T07:08:33+00:00",
+     "title": "XPLR Infrastructure (XIFR) Stock May Be Overvalued As It Jumps 101%",
+     "publisher": "Simply Wall St.",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/xplr-infrastructure-xifr-stock-may-070833084.html",
+     "tone": 1.0
     }
    ],
    "spark": [
@@ -3286,32 +3286,32 @@
    "picked_rank": 5,
    "news": [
     {
-     "published": "2026-12-24T17:42:38+00:00",
-     "title": "Sector Update: Financial Stocks Rise in Afternoon Trading",
-     "publisher": "MT Newswires",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/sector-financial-stocks-rise-afternoon-174238033.html",
-     "tone": 0.0
-    },
-    {
-     "published": "2026-12-24T17:35:18+00:00",
-     "title": "Sector Update: Energy Stocks Rise Thursday Afternoon",
-     "publisher": "MT Newswires",
-     "url": "https://finance.yahoo.com/energy/articles/sector-energy-stocks-rise-thursday-173518526.html",
-     "tone": 0.0
-    },
-    {
-     "published": "2026-12-24T16:56:17+00:00",
-     "title": "XPLR Infrastructure Soars 97% on All-Cash $11-a-Unit Ares Buyout",
+     "published": "2026-12-25T17:58:06+00:00",
+     "title": "NextEra Is the Quiet Winner in Ares\u2019 $11-a-Unit XPLR Buyout",
      "publisher": "TIKR",
-     "url": "https://www.tikr.com/blog/xplr-infrastructure-soars-97-on-all-cash-11-a-unit-ares-buyout?ref=yahoofinance&tlnk=yf-261224-3p2vwwxm",
-     "tone": 1.0
+     "url": "https://www.tikr.com/blog/nextera-is-the-quiet-winner-in-ares-11-a-unit-xplr-buyout?ref=yahoofinance&tlnk=yf-261225-pmhm7792",
+     "tone": 0.0
     },
     {
-     "published": "2026-12-24T16:54:12+00:00",
-     "title": "Top Midday Stories: Singapore to Charge Firm in Nvidia Chip Probe; SpaceX Lifts Starlink Speed Cap in Ukraine",
-     "publisher": "MT Newswires",
-     "url": "https://finance.yahoo.com/markets/stocks/articles/top-midday-stories-singapore-charge-165412742.html",
-     "tone": -1.0
+     "published": "2026-12-25T12:10:13+00:00",
+     "title": "Why NextEra Energy Could Make Sense To Own Through 3 ETFs",
+     "publisher": "Simply Wall St.",
+     "url": "https://finance.yahoo.com/energy/articles/why-nextera-energy-could-sense-121013550.html",
+     "tone": 0.0
+    },
+    {
+     "published": "2026-12-25T11:53:57+00:00",
+     "title": "XPLR Infrastructure (XIFR) Scores a Huge Christmas Win as Shares Nearly Double",
+     "publisher": "Insider Monkey",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/xplr-infrastructure-xifr-scores-huge-115357465.html",
+     "tone": 0.0
+    },
+    {
+     "published": "2026-12-25T07:08:33+00:00",
+     "title": "XPLR Infrastructure (XIFR) Stock May Be Overvalued As It Jumps 101%",
+     "publisher": "Simply Wall St.",
+     "url": "https://finance.yahoo.com/markets/stocks/articles/xplr-infrastructure-xifr-stock-may-070833084.html",
+     "tone": 1.0
     }
    ],
    "spark": [
@@ -4125,16 +4125,16 @@
    }
   },
   "1w": {
-   "n": 148,
-   "hit_rate": 0.5743243243243243,
-   "hit_rate_recent": 0.5743243243243243,
-   "always_up": 0.4391891891891892,
-   "always_down": 0.5608108108108109,
-   "follow_market": 0.4391891891891892,
-   "strategy_avg_return": 0.0458643802852702,
-   "buy_hold_avg_return": -0.029892796372042636,
-   "market_avg_return": -0.0005268408045730169,
-   "avg_move_right": 0.25323871050502356,
+   "n": 149,
+   "hit_rate": 0.5771812080536913,
+   "hit_rate_recent": 0.5771812080536913,
+   "always_up": 0.436241610738255,
+   "always_down": 0.5637583892617449,
+   "follow_market": 0.436241610738255,
+   "strategy_avg_return": 0.05165883137193407,
+   "buy_hold_avg_return": -0.03579443929705031,
+   "market_avg_return": -0.00032648182165920155,
+   "avg_move_right": 0.2608666044781998,
    "avg_move_wrong": 0.23392638270963514,
    "pump_flags": 53,
    "pump_then_down": 0.6226415094339622,
@@ -4206,8 +4206,8 @@
     },
     {
      "date": "2026-12-17",
-     "model": 0.5743243243243243,
-     "always_up": 0.4391891891891892
+     "model": 0.5771812080536913,
+     "always_up": 0.436241610738255
     }
    ],
    "confidence": [
@@ -4218,8 +4218,8 @@
     },
     {
      "bucket": "Medium",
-     "n": 55,
-     "hit_rate": 0.6
+     "n": 56,
+     "hit_rate": 0.6071428571428571
     },
     {
      "bucket": "High",
@@ -4227,7 +4227,7 @@
      "hit_rate": 0.6190476190476191
     }
    ],
-   "right": 85,
+   "right": 86,
    "per_ticker": {
     "AACI": {
      "n": 1,
@@ -4504,6 +4504,10 @@
     "LOVE": {
      "n": 1,
      "right": 0
+    },
+    "LVWR": {
+     "n": 1,
+     "right": 1
     },
     "MAMA": {
      "n": 1,
@@ -5061,6 +5065,19 @@
    "pump_flag": 1,
    "target_date": "2026-12-24",
    "actual_return": -0.039647547684051876,
+   "correct": 1
+  },
+  {
+   "id": 282,
+   "created_at": "2026-12-17T18:00:52+00:00",
+   "as_of": "2026-12-17",
+   "ticker": "LVWR",
+   "horizon": "1w",
+   "direction": "down",
+   "confidence": 0.1232,
+   "pump_flag": 0,
+   "target_date": "2026-12-24",
+   "actual_return": -0.9092375921981861,
    "correct": 1
   },
   {
@@ -8858,19 +8875,6 @@
    "target_date": "2026-12-01",
    "actual_return": 0.11290318991548265,
    "correct": 0
-  },
-  {
-   "id": 65,
-   "created_at": "2026-12-01T02:50:56+00:00",
-   "as_of": "2026-11-30",
-   "ticker": "CADL",
-   "horizon": "1d",
-   "direction": "up",
-   "confidence": 0.0,
-   "pump_flag": 0,
-   "target_date": "2026-12-01",
-   "actual_return": -0.008368248720049376,
-   "correct": 0
   }
  ],
  "pumps": [
@@ -10420,7 +10424,7 @@
   }
  ],
  "backtest": {
-  "created_at": "2026-12-24T19:04:53+00:00",
+  "created_at": "2026-12-25T18:56:06+00:00",
   "tickers": [
    "AACI",
    "ABSI",
@@ -10590,23 +10594,23 @@
   "end": "2026-12-23",
   "horizons": {
    "1d": {
-    "n": 90142,
-    "hit_rate": 0.5290763462093142,
-    "always_up": 0.46066206651727276,
-    "always_down": 0.5393379334827273,
-    "follow_market": 0.49009340817820773,
-    "strategy_avg_return": -0.0005139864866369096,
-    "buy_hold_avg_return": 0.002235583904987534,
-    "pump_flags": 695,
-    "pump_then_down": 0.6316546762589929,
+    "n": 90144,
+    "hit_rate": 0.5290867944621939,
+    "always_up": 0.46065184593539227,
+    "always_down": 0.5393481540646078,
+    "follow_market": 0.4900825346112886,
+    "strategy_avg_return": -0.0004991863690725995,
+    "buy_hold_avg_return": 0.002220613685830511,
+    "pump_flags": 694,
+    "pump_then_down": 0.6311239193083573,
     "rules": [
      {
       "rule": "pump_pattern",
       "why": "Buzz or volume spike plus a price jump with no news or filing behind it",
-      "fired": 695,
+      "fired": 694,
       "says": "down",
-      "hit_rate": 0.6316546762589929,
-      "avg_return": -0.014100591199799053
+      "hit_rate": 0.6311239193083573,
+      "avg_return": -0.014108242444839686
      },
      {
       "rule": "overextended",
@@ -10614,7 +10618,7 @@
       "fired": 3281,
       "says": "down",
       "hit_rate": 0.5537945748247486,
-      "avg_return": 0.005482764604365599
+      "avg_return": 0.0054820703566896695
      },
      {
       "rule": "capitulation",
@@ -10622,7 +10626,7 @@
       "fired": 1086,
       "says": "up",
       "hit_rate": 0.43554327808471455,
-      "avg_return": 0.05599664573664593
+      "avg_return": 0.05599033609209939
      },
      {
       "rule": "dilution",
@@ -10630,7 +10634,7 @@
       "fired": 15607,
       "says": "down",
       "hit_rate": 0.563080668930608,
-      "avg_return": 0.00508657148377158
+      "avg_return": 0.0050856606215734295
      },
      {
       "rule": "insider_buying",
@@ -10646,7 +10650,7 @@
       "fired": 2511,
       "says": "up",
       "hit_rate": 0.45280764635603343,
-      "avg_return": 0.023878764313531378
+      "avg_return": 0.023875127828398734
      },
      {
       "rule": "buzz_with_news",
@@ -10680,7 +10684,7 @@
       "fired": 103,
       "says": "up",
       "hit_rate": 0.4077669902912621,
-      "avg_return": 0.0370579287759941
+      "avg_return": 0.03705526919921531
      },
      {
       "rule": "good_news",
@@ -10688,7 +10692,7 @@
       "fired": 112,
       "says": "up",
       "hit_rate": 0.45535714285714285,
-      "avg_return": 0.3786611817159623
+      "avg_return": 0.3786587358551746
      },
      {
       "rule": "bad_news",
@@ -10712,23 +10716,23 @@
       "fired": 11,
       "says": "down",
       "hit_rate": 0.36363636363636365,
-      "avg_return": 0.028529192576341376
+      "avg_return": 0.028504289266503703
      },
      {
       "rule": "expensive_to_short",
       "why": "Costs over 20% a year to borrow for shorting (Interactive Brokers)",
-      "fired": 76,
+      "fired": 77,
       "says": "down",
-      "hit_rate": 0.6578947368421053,
-      "avg_return": -0.0598420016753871
+      "hit_rate": 0.6623376623376623,
+      "avg_return": -0.06706492695863955
      },
      {
       "rule": "gap_faded",
       "why": "Opened more than 10% above the prior close, then sold off below the open",
-      "fired": 821,
+      "fired": 822,
       "says": "down",
-      "hit_rate": 0.5627283800243605,
-      "avg_return": 0.005604936841979892
+      "hit_rate": 0.5632603406326034,
+      "avg_return": 0.004707583386424537
      },
      {
       "rule": "gap_and_go",
@@ -10744,7 +10748,7 @@
       "fired": 6,
       "says": "up",
       "hit_rate": 0.6666666666666666,
-      "avg_return": 0.028185968995944444
+      "avg_return": 0.028140312927908712
      },
      {
       "rule": "put_buying",
@@ -10754,10 +10758,10 @@
      {
       "rule": "sector_tailwind",
       "why": "Its sector fund is above its 20-day average and up more than 2% this week",
-      "fired": 13007,
+      "fired": 13009,
       "says": "up",
-      "hit_rate": 0.45829168909048973,
-      "avg_return": 0.001165539738797685
+      "hit_rate": 0.4582212314551464,
+      "avg_return": 0.0010619170912875323
      },
      {
       "rule": "sector_headwind",
@@ -10779,18 +10783,18 @@
     "confidence": [
      {
       "range": "0.00-0.10",
-      "n": 71301,
-      "hit_rate": 0.5219982889440541
+      "n": 71303,
+      "hit_rate": 0.522011696562557
      },
      {
       "range": "0.10-0.25",
-      "n": 17037,
-      "hit_rate": 0.5537946821623525
+      "n": 17038,
+      "hit_rate": 0.5538208709942481
      },
      {
       "range": "0.25-0.50",
-      "n": 1764,
-      "hit_rate": 0.576530612244898
+      "n": 1763,
+      "hit_rate": 0.5762904140669314
      },
      {
       "range": "0.50-1.00",
@@ -10800,39 +10804,39 @@
     ]
    },
    "1w": {
-    "n": 92453,
-    "hit_rate": 0.5411290060895807,
-    "always_up": 0.4448314278606427,
-    "always_down": 0.5551685721393573,
-    "follow_market": 0.4807307496782149,
-    "strategy_avg_return": -0.006141300673767784,
-    "buy_hold_avg_return": 0.008036493522990027,
-    "pump_flags": 673,
-    "pump_then_down": 0.6359583952451708,
+    "n": 92455,
+    "hit_rate": 0.5411389324536261,
+    "always_up": 0.44482180520253095,
+    "always_down": 0.555178194797469,
+    "follow_market": 0.48072035044075495,
+    "strategy_avg_return": -0.006124820000625971,
+    "buy_hold_avg_return": 0.008019819020055427,
+    "pump_flags": 672,
+    "pump_then_down": 0.6369047619047619,
     "rules": [
      {
       "rule": "pump_pattern",
       "why": "Buzz or volume spike plus a price jump with no news or filing behind it",
-      "fired": 673,
+      "fired": 672,
       "says": "down",
-      "hit_rate": 0.6359583952451708,
-      "avg_return": 0.0016586012576626555
+      "hit_rate": 0.6369047619047619,
+      "avg_return": 0.0015511343654189573
      },
      {
       "rule": "overextended",
       "why": "Up more than 30% in 5 days",
-      "fired": 3123,
+      "fired": 3124,
       "says": "down",
-      "hit_rate": 0.6032660902977905,
-      "avg_return": 0.005664095954787796
+      "hit_rate": 0.603393085787452,
+      "avg_return": 0.005469643180009194
      },
      {
       "rule": "capitulation",
       "why": "Down more than 25% in 5 days on heavy volume",
-      "fired": 1040,
+      "fired": 1041,
       "says": "up",
-      "hit_rate": 0.42403846153846153,
-      "avg_return": 0.10548172098067388
+      "hit_rate": 0.42363112391930835,
+      "avg_return": 0.10449254307776044
      },
      {
       "rule": "dilution",
@@ -10840,7 +10844,7 @@
       "fired": 15920,
       "says": "down",
       "hit_rate": 0.5894472361809046,
-      "avg_return": 0.022846264099557003
+      "avg_return": 0.022846243454917592
      },
      {
       "rule": "insider_buying",
@@ -10856,7 +10860,7 @@
       "fired": 2561,
       "says": "up",
       "hit_rate": 0.4607575165950801,
-      "avg_return": 0.05257697490666045
+      "avg_return": 0.05257438556979344
      },
      {
       "rule": "buzz_with_news",
@@ -10903,10 +10907,10 @@
      {
       "rule": "bad_news",
       "why": "Fresh headlines read clearly negative (offering, lawsuit, miss, downgrade)",
-      "fired": 85,
+      "fired": 86,
       "says": "down",
-      "hit_rate": 0.6941176470588235,
-      "avg_return": -0.0735200869488926
+      "hit_rate": 0.6976744186046512,
+      "avg_return": -0.08332262299885333
      },
      {
       "rule": "squeeze_setup",
@@ -10930,15 +10934,15 @@
       "fired": 29,
       "says": "down",
       "hit_rate": 0.6551724137931034,
-      "avg_return": -0.13463429672183844
+      "avg_return": -0.13491733295077318
      },
      {
       "rule": "gap_faded",
       "why": "Opened more than 10% above the prior close, then sold off below the open",
-      "fired": 810,
+      "fired": 811,
       "says": "down",
-      "hit_rate": 0.6049382716049383,
-      "avg_return": 0.022084654684953058
+      "hit_rate": 0.6054254007398274,
+      "avg_return": 0.020927131477367827
      },
      {
       "rule": "gap_and_go",
@@ -10967,7 +10971,7 @@
       "fired": 13173,
       "says": "up",
       "hit_rate": 0.4431792302436803,
-      "avg_return": 0.0032576175592351707
+      "avg_return": 0.003257084309539705
      },
      {
       "rule": "sector_headwind",
@@ -10975,7 +10979,7 @@
       "fired": 9851,
       "says": "down",
       "hit_rate": 0.5348695563902142,
-      "avg_return": 0.007072728919625448
+      "avg_return": 0.0070727498104446685
      },
      {
       "rule": "crowd_bearish",
@@ -10994,18 +10998,18 @@
      },
      {
       "range": "0.10-0.25",
-      "n": 5055,
-      "hit_rate": 0.5293768545994065
+      "n": 5056,
+      "hit_rate": 0.5294699367088608
      },
      {
       "range": "0.25-0.50",
-      "n": 14556,
-      "hit_rate": 0.5932261610332509
+      "n": 14558,
+      "hit_rate": 0.5932133534826213
      },
      {
       "range": "0.50-1.00",
-      "n": 491,
-      "hit_rate": 0.6211812627291242
+      "n": 490,
+      "hit_rate": 0.6224489795918368
      }
     ]
    }
@@ -11014,77 +11018,77 @@
  "chain": {
   "ok": true,
   "count": 400,
-  "pending": 62
+  "pending": 61
  },
  "runs": [
   {
-   "started_at": "2026-12-24T19:04:25+00:00",
+   "started_at": "2026-12-25T18:55:38+00:00",
    "step": "chatter_predict",
    "status": "ok",
-   "detail": "20"
+   "detail": "0"
   },
   {
-   "started_at": "2026-12-24T19:04:25+00:00",
+   "started_at": "2026-12-25T18:55:38+00:00",
    "step": "predict",
    "status": "ok",
-   "detail": "20"
+   "detail": "0"
   },
   {
-   "started_at": "2026-12-24T19:04:25+00:00",
+   "started_at": "2026-12-25T18:55:37+00:00",
    "step": "chatter_resolve",
    "status": "ok",
-   "detail": "19"
+   "detail": "1"
   },
   {
-   "started_at": "2026-12-24T19:04:24+00:00",
+   "started_at": "2026-12-25T18:55:37+00:00",
    "step": "chatter_history",
    "status": "ok",
    "detail": "31964"
   },
   {
-   "started_at": "2026-12-24T19:04:24+00:00",
+   "started_at": "2026-12-25T18:55:37+00:00",
    "step": "resolve",
    "status": "ok",
-   "detail": "19"
+   "detail": "1"
   },
   {
-   "started_at": "2026-12-24T19:04:24+00:00",
+   "started_at": "2026-12-25T18:55:37+00:00",
    "step": "options",
    "status": "ok",
    "detail": "6 ok"
   },
   {
-   "started_at": "2026-12-24T19:04:24+00:00",
+   "started_at": "2026-12-25T18:55:36+00:00",
    "step": "borrow_cost",
    "status": "ok",
    "detail": "10 ok"
   },
   {
-   "started_at": "2026-12-24T19:04:22+00:00",
+   "started_at": "2026-12-25T18:55:35+00:00",
    "step": "stocktwits",
    "status": "ok",
    "detail": "10 ok"
   },
   {
-   "started_at": "2026-12-24T19:04:11+00:00",
+   "started_at": "2026-12-25T18:55:22+00:00",
    "step": "news",
    "status": "ok",
    "detail": "10 ok"
   },
   {
-   "started_at": "2026-12-24T19:04:08+00:00",
+   "started_at": "2026-12-25T18:55:20+00:00",
    "step": "earnings_dates",
    "status": "partial",
    "detail": "6 ok, 4 failed (see Actions log)"
   },
   {
-   "started_at": "2026-12-24T19:04:05+00:00",
+   "started_at": "2026-12-25T18:55:17+00:00",
    "step": "google_trends",
    "status": "partial",
    "detail": "9 ok, 1 failed (see Actions log)"
   },
   {
-   "started_at": "2026-12-24T19:03:44+00:00",
+   "started_at": "2026-12-25T18:54:56+00:00",
    "step": "short_interest_float",
    "status": "ok",
    "detail": ""
@@ -12800,12 +12804,12 @@
       "start": 0.3
      }
     ],
-    "learned_from": 148,
+    "learned_from": 149,
     "compare": {
-     "n": 69,
+     "n": 70,
      "changed": 2,
-     "learned_right": 42,
-     "start_right": 42,
+     "learned_right": 43,
+     "start_right": 43,
      "series": [
       {
        "date": "2026-12-08",
@@ -12857,11 +12861,11 @@
       },
       {
        "date": "2026-12-17",
-       "n": 9,
-       "learned": 8,
-       "original": 8,
-       "learned_rate": 0.6086956521739131,
-       "original_rate": 0.6086956521739131
+       "n": 10,
+       "learned": 9,
+       "original": 9,
+       "learned_rate": 0.6142857142857143,
+       "original_rate": 0.6142857142857143
       }
      ],
      "flips": [
@@ -13195,32 +13199,36 @@
  },
  "simulation": null,
  "logos": {
-  "GPRO": {
-   "file": "GPRO.png",
-   "light": true
-  },
-  "LXEH": {
-   "file": "LXEH.png",
-   "light": false
-  },
   "WNW": {
    "file": "WNW.png",
+   "light": false
+  },
+  "XIFR": {
+   "file": "XIFR.png",
    "light": false
   },
   "MNOV": {
    "file": "MNOV.png",
    "light": true
   },
-  "XIFR": {
-   "file": "XIFR.png",
+  "GPRO": {
+   "file": "GPRO.png",
+   "light": true
+  },
+  "RGP": {
+   "file": "RGP.png",
    "light": false
   },
   "NUCL": {
    "file": "NUCL.png",
    "light": false
   },
-  "RGP": {
-   "file": "RGP.png",
+  "WTF": {
+   "file": "WTF.png",
+   "light": false
+  },
+  "LXEH": {
+   "file": "LXEH.png",
    "light": false
   },
   "CMRC": {
@@ -13229,10 +13237,6 @@
   },
   "ETS": {
    "file": "ETS.png",
-   "light": false
-  },
-  "WTF": {
-   "file": "WTF.png",
    "light": false
   }
  },

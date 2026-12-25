@@ -13,15 +13,15 @@
    }
   },
   "1w": {
-   "n": 59,
-   "right": 38,
-   "always_down": 38,
+   "n": 60,
+   "right": 39,
+   "always_down": 39,
    "buy_calls": 0,
    "buy_right": 0,
    "vs_main": {
-    "n": 59,
-    "chatter_right": 38,
-    "main_right": 38
+    "n": 60,
+    "chatter_right": 39,
+    "main_right": 39
    }
   }
  },
