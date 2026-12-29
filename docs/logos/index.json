@@ -19,6 +19,11 @@
   "file": "ATER.png",
   "light": false
  },
+ "AUC": {
+  "checked": "2026-12-29",
+  "file": "AUC.png",
+  "light": false
+ },
  "BDAI": {
   "checked": "2026-12-28",
   "file": null
@@ -27,6 +32,10 @@
   "checked": "2026-12-28",
   "file": "BODI.png",
   "light": false
+ },
+ "BXBL": {
+  "checked": "2026-12-29",
+  "file": null
  },
  "CABO": {
   "checked": "2026-12-19",
@@ -147,6 +156,11 @@
   "file": "NUCL.png",
   "light": false
  },
+ "OWLS": {
+  "checked": "2026-12-29",
+  "file": "OWLS.png",
+  "light": false
+ },
  "PETS": {
   "checked": "2026-12-21",
   "file": "PETS.png",
@@ -156,6 +170,10 @@
   "checked": "2026-12-19",
   "file": "PZG.png",
   "light": false
+ },
+ "QNME": {
+  "checked": "2026-12-29",
+  "file": null
  },
  "RFL": {
   "checked": "2026-12-28",
@@ -175,6 +193,11 @@
  "SIF": {
   "checked": "2026-12-22",
   "file": "SIF.png",
+  "light": false
+ },
+ "SLND": {
+  "checked": "2026-12-29",
+  "file": "SLND.png",
   "light": false
  },
  "SOC": {
@@ -212,6 +235,10 @@
   "file": "UP.png",
   "light": false
  },
+ "VAI": {
+  "checked": "2026-12-29",
+  "file": null
+ },
  "WIMI": {
   "checked": "2026-12-19",
   "file": "WIMI.png",
@@ -240,6 +267,11 @@
  "XRX": {
   "checked": "2026-12-21",
   "file": "XRX.png",
+  "light": false
+ },
+ "YDDL": {
+  "checked": "2026-12-29",
+  "file": "YDDL.png",
   "light": false
  }
 }
