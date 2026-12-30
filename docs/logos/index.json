@@ -9,6 +9,11 @@
   "file": "AIOT.png",
   "light": false
  },
+ "APWC": {
+  "checked": "2026-12-30",
+  "file": "APWC.png",
+  "light": false
+ },
  "ARBE": {
   "checked": "2026-12-23",
   "file": "ARBE.png",
@@ -22,6 +27,11 @@
  "AUC": {
   "checked": "2026-12-29",
   "file": "AUC.png",
+  "light": false
+ },
+ "AVXL": {
+  "checked": "2026-12-30",
+  "file": "AVXL.png",
   "light": false
  },
  "BDAI": {
@@ -87,6 +97,11 @@
   "file": "DH.png",
   "light": false
  },
+ "DJT": {
+  "checked": "2026-12-30",
+  "file": "DJT.png",
+  "light": true
+ },
  "DXLG": {
   "checked": "2026-12-21",
   "file": "DXLG.png",
@@ -124,6 +139,11 @@
  "HKD": {
   "checked": "2026-12-28",
   "file": "HKD.png",
+  "light": false
+ },
+ "JLHL": {
+  "checked": "2026-12-30",
+  "file": "JLHL.png",
   "light": false
  },
  "KLXE": {
@@ -189,6 +209,11 @@
   "checked": "2026-12-19",
   "file": "SER.png",
   "light": false
+ },
+ "SEV": {
+  "checked": "2026-12-30",
+  "file": "SEV.png",
+  "light": true
  },
  "SIF": {
   "checked": "2026-12-22",
