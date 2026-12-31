@@ -1,0 +1,956 @@
+{
+ "created_at": "2026-12-31T07:20:05+00:00",
+ "known_by": "2026-12-30",
+ "stocks": 301,
+ "checks": [
+  "day_up_10",
+  "day_up_30",
+  "day_down_10",
+  "day_quiet",
+  "week_up",
+  "week_up_30",
+  "week_down_20",
+  "month_up_50",
+  "month_down_30",
+  "above_average",
+  "rsi_low",
+  "rsi_high",
+  "closed_high",
+  "closed_low",
+  "climbed_after_open",
+  "sold_after_open",
+  "gap_up",
+  "gap_down",
+  "under_1",
+  "under_2",
+  "over_5",
+  "offering",
+  "shelf",
+  "fresh_filing",
+  "insiders",
+  "reverse_split",
+  "earnings_up",
+  "earnings_down",
+  "sector_up",
+  "sector_down",
+  "calm",
+  "wild",
+  "big_days",
+  "off_high",
+  "huge_volume"
+ ],
+ "horizons": {
+  "1d": {
+   "on": {
+    "up": true,
+    "down": true
+   },
+   "test": {
+    "all": {
+     "from": "2025-02-24",
+     "to": "2026-12-29",
+     "n": 11240,
+     "rules": 0.5410142348754449,
+     "checked": 0.5476868327402136,
+     "always_down": 0.552846975088968,
+     "up_before": {
+      "n": 1789,
+      "rose": 0.46282839575181667,
+      "avg_return": 0.005091310431125619
+     },
+     "up_kept": {
+      "n": 1342,
+      "rose": 0.4783904619970194,
+      "avg_return": 0.00867224095013604
+     },
+     "up_cancelled": {
+      "n": 447,
+      "rose": 0.4161073825503356,
+      "avg_return": -0.005659492156149514
+     },
+     "down_auc": [
+      0.5202110058119651,
+      0.5353096626560725
+     ]
+    },
+    "halves": [
+     {
+      "from": "2025-02-24",
+      "to": "2026-01-26",
+      "n": 5641,
+      "rules": 0.5291614961886191,
+      "checked": 0.5353660698457721,
+      "always_down": 0.5445842935649707,
+      "up_before": {
+       "n": 755,
+       "rose": 0.4423841059602649,
+       "avg_return": -0.00024043588833451646
+      },
+      "up_kept": {
+       "n": 544,
+       "rose": 0.4522058823529412,
+       "avg_return": 0.0036118108010454518
+      },
+      "up_cancelled": {
+       "n": 211,
+       "rose": 0.41706161137440756,
+       "avg_return": -0.010172294651475287
+      },
+      "down_auc": [
+       0.5185202156629932,
+       0.5288908748292189
+      ]
+     },
+     {
+      "from": "2026-01-27",
+      "to": "2026-12-29",
+      "n": 5599,
+      "rules": 0.5529558849794606,
+      "checked": 0.5601000178603323,
+      "always_down": 0.5611716377924629,
+      "up_before": {
+       "n": 1034,
+       "rose": 0.47775628626692457,
+       "avg_return": 0.008984413401331038
+      },
+      "up_kept": {
+       "n": 798,
+       "rose": 0.49624060150375937,
+       "avg_return": 0.012121957743501055
+      },
+      "up_cancelled": {
+       "n": 236,
+       "rose": 0.4152542372881356,
+       "avg_return": -0.0016247407726167223
+      },
+      "down_auc": [
+       0.5214010109391146,
+       0.5399610315823519
+      ]
+     }
+    ]
+   },
+   "patterns": {
+    "up": {
+     "n": 2496,
+     "usual": 0.5441,
+     "checks": [
+      {
+       "check": "gap_up",
+       "why": "Opened more than 10% higher",
+       "n": 155,
+       "wrong": 0.6387
+      },
+      {
+       "check": "earnings_up",
+       "why": "Jumped on earnings",
+       "n": 137,
+       "wrong": 0.6204
+      },
+      {
+       "check": "day_up_10",
+       "why": "Up more than 10% on the day",
+       "n": 348,
+       "wrong": 0.6063
+      },
+      {
+       "check": "climbed_after_open",
+       "why": "Climbed more than 10% after the open",
+       "n": 265,
+       "wrong": 0.5925
+      },
+      {
+       "check": "reverse_split",
+       "why": "Reverse split in the past 60 days",
+       "n": 123,
+       "wrong": 0.5854
+      },
+      {
+       "check": "closed_high",
+       "why": "Closed near the day's high",
+       "n": 525,
+       "wrong": 0.581
+      },
+      {
+       "check": "above_average",
+       "why": "Above its 20-day average price",
+       "n": 662,
+       "wrong": 0.5755
+      },
+      {
+       "check": "wild",
+       "why": "Usually wild (daily swings over 10%)",
+       "n": 543,
+       "wrong": 0.5746
+      },
+      {
+       "check": "over_5",
+       "why": "Price $5 or more",
+       "n": 1101,
+       "wrong": 0.5713
+      },
+      {
+       "check": "gap_down",
+       "why": "Opened more than 10% lower",
+       "n": 257,
+       "wrong": 0.5681
+      },
+      {
+       "check": "week_up",
+       "why": "Up over the past week",
+       "n": 743,
+       "wrong": 0.5666
+      },
+      {
+       "check": "big_days",
+       "why": "Two or more 15%+ days in the past month",
+       "n": 735,
+       "wrong": 0.5619
+      },
+      {
+       "check": "shelf",
+       "why": "Can sell new shares at will (shelf filing)",
+       "n": 457,
+       "wrong": 0.5405
+      },
+      {
+       "check": "week_down_20",
+       "why": "Down more than 20% in a week",
+       "n": 1183,
+       "wrong": 0.5359
+      },
+      {
+       "check": "sold_after_open",
+       "why": "Sold off more than 5% after the open",
+       "n": 1142,
+       "wrong": 0.5324
+      },
+      {
+       "check": "closed_low",
+       "why": "Closed near the day's low",
+       "n": 1189,
+       "wrong": 0.5273
+      },
+      {
+       "check": "rsi_low",
+       "why": "Fell unusually fast (RSI under 30)",
+       "n": 1155,
+       "wrong": 0.5195
+      },
+      {
+       "check": "under_2",
+       "why": "Price under $2",
+       "n": 689,
+       "wrong": 0.5152
+      },
+      {
+       "check": "under_1",
+       "why": "Price under $1",
+       "n": 288,
+       "wrong": 0.5
+      },
+      {
+       "check": "huge_volume",
+       "why": "Extremely heavy trading for this stock",
+       "n": 323,
+       "wrong": 0.4737
+      }
+     ]
+    },
+    "down": {
+     "n": 14720,
+     "usual": 0.4501,
+     "checks": [
+      {
+       "check": "closed_low",
+       "why": "Closed near the day's low",
+       "n": 4772,
+       "wrong": 0.4803
+      },
+      {
+       "check": "day_quiet",
+       "why": "Moved less than 5% on the day",
+       "n": 5244,
+       "wrong": 0.4771
+      },
+      {
+       "check": "rsi_low",
+       "why": "Fell unusually fast (RSI under 30)",
+       "n": 917,
+       "wrong": 0.4766
+      },
+      {
+       "check": "calm",
+       "why": "Usually calm (daily swings under 4%)",
+       "n": 4960,
+       "wrong": 0.4738
+      },
+      {
+       "check": "rsi_high",
+       "why": "Rose unusually fast (RSI over 70)",
+       "n": 2067,
+       "wrong": 0.4591
+      },
+      {
+       "check": "sold_after_open",
+       "why": "Sold off more than 5% after the open",
+       "n": 3334,
+       "wrong": 0.4571
+      },
+      {
+       "check": "under_2",
+       "why": "Price under $2",
+       "n": 3344,
+       "wrong": 0.4563
+      },
+      {
+       "check": "over_5",
+       "why": "Price $5 or more",
+       "n": 6979,
+       "wrong": 0.4435
+      },
+      {
+       "check": "huge_volume",
+       "why": "Extremely heavy trading for this stock",
+       "n": 1822,
+       "wrong": 0.4424
+      },
+      {
+       "check": "above_average",
+       "why": "Above its 20-day average price",
+       "n": 8265,
+       "wrong": 0.4413
+      },
+      {
+       "check": "week_up",
+       "why": "Up over the past week",
+       "n": 8832,
+       "wrong": 0.4399
+      },
+      {
+       "check": "week_up_30",
+       "why": "Up more than 30% in a week",
+       "n": 2380,
+       "wrong": 0.4361
+      },
+      {
+       "check": "shelf",
+       "why": "Can sell new shares at will (shelf filing)",
+       "n": 2423,
+       "wrong": 0.4358
+      },
+      {
+       "check": "closed_high",
+       "why": "Closed near the day's high",
+       "n": 4919,
+       "wrong": 0.432
+      },
+      {
+       "check": "offering",
+       "why": "Share-sale filing in the past 30 days",
+       "n": 1922,
+       "wrong": 0.4251
+      },
+      {
+       "check": "fresh_filing",
+       "why": "New SEC filing in the past 3 days",
+       "n": 1616,
+       "wrong": 0.4251
+      },
+      {
+       "check": "month_down_30",
+       "why": "Down more than 30% in a month",
+       "n": 1081,
+       "wrong": 0.4237
+      },
+      {
+       "check": "big_days",
+       "why": "Two or more 15%+ days in the past month",
+       "n": 3252,
+       "wrong": 0.4197
+      },
+      {
+       "check": "wild",
+       "why": "Usually wild (daily swings over 10%)",
+       "n": 2295,
+       "wrong": 0.4174
+      },
+      {
+       "check": "climbed_after_open",
+       "why": "Climbed more than 10% after the open",
+       "n": 3111,
+       "wrong": 0.4147
+      },
+      {
+       "check": "off_high",
+       "why": "More than 40% below its 20-day high",
+       "n": 1265,
+       "wrong": 0.4119
+      },
+      {
+       "check": "earnings_down",
+       "why": "Fell on earnings",
+       "n": 253,
+       "wrong": 0.4111
+      },
+      {
+       "check": "reverse_split",
+       "why": "Reverse split in the past 60 days",
+       "n": 370,
+       "wrong": 0.4108
+      },
+      {
+       "check": "day_up_10",
+       "why": "Up more than 10% on the day",
+       "n": 4107,
+       "wrong": 0.4081
+      },
+      {
+       "check": "gap_down",
+       "why": "Opened more than 10% lower",
+       "n": 504,
+       "wrong": 0.4067
+      },
+      {
+       "check": "sector_up",
+       "why": "Its sector is up more than 2% this week",
+       "n": 701,
+       "wrong": 0.4037
+      },
+      {
+       "check": "sector_down",
+       "why": "Its sector is down more than 2% this week",
+       "n": 973,
+       "wrong": 0.4018
+      },
+      {
+       "check": "gap_up",
+       "why": "Opened more than 10% higher",
+       "n": 1216,
+       "wrong": 0.398
+      },
+      {
+       "check": "day_up_30",
+       "why": "Up more than 30% on the day",
+       "n": 843,
+       "wrong": 0.3843
+      }
+     ]
+    }
+   },
+   "fits": {
+    "up": [
+     0.201,
+     -0.13602,
+     0.05727,
+     -0.14431,
+     -0.03309,
+     0.04497,
+     0.05208,
+     -0.02983,
+     0.104,
+     -0.09151,
+     -0.0805,
+     0.07197,
+     0.05347,
+     -0.07251,
+     0.06786,
+     -0.04058,
+     -0.01503,
+     -0.16244,
+     -0.0993,
+     0.04946,
+     0.02112,
+     -0.14434,
+     0.02604,
+     0.03528,
+     -0.13963,
+     0.16134,
+     -0.05265,
+     -0.14075,
+     0.11465,
+     0.0191,
+     0.01488,
+     -0.04315,
+     -0.0715,
+     0.01148,
+     -0.08622,
+     0.26758
+    ],
+    "down": [
+     -0.07481,
+     -0.03535,
+     -0.03039,
+     -0.10165,
+     0.03843,
+     -0.01689,
+     0.25354,
+     0.00362,
+     0.07301,
+     -0.04421,
+     -0.00698,
+     0.04104,
+     0.12535,
+     -0.03255,
+     0.14769,
+     0.00674,
+     -0.00091,
+     -0.01854,
+     -0.04704,
+     0.0196,
+     0.01754,
+     -0.04167,
+     0.14879,
+     0.00369,
+     -0.06357,
+     -0.01839,
+     -0.01448,
+     -0.05054,
+     0.02005,
+     -0.06836,
+     -0.06648,
+     0.00848,
+     0.0149,
+     -0.04022,
+     -0.05425,
+     0.11925
+    ]
+   }
+  },
+  "1w": {
+   "on": {
+    "up": true,
+    "down": true
+   },
+   "test": {
+    "all": {
+     "from": "2025-02-24",
+     "to": "2026-12-22",
+     "n": 11220,
+     "rules": 0.5549019607843138,
+     "checked": 0.5631907308377897,
+     "always_down": 0.57174688057041,
+     "up_before": {
+      "n": 1581,
+      "rose": 0.44022770398481975,
+      "avg_return": 0.004712734473086048
+     },
+     "up_kept": {
+      "n": 1208,
+      "rose": 0.4602649006622517,
+      "avg_return": 0.013469133845826332
+     },
+     "up_cancelled": {
+      "n": 373,
+      "rose": 0.3753351206434316,
+      "avg_return": -0.023645792181794016
+     },
+     "down_auc": [
+      0.5242965096244868,
+      0.532297734827224
+     ]
+    },
+    "halves": [
+     {
+      "from": "2025-02-24",
+      "to": "2026-01-22",
+      "n": 5667,
+      "rules": 0.5286747838362449,
+      "checked": 0.5348508911240515,
+      "always_down": 0.5394388565378507,
+      "up_before": {
+       "n": 699,
+       "rose": 0.4563662374821173,
+       "avg_return": -0.009770237774378078
+      },
+      "up_kept": {
+       "n": 518,
+       "rose": 0.4749034749034749,
+       "avg_return": -0.006388262810450669
+      },
+      "up_cancelled": {
+       "n": 181,
+       "rose": 0.40331491712707185,
+       "avg_return": -0.019449039052358175
+      },
+      "down_auc": [
+       0.5293865635568328,
+       0.5382737211941875
+      ]
+     },
+     {
+      "from": "2026-01-23",
+      "to": "2026-12-22",
+      "n": 5553,
+      "rules": 0.5816675670808572,
+      "checked": 0.5921123716909779,
+      "always_down": 0.6047181703583648,
+      "up_before": {
+       "n": 882,
+       "rose": 0.427437641723356,
+       "avg_return": 0.016190736288253193
+      },
+      "up_kept": {
+       "n": 690,
+       "rose": 0.4492753623188406,
+       "avg_return": 0.028376570755900957
+      },
+      "up_cancelled": {
+       "n": 192,
+       "rose": 0.3489583333333333,
+       "avg_return": -0.02760210632985594
+      },
+      "down_auc": [
+       0.5175776603247426,
+       0.5240231173485382
+      ]
+     }
+    ]
+   },
+   "patterns": {
+    "up": {
+     "n": 2249,
+     "usual": 0.5594,
+     "checks": [
+      {
+       "check": "climbed_after_open",
+       "why": "Climbed more than 10% after the open",
+       "n": 206,
+       "wrong": 0.6699
+      },
+      {
+       "check": "day_up_10",
+       "why": "Up more than 10% on the day",
+       "n": 269,
+       "wrong": 0.6617
+      },
+      {
+       "check": "above_average",
+       "why": "Above its 20-day average price",
+       "n": 618,
+       "wrong": 0.6117
+      },
+      {
+       "check": "closed_high",
+       "why": "Closed near the day's high",
+       "n": 470,
+       "wrong": 0.6085
+      },
+      {
+       "check": "big_days",
+       "why": "Two or more 15%+ days in the past month",
+       "n": 600,
+       "wrong": 0.6017
+      },
+      {
+       "check": "week_up",
+       "why": "Up over the past week",
+       "n": 689,
+       "wrong": 0.5994
+      },
+      {
+       "check": "over_5",
+       "why": "Price $5 or more",
+       "n": 1005,
+       "wrong": 0.598
+      },
+      {
+       "check": "day_quiet",
+       "why": "Moved less than 5% on the day",
+       "n": 654,
+       "wrong": 0.5489
+      },
+      {
+       "check": "month_down_30",
+       "why": "Down more than 30% in a month",
+       "n": 921,
+       "wrong": 0.5396
+      },
+      {
+       "check": "sold_after_open",
+       "why": "Sold off more than 5% after the open",
+       "n": 1024,
+       "wrong": 0.5371
+      },
+      {
+       "check": "day_down_10",
+       "why": "Down more than 10% on the day",
+       "n": 770,
+       "wrong": 0.5338
+      },
+      {
+       "check": "closed_low",
+       "why": "Closed near the day's low",
+       "n": 1085,
+       "wrong": 0.5318
+      },
+      {
+       "check": "rsi_low",
+       "why": "Fell unusually fast (RSI under 30)",
+       "n": 988,
+       "wrong": 0.5263
+      },
+      {
+       "check": "under_2",
+       "why": "Price under $2",
+       "n": 606,
+       "wrong": 0.5182
+      },
+      {
+       "check": "huge_volume",
+       "why": "Extremely heavy trading for this stock",
+       "n": 279,
+       "wrong": 0.4946
+      },
+      {
+       "check": "under_1",
+       "why": "Price under $1",
+       "n": 241,
+       "wrong": 0.4523
+      }
+     ]
+    },
+    "down": {
+     "n": 15128,
+     "usual": 0.4281,
+     "checks": [
+      {
+       "check": "day_quiet",
+       "why": "Moved less than 5% on the day",
+       "n": 5403,
+       "wrong": 0.4588
+      },
+      {
+       "check": "under_1",
+       "why": "Price under $1",
+       "n": 1042,
+       "wrong": 0.4539
+      },
+      {
+       "check": "calm",
+       "why": "Usually calm (daily swings under 4%)",
+       "n": 5126,
+       "wrong": 0.4501
+      },
+      {
+       "check": "rsi_high",
+       "why": "Rose unusually fast (RSI over 70)",
+       "n": 2099,
+       "wrong": 0.4421
+      },
+      {
+       "check": "closed_low",
+       "why": "Closed near the day's low",
+       "n": 4929,
+       "wrong": 0.4411
+      },
+      {
+       "check": "closed_high",
+       "why": "Closed near the day's high",
+       "n": 5011,
+       "wrong": 0.4181
+      },
+      {
+       "check": "week_down_20",
+       "why": "Down more than 20% in a week",
+       "n": 859,
+       "wrong": 0.4179
+      },
+      {
+       "check": "week_up",
+       "why": "Up over the past week",
+       "n": 8934,
+       "wrong": 0.4178
+      },
+      {
+       "check": "above_average",
+       "why": "Above its 20-day average price",
+       "n": 8390,
+       "wrong": 0.4174
+      },
+      {
+       "check": "shelf",
+       "why": "Can sell new shares at will (shelf filing)",
+       "n": 2480,
+       "wrong": 0.4097
+      },
+      {
+       "check": "over_5",
+       "why": "Price $5 or more",
+       "n": 7176,
+       "wrong": 0.4087
+      },
+      {
+       "check": "huge_volume",
+       "why": "Extremely heavy trading for this stock",
+       "n": 1841,
+       "wrong": 0.4085
+      },
+      {
+       "check": "fresh_filing",
+       "why": "New SEC filing in the past 3 days",
+       "n": 1724,
+       "wrong": 0.4043
+      },
+      {
+       "check": "climbed_after_open",
+       "why": "Climbed more than 10% after the open",
+       "n": 3134,
+       "wrong": 0.4001
+      },
+      {
+       "check": "sector_down",
+       "why": "Its sector is down more than 2% this week",
+       "n": 1077,
+       "wrong": 0.3993
+      },
+      {
+       "check": "day_down_10",
+       "why": "Down more than 10% on the day",
+       "n": 1790,
+       "wrong": 0.3983
+      },
+      {
+       "check": "offering",
+       "why": "Share-sale filing in the past 30 days",
+       "n": 2009,
+       "wrong": 0.3937
+      },
+      {
+       "check": "week_up_30",
+       "why": "Up more than 30% in a week",
+       "n": 2349,
+       "wrong": 0.3925
+      },
+      {
+       "check": "day_up_10",
+       "why": "Up more than 10% on the day",
+       "n": 4156,
+       "wrong": 0.3898
+      },
+      {
+       "check": "off_high",
+       "why": "More than 40% below its 20-day high",
+       "n": 1383,
+       "wrong": 0.3897
+      },
+      {
+       "check": "gap_down",
+       "why": "Opened more than 10% lower",
+       "n": 553,
+       "wrong": 0.387
+      },
+      {
+       "check": "big_days",
+       "why": "Two or more 15%+ days in the past month",
+       "n": 3333,
+       "wrong": 0.3867
+      },
+      {
+       "check": "reverse_split",
+       "why": "Reverse split in the past 60 days",
+       "n": 382,
+       "wrong": 0.3743
+      },
+      {
+       "check": "wild",
+       "why": "Usually wild (daily swings over 10%)",
+       "n": 2347,
+       "wrong": 0.3715
+      },
+      {
+       "check": "gap_up",
+       "why": "Opened more than 10% higher",
+       "n": 1268,
+       "wrong": 0.3502
+      },
+      {
+       "check": "day_up_30",
+       "why": "Up more than 30% on the day",
+       "n": 850,
+       "wrong": 0.3224
+      }
+     ]
+    }
+   },
+   "fits": {
+    "up": [
+     0.15782,
+     -0.1618,
+     -0.00406,
+     0.04807,
+     0.06109,
+     0.00201,
+     -0.06243,
+     -0.05045,
+     -0.01914,
+     0.07847,
+     -0.13747,
+     0.04975,
+     -0.1615,
+     -0.02203,
+     0.09917,
+     -0.14728,
+     -0.02196,
+     0.0877,
+     -0.05075,
+     0.2529,
+     -0.01193,
+     -0.20258,
+     -0.00168,
+     0.03612,
+     -0.02381,
+     -0.03288,
+     0.09131,
+     -0.04459,
+     -0.10249,
+     0.00281,
+     0.19515,
+     -0.00804,
+     0.02022,
+     -0.20638,
+     -0.24025,
+     0.17713
+    ],
+    "down": [
+     -0.05655,
+     0.03763,
+     -0.06694,
+     -0.10897,
+     0.06594,
+     -0.00535,
+     0.2903,
+     -0.02129,
+     0.08633,
+     -0.04168,
+     -0.02388,
+     0.05687,
+     0.20038,
+     -0.03993,
+     0.05906,
+     0.047,
+     0.01079,
+     -0.02318,
+     -0.04024,
+     0.06405,
+     -0.01039,
+     -0.12645,
+     0.23421,
+     -0.00058,
+     -0.05646,
+     -0.01809,
+     -0.01525,
+     -0.01638,
+     0.06886,
+     0.0397,
+     0.0081,
+     -0.02987,
+     -0.02689,
+     -0.04989,
+     -0.02616,
+     0.14011
+    ]
+   }
+  }
+ }
+}
