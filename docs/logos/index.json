@@ -62,6 +62,11 @@
   "file": "CMRC.png",
   "light": false
  },
+ "COPR": {
+  "checked": "2026-12-31",
+  "file": "COPR.png",
+  "light": false
+ },
  "CPHI": {
   "checked": "2026-12-22",
   "file": "CPHI.png",
@@ -161,6 +166,11 @@
   "file": "MNOV.png",
   "light": true
  },
+ "MNTK": {
+  "checked": "2026-12-31",
+  "file": "MNTK.png",
+  "light": false
+ },
  "NSPR": {
   "checked": "2026-12-28",
   "file": "NSPR.png",
@@ -175,6 +185,10 @@
   "checked": "2026-12-24",
   "file": "NUCL.png",
   "light": false
+ },
+ "OMSW": {
+  "checked": "2026-12-31",
+  "file": null
  },
  "OWLS": {
   "checked": "2026-12-29",
@@ -194,6 +208,11 @@
  "QNME": {
   "checked": "2026-12-29",
   "file": null
+ },
+ "RCON": {
+  "checked": "2026-12-31",
+  "file": "RCON.png",
+  "light": true
  },
  "RFL": {
   "checked": "2026-12-28",
@@ -233,6 +252,11 @@
  "SPPL": {
   "checked": "2026-12-28",
   "file": "SPPL.png",
+  "light": false
+ },
+ "SQNS": {
+  "checked": "2026-12-31",
+  "file": "SQNS.png",
   "light": false
  },
  "SRFM": {
@@ -297,6 +321,11 @@
  "YDDL": {
   "checked": "2026-12-29",
   "file": "YDDL.png",
+  "light": false
+ },
+ "YMT": {
+  "checked": "2026-12-31",
+  "file": "YMT.png",
   "light": false
  }
 }
