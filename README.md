@@ -5,7 +5,7 @@ Live page: https://stockpicker.1amexperiments.com (practice run at `/replay/`).
 An experiment: can free "alternative" signals (Reddit buzz, SEC filings, short-sale volume,
 Google Trends, price and volume patterns) predict short-term moves in small-cap and penny stocks?
 
-Every weekday before the US market opens, the tracker:
+After each US trading day, before the next one opens, the tracker:
 
 1. **Collects** the latest data for a 10-stock watchlist (all free sources, no paid APIs).
 2. **Scores** earlier predictions whose horizon has passed.
@@ -127,7 +127,11 @@ The page in `docs/index.html` shows:
    folder `/docs`. (GitHub Pages on a private repo needs a paid plan; otherwise open
    `docs/index.html` from a clone.)
 3. **Run it once** from *Actions → Daily predictions → Run workflow*. The first run downloads
-   three years of prices and runs the backtest. After that it runs each weekday at 12:30 UTC.
+   three years of prices and runs the backtest. After that it runs on its own,
+   once per trading day. GitHub often starts scheduled runs hours late, so the workflow starts every
+   two hours and [`tracker/market.py`](tracker/market.py) lets only the first one between the close
+   (4:30 PM New York time) and the next open (9:30 AM) do the work. While the market is open no calls
+   are locked, and an unfinished day's prices are never saved.
 
 ## Running locally
 

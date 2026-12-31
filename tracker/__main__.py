@@ -17,6 +17,7 @@ import sys
 from datetime import date
 
 from . import backtest, bigmove, chatter, config, db, fit, predict, report, scanner
+from . import market
 from .sources import borrow, earnings, finra, news, options, prices, reddit, sec, stocktwits, trends
 
 log = logging.getLogger("tracker")
@@ -56,6 +57,15 @@ def has_history(conn, as_of):
     return check
 
 
+def can_lock(as_of, spare_minutes=0):
+    """Calls based on `as_of` may be locked only after its close and before the next open."""
+    if config.OFFLINE or (as_of and as_of == market.call_session(spare_minutes=spare_minutes)):
+        return True
+    log.warning("not locking calls on %s prices: the market is open, or newer prices are missing",
+                as_of)
+    return False
+
+
 def collect(conn):
     """Pull data, then pick and lock today's stocks. Returns today's picks."""
     # 1. Market (S&P 500, small caps, VIX) + stocks still waiting to be scored
@@ -64,6 +74,8 @@ def collect(conn):
                          (config.MARKET_TICKER,)).fetchone()[0]
     if not as_of:
         log.error("no market data; stopping")
+        return []
+    if not can_lock(as_of, spare_minutes=10):
         return []
     # 2. Scan for the stocks getting the most unusual attention
     ranked = _step(conn, "scan", scanner.scan, conn, as_of) or []
@@ -115,8 +127,9 @@ def main(argv=None):
         _step(conn, "chatter_history", chatter.import_history, conn)
         _step(conn, "chatter_resolve", chatter.resolve, conn)
     if cmd in ("daily", "predict"):
-        _step(conn, "predict", predict.make_predictions, conn, todays_picks(conn) or None)
-        _step(conn, "chatter_predict", chatter.make_predictions, conn, todays_picks(conn))
+        if can_lock(conn.execute("SELECT MAX(as_of) FROM selections").fetchone()[0]):
+            _step(conn, "predict", predict.make_predictions, conn, todays_picks(conn) or None)
+            _step(conn, "chatter_predict", chatter.make_predictions, conn, todays_picks(conn))
     if cmd in ("backtest", "daily"):  # takes seconds, so refresh it every run
         s = backtest.run(conn, sorted(set(todays_picks(conn)) | set(_recent_picks(conn))) or None)
         if s:
