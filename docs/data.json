@@ -14,133 +14,133 @@
   },
   {
    "step": "prices",
-   "status": "ok",
-   "detail": "54 ok",
-   "started_at": "2026-12-31T20:03:17+00:00"
+   "status": "partial",
+   "detail": "54 ok, 1 failed (see Actions log)",
+   "started_at": "2027-01-01T20:12:52+00:00"
   },
   {
    "step": "yahoo_screener",
    "status": "ok",
    "detail": "500 stocks",
-   "started_at": "2026-12-31T20:03:17+00:00"
+   "started_at": "2027-01-01T20:12:53+00:00"
   },
   {
    "step": "reddit_mentions",
    "status": "ok",
    "detail": "300 stocks",
-   "started_at": "2026-12-31T20:03:18+00:00"
+   "started_at": "2027-01-01T20:12:53+00:00"
   },
   {
    "step": "scan",
    "status": "ok",
-   "detail": "495 found",
-   "started_at": "2026-12-31T20:03:29+00:00"
+   "detail": "491 found",
+   "started_at": "2027-01-01T20:12:57+00:00"
   },
   {
    "step": "prices_shortlist",
    "status": "ok",
-   "detail": "24 ok",
-   "started_at": "2026-12-31T20:03:33+00:00"
+   "detail": "20 ok",
+   "started_at": "2027-01-01T20:13:00+00:00"
   },
   {
    "step": "pick",
    "status": "ok",
    "detail": "10 found",
-   "started_at": "2026-12-31T20:03:33+00:00"
+   "started_at": "2027-01-01T20:13:00+00:00"
   },
   {
    "step": "sec",
    "status": "ok",
    "detail": "10 ok",
-   "started_at": "2026-12-31T20:03:36+00:00"
+   "started_at": "2027-01-01T20:13:02+00:00"
   },
   {
    "step": "reddit_tone",
    "status": "skipped",
    "detail": "not set up",
-   "started_at": "2026-12-31T20:03:36+00:00"
+   "started_at": "2027-01-01T20:13:02+00:00"
   },
   {
    "step": "finra_short_volume",
    "status": "ok",
    "detail": "",
-   "started_at": "2026-12-31T20:03:36+00:00"
+   "started_at": "2027-01-01T20:13:03+00:00"
   },
   {
    "step": "short_interest_float",
    "status": "ok",
    "detail": "",
-   "started_at": "2026-12-31T20:03:38+00:00"
+   "started_at": "2027-01-01T20:13:04+00:00"
   },
   {
    "step": "google_trends",
    "status": "partial",
    "detail": "8 ok, 2 failed (see Actions log)",
-   "started_at": "2026-12-31T20:03:57+00:00"
+   "started_at": "2027-01-01T20:13:23+00:00"
   },
   {
    "step": "earnings_dates",
    "status": "partial",
    "detail": "5 ok, 5 failed (see Actions log)",
-   "started_at": "2026-12-31T20:04:02+00:00"
+   "started_at": "2027-01-01T20:13:27+00:00"
   },
   {
    "step": "news",
    "status": "ok",
    "detail": "10 ok",
-   "started_at": "2026-12-31T20:04:03+00:00"
+   "started_at": "2027-01-01T20:13:29+00:00"
   },
   {
    "step": "stocktwits",
    "status": "ok",
    "detail": "10 ok",
-   "started_at": "2026-12-31T20:04:13+00:00"
+   "started_at": "2027-01-01T20:13:39+00:00"
   },
   {
    "step": "borrow_cost",
    "status": "partial",
    "detail": "8 ok, 2 failed (see Actions log)",
-   "started_at": "2026-12-31T20:04:14+00:00"
+   "started_at": "2027-01-01T20:13:40+00:00"
   },
   {
    "step": "options",
    "status": "ok",
    "detail": "4 ok",
-   "started_at": "2026-12-31T20:04:15+00:00"
+   "started_at": "2027-01-01T20:13:41+00:00"
   },
   {
    "step": "resolve",
    "status": "ok",
-   "detail": "20",
-   "started_at": "2026-12-31T20:04:15+00:00"
+   "detail": "0",
+   "started_at": "2027-01-01T20:13:41+00:00"
   },
   {
    "step": "chatter_history",
    "status": "ok",
    "detail": "31964",
-   "started_at": "2026-12-31T20:04:15+00:00"
+   "started_at": "2027-01-01T20:13:41+00:00"
   },
   {
    "step": "chatter_resolve",
    "status": "ok",
-   "detail": "20",
-   "started_at": "2026-12-31T20:04:15+00:00"
+   "detail": "0",
+   "started_at": "2027-01-01T20:13:41+00:00"
   },
   {
    "step": "predict",
    "status": "ok",
-   "detail": "20",
-   "started_at": "2026-12-31T20:04:15+00:00"
+   "detail": "0",
+   "started_at": "2027-01-01T20:13:41+00:00"
   },
   {
    "step": "chatter_predict",
    "status": "ok",
-   "detail": "20",
-   "started_at": "2026-12-31T20:04:16+00:00"
+   "detail": "0",
+   "started_at": "2027-01-01T20:13:42+00:00"
   }
  ],
- "scanned": 495,
- "generated_at": "2026-12-31T20:05:05+00:00",
+ "scanned": 491,
+ "generated_at": "2027-01-01T20:14:37+00:00",
  "watchlist": [
   "SNDL",
   "BBAI",
@@ -314,7 +314,7 @@
     0.68,
     0.64,
     0.61,
-    1.6202
+    1.55
    ]
   },
   {
@@ -472,7 +472,7 @@
     0.68,
     0.64,
     0.61,
-    1.6202
+    1.55
    ]
   },
   {
@@ -617,7 +617,7 @@
     2.52,
     2.61,
     0.937,
-    1.15
+    1.27
    ]
   },
   {
@@ -762,7 +762,7 @@
     2.52,
     2.61,
     0.937,
-    1.15
+    1.27
    ]
   },
   {
@@ -922,7 +922,7 @@
     0.689,
     0.703,
     0.671,
-    0.327
+    0.317
    ]
   },
   {
@@ -1082,7 +1082,7 @@
     0.689,
     0.703,
     0.671,
-    0.327
+    0.317
    ]
   },
   {
@@ -1226,17 +1226,17 @@
     61.2,
     61.6,
     41.6,
-    23.876,
-    20.936,
-    23.112,
-    8.804,
-    2.42,
-    1.724,
-    1.284,
-    1.396,
-    1.324,
-    1.556,
-    1.8719
+    23.88,
+    20.92,
+    23.12,
+    8.8,
+    2.44,
+    1.72,
+    1.28,
+    1.4,
+    1.32,
+    1.56,
+    1.87
    ]
   },
   {
@@ -1380,17 +1380,17 @@
     61.2,
     61.6,
     41.6,
-    23.876,
-    20.936,
-    23.112,
-    8.804,
-    2.42,
-    1.724,
-    1.284,
-    1.396,
-    1.324,
-    1.556,
-    1.8719
+    23.88,
+    20.92,
+    23.12,
+    8.8,
+    2.44,
+    1.72,
+    1.28,
+    1.4,
+    1.32,
+    1.56,
+    1.87
    ]
   },
   {
@@ -1535,7 +1535,7 @@
     1.02,
     0.96,
     1.02,
-    1.09
+    1.08
    ]
   },
   {
@@ -1680,7 +1680,7 @@
     1.02,
     0.96,
     1.02,
-    1.09
+    1.08
    ]
   },
   {
@@ -1833,7 +1833,7 @@
     2.12,
     2.0,
     1.98,
-    2.13
+    2.0
    ]
   },
   {
@@ -1986,7 +1986,7 @@
     2.12,
     2.0,
     1.98,
-    2.13
+    2.0
    ]
   },
   {
@@ -2146,7 +2146,7 @@
     1.7,
     1.61,
     1.36,
-    1.955
+    1.92
    ]
   },
   {
@@ -2306,7 +2306,7 @@
     1.7,
     1.61,
     1.36,
-    1.955
+    1.92
    ]
   },
   {
@@ -2484,7 +2484,7 @@
     0.723,
     0.883,
     0.608,
-    6.6
+    5.25
    ]
   },
   {
@@ -2662,7 +2662,7 @@
     0.723,
     0.883,
     0.608,
-    6.6
+    5.25
    ]
   },
   {
@@ -2805,7 +2805,7 @@
     0.727,
     1.59,
     2.21,
-    3.1487
+    3.1
    ]
   },
   {
@@ -2948,7 +2948,7 @@
     0.727,
     1.59,
     2.21,
-    3.1487
+    3.1
    ]
   },
   {
@@ -3087,7 +3087,7 @@
     0.9,
     0.72,
     0.73,
-    0.9689
+    1.02
    ]
   },
   {
@@ -3226,7 +3226,7 @@
     0.9,
     0.72,
     0.73,
-    0.9689
+    1.02
    ]
   }
  ],
@@ -10780,7 +10780,7 @@
   }
  ],
  "backtest": {
-  "created_at": "2026-12-31T20:05:04+00:00",
+  "created_at": "2027-01-01T20:14:37+00:00",
   "tickers": [
    "AACI",
    "ABSI",
@@ -10972,63 +10972,63 @@
   "end": "2026-12-30",
   "horizons": {
    "1d": {
-    "n": 101556,
-    "hit_rate": 0.5287526093977707,
-    "always_up": 0.460218992477057,
-    "always_down": 0.539781007522943,
-    "follow_market": 0.4901532159596676,
-    "strategy_avg_return": 2.442139152391508e-05,
-    "buy_hold_avg_return": 0.002322414866423086,
-    "pump_flags": 789,
-    "pump_then_down": 0.6311787072243346,
+    "n": 101559,
+    "hit_rate": 0.5287271438277258,
+    "always_up": 0.4602546303134139,
+    "always_down": 0.5397453696865862,
+    "follow_market": 0.4901190441024429,
+    "strategy_avg_return": 4.156968377485175e-05,
+    "buy_hold_avg_return": 0.00230292506636718,
+    "pump_flags": 790,
+    "pump_then_down": 0.6303797468354431,
     "rules": [
      {
       "rule": "pump_pattern",
       "why": "Buzz or volume spike plus a price jump with no news or filing behind it",
-      "fired": 789,
+      "fired": 790,
       "says": "down",
-      "hit_rate": 0.6311787072243346,
-      "avg_return": -0.016384458740539166
+      "hit_rate": 0.6303797468354431,
+      "avg_return": -0.0163521371507552
      },
      {
       "rule": "overextended",
       "why": "Up more than 30% in 5 days",
-      "fired": 3596,
+      "fired": 3595,
       "says": "down",
-      "hit_rate": 0.5603448275862069,
-      "avg_return": 0.0035321739523092284
+      "hit_rate": 0.5596662030598053,
+      "avg_return": 0.0035932209463319085
      },
      {
       "rule": "capitulation",
       "why": "Down more than 25% in 5 days on heavy volume",
       "fired": 1256,
       "says": "up",
-      "hit_rate": 0.43710191082802546,
-      "avg_return": 0.056025924486206705
+      "hit_rate": 0.43789808917197454,
+      "avg_return": 0.056155119805983984
      },
      {
       "rule": "dilution",
       "why": "Offering or share-sale filing in the last 30 days",
-      "fired": 17884,
+      "fired": 17883,
       "says": "down",
-      "hit_rate": 0.5626817266830687,
-      "avg_return": 0.004866182500484382
+      "hit_rate": 0.5626572722697534,
+      "avg_return": 0.004750720504593851
      },
      {
       "rule": "insider_buying",
       "why": "Insiders bought more shares than they sold in the last 30 days",
-      "fired": 786,
+      "fired": 791,
       "says": "up",
-      "hit_rate": 0.43384223918575066,
-      "avg_return": -0.0010792432319628612
+      "hit_rate": 0.43236409608091025,
+      "avg_return": -0.0014838106403320486
      },
      {
       "rule": "oversold",
       "why": "RSI below 25",
-      "fired": 3073,
+      "fired": 3074,
       "says": "up",
-      "hit_rate": 0.4490725675235926,
-      "avg_return": 0.020746153081191033
+      "hit_rate": 0.44957709824333114,
+      "avg_return": 0.020763507484684692
      },
      {
       "rule": "buzz_with_news",
@@ -11062,7 +11062,7 @@
       "fired": 121,
       "says": "up",
       "hit_rate": 0.3884297520661157,
-      "avg_return": 0.026884045367518736
+      "avg_return": 0.026848487102352818
      },
      {
       "rule": "good_news",
@@ -11078,7 +11078,7 @@
       "fired": 96,
       "says": "down",
       "hit_rate": 0.65625,
-      "avg_return": -0.04875842636224307
+      "avg_return": -0.04860762319080608
      },
      {
       "rule": "squeeze_setup",
@@ -11094,15 +11094,15 @@
       "fired": 16,
       "says": "down",
       "hit_rate": 0.3125,
-      "avg_return": 0.07312681412550881
+      "avg_return": 0.07489610273647296
      },
      {
       "rule": "expensive_to_short",
       "why": "Costs over 20% a year to borrow for shorting (Interactive Brokers)",
       "fired": 123,
       "says": "down",
-      "hit_rate": 0.6016260162601627,
-      "avg_return": 0.036814821699750706
+      "hit_rate": 0.5853658536585366,
+      "avg_return": 0.02112036009177898
      },
      {
       "rule": "gap_faded",
@@ -11110,15 +11110,15 @@
       "fired": 915,
       "says": "down",
       "hit_rate": 0.5672131147540984,
-      "avg_return": 0.0029244957041627447
+      "avg_return": 0.002974482021603899
      },
      {
       "rule": "gap_and_go",
       "why": "Opened more than 10% higher and kept climbing more than 5% after the open",
       "fired": 327,
       "says": "up",
-      "hit_rate": 0.37003058103975534,
-      "avg_return": 0.00272819862201156
+      "hit_rate": 0.3730886850152905,
+      "avg_return": 0.0028593518672773463
      },
      {
       "rule": "call_buying",
@@ -11126,7 +11126,7 @@
       "fired": 9,
       "says": "up",
       "hit_rate": 0.6666666666666666,
-      "avg_return": 0.03510495568753343
+      "avg_return": 0.0361793353051874
      },
      {
       "rule": "put_buying",
@@ -11136,10 +11136,10 @@
      {
       "rule": "sector_tailwind",
       "why": "Its sector fund is above its 20-day average and up more than 2% this week",
-      "fired": 15550,
+      "fired": 15553,
       "says": "up",
-      "hit_rate": 0.45787781350482315,
-      "avg_return": 0.0030223602224156544
+      "hit_rate": 0.4578537902655436,
+      "avg_return": 0.003019407900831399
      },
      {
       "rule": "sector_headwind",
@@ -11155,24 +11155,24 @@
       "fired": 3,
       "says": "down",
       "hit_rate": 0.3333333333333333,
-      "avg_return": 0.02972922790424896
+      "avg_return": 0.033831788094302984
      }
     ],
     "confidence": [
      {
       "range": "0.00-0.10",
-      "n": 80157,
-      "hit_rate": 0.5217510635378071
+      "n": 80159,
+      "hit_rate": 0.5217380456343018
      },
      {
       "range": "0.10-0.25",
-      "n": 19375,
-      "hit_rate": 0.5525161290322581
+      "n": 19376,
+      "hit_rate": 0.5524876135425268
      },
      {
       "range": "0.25-0.50",
       "n": 1972,
-      "hit_rate": 0.5806288032454361
+      "hit_rate": 0.5801217038539553
      },
      {
       "range": "0.50-1.00",
@@ -11182,31 +11182,31 @@
     ]
    },
    "1w": {
-    "n": 104304,
-    "hit_rate": 0.5416187298665439,
-    "always_up": 0.44317571713452986,
-    "always_down": 0.5568242828654701,
-    "follow_market": 0.48232090811474154,
-    "strategy_avg_return": -0.006746444083131313,
-    "buy_hold_avg_return": 0.00883252406489005,
-    "pump_flags": 764,
-    "pump_then_down": 0.6531413612565445,
+    "n": 104309,
+    "hit_rate": 0.5415831807418343,
+    "always_up": 0.4431736475280177,
+    "always_down": 0.5568263524719823,
+    "follow_market": 0.48231696210298247,
+    "strategy_avg_return": -0.006764792537863065,
+    "buy_hold_avg_return": 0.00880884561751806,
+    "pump_flags": 765,
+    "pump_then_down": 0.6522875816993464,
     "rules": [
      {
       "rule": "pump_pattern",
       "why": "Buzz or volume spike plus a price jump with no news or filing behind it",
-      "fired": 764,
+      "fired": 765,
       "says": "down",
-      "hit_rate": 0.6531413612565445,
-      "avg_return": -0.004923359054934463
+      "hit_rate": 0.6522875816993464,
+      "avg_return": -0.0025094458396442017
      },
      {
       "rule": "overextended",
       "why": "Up more than 30% in 5 days",
       "fired": 3397,
       "says": "down",
-      "hit_rate": 0.608772446276126,
-      "avg_return": -0.0009385675930561732
+      "hit_rate": 0.6084780688843097,
+      "avg_return": -0.0008914979366613055
      },
      {
       "rule": "capitulation",
@@ -11214,7 +11214,7 @@
       "fired": 1209,
       "says": "up",
       "hit_rate": 0.4077750206782465,
-      "avg_return": 0.08669839990964577
+      "avg_return": 0.08670237511846074
      },
      {
       "rule": "dilution",
@@ -11222,15 +11222,15 @@
       "fired": 18259,
       "says": "down",
       "hit_rate": 0.5921463387918287,
-      "avg_return": 0.018905813673799562
+      "avg_return": 0.01878578605479037
      },
      {
       "rule": "insider_buying",
       "why": "Insiders bought more shares than they sold in the last 30 days",
-      "fired": 741,
+      "fired": 746,
       "says": "up",
-      "hit_rate": 0.38596491228070173,
-      "avg_return": -0.021481487082776193
+      "hit_rate": 0.3847184986595174,
+      "avg_return": -0.02220615456749695
      },
      {
       "rule": "oversold",
@@ -11238,7 +11238,7 @@
       "fired": 3135,
       "says": "up",
       "hit_rate": 0.4398724082934609,
-      "avg_return": 0.044080228744626984
+      "avg_return": 0.044077988690236256
      },
      {
       "rule": "buzz_with_news",
@@ -11272,7 +11272,7 @@
       "fired": 114,
       "says": "up",
       "hit_rate": 0.3333333333333333,
-      "avg_return": 0.052409848608264274
+      "avg_return": 0.05277450677879469
      },
      {
       "rule": "good_news",
@@ -11280,7 +11280,7 @@
       "fired": 131,
       "says": "up",
       "hit_rate": 0.42748091603053434,
-      "avg_return": 0.37335259228458095
+      "avg_return": 0.37364890901381187
      },
      {
       "rule": "bad_news",
@@ -11288,7 +11288,7 @@
       "fired": 98,
       "says": "down",
       "hit_rate": 0.7142857142857143,
-      "avg_return": -0.08653826557570826
+      "avg_return": -0.08635604946377305
      },
      {
       "rule": "squeeze_setup",
@@ -11304,23 +11304,23 @@
       "fired": 12,
       "says": "down",
       "hit_rate": 0.8333333333333334,
-      "avg_return": -0.16178548206393353
+      "avg_return": -0.1593368539178698
      },
      {
       "rule": "expensive_to_short",
       "why": "Costs over 20% a year to borrow for shorting (Interactive Brokers)",
       "fired": 49,
       "says": "down",
-      "hit_rate": 0.6530612244897959,
-      "avg_return": -0.0779288656441924
+      "hit_rate": 0.6326530612244898,
+      "avg_return": -0.0764611431460048
      },
      {
       "rule": "gap_faded",
       "why": "Opened more than 10% above the prior close, then sold off below the open",
       "fired": 912,
       "says": "down",
-      "hit_rate": 0.6118421052631579,
-      "avg_return": 0.0452569060296778
+      "hit_rate": 0.6107456140350878,
+      "avg_return": 0.04532315227849665
      },
      {
       "rule": "gap_and_go",
@@ -11336,7 +11336,7 @@
       "fired": 7,
       "says": "up",
       "hit_rate": 0.5714285714285714,
-      "avg_return": 0.01886193014721671
+      "avg_return": 0.023059578397611635
      },
      {
       "rule": "put_buying",
@@ -11346,10 +11346,10 @@
      {
       "rule": "sector_tailwind",
       "why": "Its sector fund is above its 20-day average and up more than 2% this week",
-      "fired": 15855,
+      "fired": 15858,
       "says": "up",
-      "hit_rate": 0.44112267423525703,
-      "avg_return": 0.004451074637947124
+      "hit_rate": 0.4411022827594905,
+      "avg_return": 0.004298172305963479
      },
      {
       "rule": "sector_headwind",
@@ -11357,7 +11357,7 @@
       "fired": 11813,
       "says": "down",
       "hit_rate": 0.5400829594514518,
-      "avg_return": 0.01668309088248267
+      "avg_return": 0.016683256896585612
      },
      {
       "rule": "crowd_bearish",
@@ -11376,13 +11376,13 @@
      },
      {
       "range": "0.10-0.25",
-      "n": 6029,
-      "hit_rate": 0.5345828495604578
+      "n": 6033,
+      "hit_rate": 0.5342284104094149
      },
      {
       "range": "0.25-0.50",
-      "n": 16315,
-      "hit_rate": 0.5942997241802023
+      "n": 16316,
+      "hit_rate": 0.5942020102966413
      },
      {
       "range": "0.50-1.00",
@@ -11400,73 +11400,73 @@
  },
  "runs": [
   {
-   "started_at": "2026-12-31T20:04:16+00:00",
+   "started_at": "2027-01-01T20:13:42+00:00",
    "step": "chatter_predict",
    "status": "ok",
-   "detail": "20"
+   "detail": "0"
   },
   {
-   "started_at": "2026-12-31T20:04:15+00:00",
+   "started_at": "2027-01-01T20:13:41+00:00",
    "step": "predict",
    "status": "ok",
-   "detail": "20"
+   "detail": "0"
   },
   {
-   "started_at": "2026-12-31T20:04:15+00:00",
+   "started_at": "2027-01-01T20:13:41+00:00",
    "step": "chatter_resolve",
    "status": "ok",
-   "detail": "20"
+   "detail": "0"
   },
   {
-   "started_at": "2026-12-31T20:04:15+00:00",
+   "started_at": "2027-01-01T20:13:41+00:00",
    "step": "chatter_history",
    "status": "ok",
    "detail": "31964"
   },
   {
-   "started_at": "2026-12-31T20:04:15+00:00",
+   "started_at": "2027-01-01T20:13:41+00:00",
    "step": "resolve",
    "status": "ok",
-   "detail": "20"
+   "detail": "0"
   },
   {
-   "started_at": "2026-12-31T20:04:15+00:00",
+   "started_at": "2027-01-01T20:13:41+00:00",
    "step": "options",
    "status": "ok",
    "detail": "4 ok"
   },
   {
-   "started_at": "2026-12-31T20:04:14+00:00",
+   "started_at": "2027-01-01T20:13:40+00:00",
    "step": "borrow_cost",
    "status": "partial",
    "detail": "8 ok, 2 failed (see Actions log)"
   },
   {
-   "started_at": "2026-12-31T20:04:13+00:00",
+   "started_at": "2027-01-01T20:13:39+00:00",
    "step": "stocktwits",
    "status": "ok",
    "detail": "10 ok"
   },
   {
-   "started_at": "2026-12-31T20:04:03+00:00",
+   "started_at": "2027-01-01T20:13:29+00:00",
    "step": "news",
    "status": "ok",
    "detail": "10 ok"
   },
   {
-   "started_at": "2026-12-31T20:04:02+00:00",
+   "started_at": "2027-01-01T20:13:27+00:00",
    "step": "earnings_dates",
    "status": "partial",
    "detail": "5 ok, 5 failed (see Actions log)"
   },
   {
-   "started_at": "2026-12-31T20:03:57+00:00",
+   "started_at": "2027-01-01T20:13:23+00:00",
    "step": "google_trends",
    "status": "partial",
    "detail": "8 ok, 2 failed (see Actions log)"
   },
   {
-   "started_at": "2026-12-31T20:03:38+00:00",
+   "started_at": "2027-01-01T20:13:04+00:00",
    "step": "short_interest_float",
    "status": "ok",
    "detail": ""
@@ -13846,28 +13846,8 @@
  },
  "simulation": null,
  "logos": {
-  "WNW": {
-   "file": "WNW.png",
-   "light": false
-  },
   "WTF": {
    "file": "WTF.png",
-   "light": false
-  },
-  "MNTK": {
-   "file": "MNTK.png",
-   "light": false
-  },
-  "YMT": {
-   "file": "YMT.png",
-   "light": false
-  },
-  "COPR": {
-   "file": "COPR.png",
-   "light": false
-  },
-  "LXEH": {
-   "file": "LXEH.png",
    "light": false
   },
   "TONX": {
@@ -13878,8 +13858,28 @@
    "file": "RCON.png",
    "light": true
   },
+  "LXEH": {
+   "file": "LXEH.png",
+   "light": false
+  },
+  "COPR": {
+   "file": "COPR.png",
+   "light": false
+  },
   "SQNS": {
    "file": "SQNS.png",
+   "light": false
+  },
+  "MNTK": {
+   "file": "MNTK.png",
+   "light": false
+  },
+  "WNW": {
+   "file": "WNW.png",
+   "light": false
+  },
+  "YMT": {
+   "file": "YMT.png",
    "light": false
   }
  },
