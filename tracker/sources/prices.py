@@ -1,7 +1,7 @@
 """Daily prices, volume and splits from Yahoo Finance via yfinance (free, no key)."""
 import logging
 
-from .. import config
+from .. import config, market
 
 log = logging.getLogger(__name__)
 
@@ -12,6 +12,8 @@ def fetch(conn, tickers, period=None):
         return synthetic.prices(conn, tickers)
     import yfinance as yf
 
+    # Until a session is over, Yahoo returns its part-day price and volume as if they were final.
+    complete = market.last_complete_session()
     ok = failed = 0
     for t in tickers:
         have = conn.execute("SELECT COUNT(*) FROM prices WHERE ticker=?", (t,)).fetchone()[0]
@@ -28,7 +30,8 @@ def fetch(conn, tickers, period=None):
             failed += 1
             continue
         rows = [(t, idx.strftime("%Y-%m-%d"), float(r.Open), float(r.High), float(r.Low),
-                 float(r.Close), float(r.Volume)) for idx, r in df.iterrows()]
+                 float(r.Close), float(r.Volume)) for idx, r in df.iterrows()
+                if idx.strftime("%Y-%m-%d") <= complete]
         conn.executemany("INSERT OR REPLACE INTO prices VALUES (?,?,?,?,?,?,?)", rows)
         if "Stock Splits" in df:
             splits = df[df["Stock Splits"] > 0]["Stock Splits"]
