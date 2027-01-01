@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 import numpy as np
 import pandas as pd
 
-from . import bigmove, config, db, learn, logos, signals
+from . import bigmove, config, db, learn, logos, mistakes, signals
 
 TEMPLATE = (config.ROOT / "tracker" / "template.html")
 
@@ -209,6 +209,8 @@ def build(conn):
         "chain": {"ok": ok, "count": count, "pending": pending},
         "runs": runs,
         "learning": learn.summary(conn),
+        "mistakes": {h: {k: v[k] for k in ("on", "test", "patterns")}
+                     for h, v in ((mistakes.load() or {}).get("horizons") or {}).items()},
         "bigmove": {"long_shot": bigmove.LONG_SHOT, "live": bigmove.live_check(conn),
                     "test": (bigmove.load() or {}).get("test_check"),
                     "test_years": (bigmove.load() or {}).get("test")},

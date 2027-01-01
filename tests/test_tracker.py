@@ -468,3 +468,92 @@ def test_logo_cleanup_rejects_blanks_and_flags_white_logos():
     assert not light and Image.open(io.BytesIO(data)).size == (120, 120)  # cropped to the logo
     _, light = logos._clean(png((0, 0, 0, 0), draw=((255, 255, 255, 255), (40, 40, 160, 160))))
     assert light                                               # white logo: page puts it on a dark tile
+
+
+# ---------- learning from what wrong calls have in common ----------
+def _miss_data(n_days=700, per_day=12, seed=0):
+    """Fake replayed calls: up calls on stocks that jumped 10%+ usually fail, other up calls usually work."""
+    import numpy as np
+    import pandas as pd
+    from tracker import mistakes as mk
+    rng = np.random.default_rng(seed)
+    n = n_days * per_day
+    df = pd.DataFrame({f"c:{c}": np.zeros(n) for c in mk.NAMES})
+    df["date"] = np.repeat(pd.bdate_range("2024-01-01", periods=n_days).to_numpy(), per_day)
+    df["ticker"] = np.tile([f"T{i}" for i in range(per_day)], n_days)
+    df["c:day_up_10"] = (rng.random(n) < 0.4).astype(float)
+    up = rng.random(n) < 0.5
+    p_rise = np.where(up, np.where(df["c:day_up_10"] == 1, 0.35, 0.60), 0.45)
+    for h in config.HORIZONS:
+        df[f"p:{h}"] = np.where(up, 0.53, 0.45)
+        df[f"ret:{h}"] = np.where(rng.random(n) < p_rise, 0.05, -0.05)
+    return df
+
+
+def _miss_fit(monkeypatch, df):
+    from tracker import mistakes as mk
+    monkeypatch.setattr(mk, "dataset", lambda conn, tickers: df)
+    return mk.run(None, ["T"], save=False)
+
+
+def _call(direction, prob):
+    return {"direction": direction, "prob_up": prob, "confidence": round(abs(prob - .5) * 2, 4),
+            "reasons": [], "pump_flag": 0, "earnings_ahead": 0}
+
+
+def test_misses_pattern_is_found_and_cancels_matching_up_calls(monkeypatch):
+    from tracker import mistakes as mk
+    r = _miss_fit(monkeypatch, _miss_data())
+    v = r["horizons"]["1d"]
+    assert v["on"]["up"] and v["patterns"]["up"]["checks"][0]["check"] == "day_up_10"
+    late = "2030-01-01"
+    bad = mk.second_look(_call("up", .53), {"ret_1d": 0.2}, late, "1d", r)
+    good = mk.second_look(_call("up", .53), {"ret_1d": 0.0}, late, "1d", r)
+    assert bad["direction"] == "down" and bad["prob_up"] < 0.5 and bad["reasons"][-1]["flipped"]
+    assert bad["reasons"][-1]["because"] == ["Up more than 10% on the day"]
+    assert good["direction"] == "up" and good["prob_up"] > 0.53
+    down = mk.second_look(_call("down", .499), {"ret_1d": 0.2}, late, "1d", {**r, "horizons": {
+        "1d": {**v, "on": {"down": True}, "fits": {"down": [2.0] + [0.0] * len(mk.NAMES)}}}})
+    assert down["direction"] == "down" and down["prob_up"] < 0.5  # never turned into a buy
+
+
+def test_misses_are_never_applied_to_days_the_fit_has_seen(monkeypatch):
+    from tracker import mistakes as mk
+    r = _miss_fit(monkeypatch, _miss_data())
+    p = _call("up", .53)
+    assert mk.second_look(p, {"ret_1d": 0.2}, "2024-06-03", "1d", r) == p
+    assert mk.second_look(p, {"ret_1d": 0.2}, "2030-01-01", "1d", None) == p
+
+
+def test_misses_walk_forward_ignores_the_future():
+    """Changing results after a test block must not change what the fit says inside it."""
+    from tracker import mistakes as mk
+    import numpy as np
+    df = _miss_data()
+    seen = []
+    orig = mk._fit
+    try:
+        mk._fit = lambda X, y, off: seen.append(y.sum()) or orig(X, y, off)
+        mk.walk_forward(df, "1d")
+        a, seen[:] = list(seen), []
+        cut = np.unique(df["date"])[mk.MIN_TRAIN_DAYS - mk.GAP_DAYS]
+        df.loc[df["date"] >= cut, "ret:1d"] = 0.05
+        mk.walk_forward(df, "1d")
+    finally:
+        mk._fit = orig
+    assert a[0] == seen[0] and a[1] != seen[1]
+
+
+def test_misses_dataset_and_daily_predictions_use_the_second_look(conn, monkeypatch):
+    from tracker import mistakes as mk
+    df = mk.dataset(conn, ["AAA"])
+    assert len(df) and df.groupby("date").size().max() <= mk.TOP_PER_DAY and df["p:1d"].between(0, 1).all()
+    fits = {d: [-3.0] + [0.0] * len(mk.NAMES) for d in ("up", "down")}
+    monkeypatch.setattr(mk, "load", lambda path=None: {
+        "known_by": "2000-01-01", "checks": mk.NAMES,
+        "horizons": {h: {"on": {"up": True, "down": True}, "fits": fits, "test": {}, "patterns": {}}
+                     for h in config.HORIZONS}})
+    _lock_one(conn)
+    for direction, reasons in conn.execute("SELECT direction, reasons FROM predictions"):
+        assert direction == "down" and json.loads(reasons)[-1]["rule"] == mk.RULE
+    assert db.verify_chain(conn)[0]

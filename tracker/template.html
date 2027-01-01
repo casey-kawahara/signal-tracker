@@ -365,8 +365,18 @@ const PLAIN = {
 };
 const NONE = "No strong signals right now, so this call is close to a coin flip.";
 const confWord = c => c >= 0.3 ? "High" : c >= 0.1 ? "Medium" : "Low";
+/* The second look (tracker/mistakes.py): does this call resemble ones we got wrong? Only worth a line when it moved the odds noticeably. */
+const missReason = p => (p.reasons || []).find(r => r.rule === "miss_check" && (r.flipped || Math.abs(r.weight) >= 0.1));
+function missText(r) {
+  const b = (r.because || []).map(x => x.replace(/^[A-Z](?=[a-z])/, c => c.toLowerCase())).join("; ");
+  return `${r.flipped ? "Our rules leaned up, but it looks like past up calls that went wrong" : r.why}${b ? ` (${b})` : ""}.`;
+}
+const shownReasons = p => (p.reasons || []).filter(r => r.rule !== "miss_check" || r === missReason(p));
+const reasonText = r => r.rule === "miss_check" ? missText(r) : PLAIN[r.rule] || r.why;
 function headline(p) {
-  const rs = (p.reasons || []).filter(r => r.weight);
+  const miss = missReason(p);
+  if (miss && miss.flipped) return missText(miss);
+  const rs = (p.reasons || []).filter(r => r.weight && r.rule !== "miss_check");
   if (!rs.length) return NONE;
   const agree = rs.filter(r => (r.weight > 0) === (p.direction === "up"));
   const pick = (agree.length ? agree : rs).slice().sort((a, b) => Math.abs(b.weight) - Math.abs(a.weight))[0];
@@ -401,7 +411,7 @@ function lvoNums(c) {
 function lvoChart(c, height) {
   return lineChart(c.series, [{ key: "original_rate", label: "Original rules", color: "var(--faint)", dash: 1, w: 2 }, { key: "learned_rate", label: "Learned rules", color: "var(--accent)", w: 2.5 }], { height, fmt: v => pct(v, 1) });
 }
-function lvoTip(L) { return `Both are scored on exactly the same calls: the ones made since ${esc(shortDate(L.since))}, when the picker started reweighting its rules. "Original" is what the starting weights would have called. The gap between the lines is what learning has added (or cost) so far; the market moves both the same way.`; }
+function lvoTip(L) { return `Both are scored on exactly the same calls: the ones made since ${esc(shortDate(L.since))}, when the picker started reweighting its rules. "Learned" also includes the second look at calls that resemble past misses. "Original" is what the starting weights would have called. The gap between the lines is what learning has added (or cost) so far; the market moves both the same way.`; }
 function ring(v, best, size = 76) {
   const k = size / 76, r = 30, c = 2 * Math.PI * r, on = Math.max(0, Math.min(1, v));
   const tick = best == null ? "" : (() => { const a = best * 2 * Math.PI - Math.PI / 2; return `<line x1="${38 + 24 * Math.cos(a)}" y1="${38 + 24 * Math.sin(a)}" x2="${38 + 37 * Math.cos(a)}" y2="${38 + 37 * Math.sin(a)}" stroke="var(--ink)" stroke-width="2.5"><title>Simple guessing would be right ${pct(best)}</title></line>`; })();
@@ -557,9 +567,9 @@ function pickCard(p, i) {
   const sg = p.signals || {}, d = p.picked_detail || {};
   const t = p.ticker, other = D.today.find(x => x.ticker === t && x.horizon !== hz && H[x.horizon]);
   const rec = (D.live[hz] && D.live[hz].per_ticker || {})[t];
-  const rs = p.reasons || [], w = r => r.weight || r.start_weight;
-  const li = (r, c) => `<li class="${c}">${esc(PLAIN[r.rule] || r.why)}</li>`;
-  const lead = headline(p), pros = rs.filter(r => w(r) > 0 && (PLAIN[r.rule] || r.why) !== lead).map(r => li(r, "pos")).join(""), cons = rs.filter(r => w(r) <= 0).map(r => li(r, "neg")).join("");
+  const rs = shownReasons(p), w = r => r.weight || r.start_weight;
+  const li = (r, c) => `<li class="${c}">${esc(reasonText(r))}</li>`;
+  const lead = headline(p), pros = rs.filter(r => w(r) > 0 && reasonText(r) !== lead).map(r => li(r, "pos")).join(""), cons = rs.filter(r => w(r) <= 0).map(r => li(r, "neg")).join("");
   const n0 = (p.news || [])[0];
   const sp = spark(p.spark, "var(--up)").replace(/<circle[^>]*><\/svg>/, "</svg>");
   return `<article class="pick" aria-label="${esc(t)}: our pick, likely up">
@@ -624,7 +634,7 @@ function stockDetail(p) {
   const t = p.ticker, other = D.today.find(x => x.ticker === t && x.horizon !== hz && H[x.horizon]);
   const rec = (D.live[hz] && D.live[hz].per_ticker || {})[t];
   const past = D.recent.filter(r => r.ticker === t && r.horizon === hz).slice(0, 20).reverse();
-  const reasons = (p.reasons || []).map(r => `<li class="${(r.weight || r.start_weight) > 0 ? "pos" : "neg"}">${esc(PLAIN[r.rule] || r.why)}${learnNote(r)}</li>`).join("");
+  const reasons = shownReasons(p).map(r => `<li class="${(r.weight || r.start_weight) > 0 ? "pos" : "neg"}">${esc(reasonText(r))}${learnNote(r)}</li>`).join("");
   const closes = (p.spark || []).map((c, i, a) => ({ i, date: "", close: c }));
   return `<div class="mini">
       <div class="k"><div class="l">The call (${H[hz].tab.toLowerCase()})</div><div class="v ${p.direction}">${p.direction === "up" ? "▲ Up" : "▼ Down"}</div><div class="c">${pct(p.prob_up)} chance of closing higher</div></div>
@@ -794,6 +804,23 @@ function whist(vals, start) {
     <line x1="0" x2="${W}" y1="${y(start)}" y2="${y(start)}" stroke="var(--faint)" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/>
     <path d="${d}" fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>`;
 }
+function missDetail() {
+  const M = (D.mistakes || {})[hz];
+  if (!M || !M.patterns) return "";
+  const t = M.test.all, tbl = (dir, label) => {
+    const P = M.patterns[dir], rows = (P.checks || []).filter(c => c.wrong > P.usual).slice(0, 5);
+    return rows.length ? `<h4>${label}</h4><div class="tablewrap"><table class="data"><tr><th>What the stock had done</th><th>Wrong</th><th>Usually</th></tr>${rows.map(c => `<tr><td>${esc(c.why)}</td><td><b>${pct(c.wrong)}</b></td><td class="sub">${pct(P.usual)}</td></tr>`).join("")}</table></div>` : "";
+  };
+  const tip = info(`Each new call is compared with ${(M.patterns.up.n + M.patterns.down.n).toLocaleString()} replayed calls from the past three years. An up call that looks like past misses is turned down. Down calls can gain or lose confidence but never turn up. Tested on calls it hadn't seen, ${esc(shortDate(t.from))} ${t.from.slice(0, 4)} to ${esc(shortDate(t.to))} ${t.to.slice(0, 4)}. Refitted weekly, and switches off if it stops helping.`);
+  return `<h4>What our wrong calls have in common ${tip}</h4>
+    <div class="mini">
+      ${mk("Up calls it kept", pct(t.up_kept.rose), `rose, of ${t.up_kept.n.toLocaleString()} in testing`)}
+      ${mk("Up calls it cancelled", pct(t.up_cancelled.rose), `rose, of ${t.up_cancelled.n.toLocaleString()} in testing`)}
+      ${mk("All calls right", pct(t.checked, 1), `${pct(t.rules, 1)} without it · ${pct(t.always_down, 1)} always guessing down`)}
+    </div>
+    ${M.on.up ? "" : `<p class="sub">Switched off for up calls right now: it isn't helping in testing.</p>`}
+    ${tbl("up", "Up calls go wrong more often")}${tbl("down", "Down calls go wrong more often")}`;
+}
 function learnDetail() {
   const st = learnState(), cfg = D.learning || {};
   const slow = `<h4>Why it learns slowly</h4><p class="sub" style="margin-top:0">A few weeks of small-stock moves are mostly luck, so it learns slowly on purpose. Each signal is treated as if it already had ${cfg.prior_calls || 60} days of results at its starting strength, so a short streak barely moves it. Even then, it takes doing about ${Math.round((cfg.scale || 0.15) * 100)} points better than expected to double a weight, and that much worse to switch it off. Stocks called on the same day tend to move together with the market, so a day counts once, not once per stock. Older results fade to half weight after ${cfg.half_life_days || 90} days. A weight can drop to zero but never flip direction or grow past ${cfg.max_mult || 2}× where it started.</p>`;
@@ -816,6 +843,7 @@ function learnDetail() {
       ${mk("Learned from", L.learned_from, `checked ${H[hz].tab.toLowerCase()} calls · tracking since ${esc(shortDate(L.since))}`)}
       ${mk("Did learning help?", c.changed ? `${c.learned_right - c.start_right >= 0 ? "+" : ""}${c.learned_right - c.start_right}` : "Not yet", c.n ? (c.changed ? `calls right vs the starting weights, on ${c.changed} call${c.changed === 1 ? "" : "s"} where they disagreed` : `learning hasn't changed any call yet (${c.n} checked)`) : "shows once calls made with learned weights are checked", c.changed ? cls(c.learned_right - c.start_right) : "")}
     </div>
+    ${missDetail()}
     <h4>Each signal's weight: starting point (black mark) vs now (bar)</h4>
     <div>${rules.map(row).join("")}</div>
     <p class="sub">Small lines on the right show each weight day by day; the dashed line is where it started. ${off.length ? `Switched off for now: ${off.map(r => ruleName(r.rule)).join(", ")}.` : ""}</p>
@@ -843,7 +871,7 @@ function howDetail() {
   return `<div class="note">
     <p><b>How stocks are picked.</b> Every weekday before the market opens, the tracker scans US stocks worth $20 million to $2 billion that trade at least 300,000 shares a day, skipping blank-check shells (SPACs). It ranks them by unusual attention: trading volume compared with normal, the jump in Reddit mentions, and the size of yesterday's price move. The top picks are locked in before any call is made, so every pick counts toward the score.</p>
     <p><b>How calls are made.</b> For each pick it gathers prices and trading activity, SEC filings (plans to sell new shares, insiders buying), Reddit chatter, Google searches and short selling. A short list of simple rules turns that into a call. Confidence shows how strongly the rules agree; "low" is common and honest.</p>
-    <p><b>How it learns.</b> Each morning the rules are reweighted by how often they've actually been right on past checked calls, slowly and with limits so a lucky or unlucky week can't swing them. See "How the picker is learning" for the details and the history.</p>
+    <p><b>How it learns.</b> Each morning the rules are reweighted by how often they've actually been right on past checked calls, slowly and with limits so a lucky or unlucky week can't swing them. It also compares each new call with past wrong ones, and cancels an "up" call that looks too much like them. See "How the picker is learning" for the details and the history.</p>
     <p><b>Kept honest.</b> Calls can never be changed after they're made. Each is locked with a timestamp, chained to the one before it, and saved publicly on GitHub every day.</p>
     <p>This is an experiment, not investment advice. Small stocks are risky and a few weeks of results can be luck.</p></div>
     ${list.length ? `<h4>Data sources on the last run</h4><div class="badges">${list.map(s => `<span class="badge ${s.status === "ok" ? "ok" : s.status === "partial" ? "warn" : s.status === "skipped" ? "" : "bad"}" title="${esc(s.detail)}">${names[s.step]} ${s.status === "ok" ? "✓" : s.status === "partial" ? "partly working" : s.status === "skipped" ? "not set up" : "not working"}</span>`).join("")}</div>` : ""}

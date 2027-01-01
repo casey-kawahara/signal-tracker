@@ -64,6 +64,22 @@ records the weight each rule had, and the page's "How the picker is learning" pa
 current weights, their day-by-day history, and whether the learned weights beat the starting ones.
 The backtest still tests the starting weights.
 
+### Learning from wrong calls (`python -m tracker mistakes-fit`)
+
+[`tracker/mistakes.py`](tracker/mistakes.py) looks at what whole wrong calls have in common, next to
+the calls that were right. It replays the rules on three years of unusual stock-days (about 17,000
+calls), learns which of 35 plain facts go with being wrong, and gives each new call a second look.
+An "up" call that resembles past misses is turned down; a "down" call can gain or lose confidence but never
+turns up. It refits weekly in the daily run and switches itself off if it stops helping.
+
+First result (Dec 2026, next day): "up" calls go wrong most when the stock is already running
+(opened 10%+ higher 64% wrong, up 10%+ on the day 61%, vs 54% usually). "Down" calls go wrong most on
+quiet days that close near the low (48% vs 45%). On calls the fit hadn't seen (Feb 2025 to Dec 2026),
+the "up" calls it kept rose 48% of the time and the ones it cancelled 42%, with the same gap direction
+in both halves. Overall calls right went from 54.1% to 54.8%; always guessing "down" was still 55.3%.
+Several versions were tried before this one, so expect the live gain to be smaller. An earlier version
+that also learned the average result cancelled almost every "up" call, so that part is left out.
+
 ## Fitted weights (`python -m tracker fit`)
 
 Fits the rule weights to about two years of history, pulled toward the hand-set weights and never

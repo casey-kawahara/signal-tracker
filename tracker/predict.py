@@ -5,7 +5,7 @@ from datetime import date, datetime, timezone
 
 import pandas as pd
 
-from . import bigmove, config, db, learn, model, signals
+from . import bigmove, config, db, learn, mistakes, model, signals
 
 log = logging.getLogger(__name__)
 
@@ -18,6 +18,7 @@ def make_predictions(conn, tickers=None, today=None, max_stale_days=5):
     tickers = tickers or config.WATCHLIST
     today = today or date.today()
     made = 0
+    misses = mistakes.load()  # what past wrong calls had in common
     for t in tickers:
         as_of, s = signals.latest(conn, t)
         if s is None:
@@ -34,6 +35,7 @@ def make_predictions(conn, tickers=None, today=None, max_stale_days=5):
                             (as_of, t, h)).fetchone():
                 continue  # already locked for this trading day
             p = model.predict(s, h, learn.weights_for(conn, as_of, h))
+            p = mistakes.second_look(p, s, as_of, h, misses)
             row = {
                 "created_at": now_utc(), "as_of": as_of, "ticker": t, "horizon": h,
                 "direction": p["direction"], "prob_up": p["prob_up"],

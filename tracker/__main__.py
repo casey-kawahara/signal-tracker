@@ -9,6 +9,7 @@
   verify    check that no locked prediction was changed
   chatter-backtest  load chatter history and test the chatter-only rules on the latest year
   fit       fit rule weights on older history and test them on the latest year
+  mistakes-fit  find what past wrong calls have in common and test the second look (mistakes.py)
   bigmove-fit  fit the odds of a 15%+ jump or drop (bigmove.py) and check them on the latest year
 """
 import argparse
@@ -16,7 +17,7 @@ import logging
 import sys
 from datetime import date
 
-from . import backtest, bigmove, chatter, config, db, fit, predict, report, scanner
+from . import backtest, bigmove, chatter, config, db, fit, mistakes, predict, report, scanner
 from .sources import borrow, earnings, finra, news, options, prices, reddit, sec, stocktwits, trends
 
 log = logging.getLogger("tracker")
@@ -103,6 +104,7 @@ def main(argv=None):
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("command", choices=["daily", "collect", "predict", "resolve", "backtest",
                                         "report", "verify", "fit", "bigmove-fit",
+                                        "mistakes-fit",
                                         "chatter-backtest"])
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
@@ -114,6 +116,8 @@ def main(argv=None):
         _step(conn, "resolve", predict.resolve, conn)
         _step(conn, "chatter_history", chatter.import_history, conn)
         _step(conn, "chatter_resolve", chatter.resolve, conn)
+    if cmd == "daily":
+        _step(conn, "learn_from_misses", mistakes.refresh, conn)
     if cmd in ("daily", "predict"):
         _step(conn, "predict", predict.make_predictions, conn, todays_picks(conn) or None)
         _step(conn, "chatter_predict", chatter.make_predictions, conn, todays_picks(conn))
@@ -134,6 +138,22 @@ def main(argv=None):
             print(f"{h}: hand-set {v['start']['hit_rate']:.1%}  fitted {v['fitted']['hit_rate']:.1%}  "
                   f"always-down {v['always_down']:.1%}  always-up {v['always_up']:.1%}  "
                   f"-> {'switch' if v['adopt'] else 'keep hand-set'}")
+        return 0
+    if cmd == "mistakes-fit":
+        r = mistakes.run(conn)
+        if not r:
+            print("Not enough history to fit")
+            return 1
+        for h, v in r["horizons"].items():
+            print(f"{h}: up calls {'on' if v['on']['up'] else 'off'}, down calls {'on' if v['on']['down'] else 'off'}")
+            for s in v["test"]["halves"]:
+                k, x = s["up_kept"], s["up_cancelled"]
+                print(f"  {s['from']}..{s['to']}: right {s['rules']:.1%} -> {s['checked']:.1%} (always down "
+                      f"{s['always_down']:.1%}); up calls kept {k['n']}, rose {k['rose'] or 0:.1%}; "
+                      f"cancelled {x['n']}, rose {x['rose'] or 0:.1%}")
+            for d, p in v["patterns"].items():
+                print(f"  {d} calls, usually wrong {p['usual'] or 0:.1%}: " + "; ".join(
+                    f"{c['why']} {c['wrong']:.1%}" for c in p["checks"][:5]))
         return 0
     if cmd == "bigmove-fit":
         r = bigmove.run(conn)
